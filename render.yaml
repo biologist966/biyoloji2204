@@ -1,10 +1,10 @@
 # Render (render.com) için oyun sunucusu ayarı.
 # Render'da: New > Blueprint > bu depoyu seçin. Sunucu kendiliğinden kurulur.
-# Adres: https://vucut-yarisi.onrender.com (ad alınmışsa Render başka bir ad verir;
-# o zaman package.json > oyunSunucusu satırını yeni adresle değiştirin).
+# Adres: https://biyoloji2204.onrender.com
+# Adres değişirse package.json > oyunSunucusu satırını yeni adresle değiştirin.
 services:
   - type: web
-    name: vucut-yarisi
+    name: biyoloji2204
     runtime: node
     plan: free
     region: frankfurt

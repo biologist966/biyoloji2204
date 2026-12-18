@@ -981,7 +981,7 @@ function cevapla(k){
    Oyunu tahta (öğretmen ekranı) yürütür. Sunucu yalnızca mesajları iletir.
    Telefonlar soruları cevaplar ve sıraları gelince hedef seçer; harita ve efektler herkeste görünür. */
 // İnternetteki oyun sunucusu (package.json > oyunSunucusu). Oyun bir sunucudan açıldıysa önce o denenir.
-const BULUT = 'https://vucut-yarisi.onrender.com'.replace(/\/+$/, '');
+const BULUT = 'https://biyoloji2204.onrender.com'.replace(/\/+$/, '');
 const kayitliSunucu = () => { try { return localStorage.getItem('vs-sunucu') || ''; } catch { return ''; } };
 const Ag = {mod:null, kod:null, id:null, es:null, oyuncular:{}, benim:null, adresler:[], api:kayitliSunucu() || BULUT, bulut:true};
 const agPost = (yol, veri, ms = 20000) => { const c = new AbortController(); const z = setTimeout(() => c.abort(), ms);

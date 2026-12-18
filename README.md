@@ -20,7 +20,7 @@ Sunucu Render'ın ücretsiz planında çalışır.
 
 1. render.com'da GitHub hesabınızla oturum açın.
 2. **New → Blueprint** deyin ve `biyoloji2204` deposunu seçin. Render, depodaki `render.yaml` dosyasını okuyup sunucuyu kendisi kurar.
-3. Kurulum bitince Render bir adres verir (ör. `https://vucut-yarisi.onrender.com`).
+3. Kurulum bitince Render bir adres verir. Bu projenin sunucusu: `https://biyoloji2204.onrender.com`.
 4. Adres bundan farklıysa `package.json` içindeki `oyunSunucusu` satırını yeni adresle değiştirin ve yeni bir sürüm oluşturun (uygulamalar bu adrese bağlanır).
 
 Depoya her gönderimde Render sunucuyu kendiliğinden günceller. Odalar sunucunun belleğinde tutulur; hiçbir şey kaydedilmez, oda 4 saat sonra kapanır.
