@@ -1,4 +1,5 @@
-// Vücut Yarışı oyun sunucusu: aynı Wi-Fi'daki cihazların birlikte oynamasını sağlar.
+// Vücut Yarışı oyun sunucusu: farklı yerlerdeki cihazların birlikte oynamasını sağlar.
+// İnternette (Render) ya da aynı Wi-Fi'da bir bilgisayarda çalışabilir.
 // Ek paket gerekmez (yalnızca Node.js). Başlatmak için: npm start
 //
 // Nasıl çalışır:
@@ -16,13 +17,28 @@ const crypto = require('crypto');
 
 let PORT = Number(process.env.PORT) || 3000;
 const KOK = process.env.VY_OYUN_KLASORU || path.join(__dirname, '..', 'oyun');
-const odalar = new Map(); // kod -> { tahta: id, cihazlar: Map(id -> {res, ad}) }
+const BULUT = !!process.env.RENDER || process.env.VY_BULUT === '1';
+const EN_FAZLA_ODA = 300;
+const ODA_OMRU = 4 * 60 * 60 * 1000; // 4 saat sonra oda kapanır
+const odalar = new Map(); // kod -> { tahta, cihazlar: Map(id -> {res}), bilinen: Set(id), kuruldu }
+
+// Eski odaları temizle
+setInterval(() => {
+  const simdi = Date.now();
+  for (const [kod, oda] of odalar) if (simdi - oda.kuruldu > ODA_OMRU) odaKapat(kod);
+}, 10 * 60 * 1000).unref();
+function odaKapat(kod) {
+  const oda = odalar.get(kod); if (!oda) return;
+  for (const c of oda.cihazlar.values()) { olayYaz(c, { tip: 'kapandi' }); try { c.res.end(); } catch {} }
+  odalar.delete(kod); console.log(`Oda kapandı: ${kod}`);
+}
 
 const yeniKod = () => { let k; do { k = String(Math.floor(1000 + Math.random() * 9000)); } while (odalar.has(k)); return k; };
 const yeniId = () => crypto.randomBytes(8).toString('hex');
 
 function adresler() {
   const liste = [];
+  if (BULUT) return liste;
   for (const arayuz of Object.values(os.networkInterfaces())) {
     for (const a of arayuz || []) if (a.family === 'IPv4' && !a.internal) liste.push(`http://${a.address}:${PORT}`);
   }
@@ -50,13 +66,21 @@ const TURLER = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.
 
 const sunucu = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
+  // Uygulamalar (APK, .exe) başka bir adresten bağlandığı için izin ver
+  if (url.pathname.startsWith('/api/')) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+  }
   try {
     // --- API ---
-    if (url.pathname === '/api/bilgi') return gonderJson(res, 200, { adresler: adresler(), port: PORT });
+    if (url.pathname === '/api/bilgi') return gonderJson(res, 200, { adresler: adresler(), port: PORT, bulut: BULUT });
 
     if (url.pathname === '/api/oda' && req.method === 'POST') {
+      if (odalar.size >= EN_FAZLA_ODA) return gonderJson(res, 503, { hata: 'Sunucu şu an çok dolu. Biraz sonra tekrar deneyin.' });
       const kod = yeniKod(), id = yeniId();
-      odalar.set(kod, { tahta: id, cihazlar: new Map() });
+      odalar.set(kod, { tahta: id, cihazlar: new Map(), bilinen: new Set(), kuruldu: Date.now() });
       console.log(`Oda kuruldu: ${kod}`);
       return gonderJson(res, 200, { kod, id });
     }
@@ -75,18 +99,17 @@ const sunucu = http.createServer(async (req, res) => {
       const cihaz = { res };
       oda.cihazlar.set(id, cihaz);
       const canli = setInterval(() => res.write(': nabiz\n\n'), 15000);
-      if (id !== oda.tahta) olayYaz(oda.cihazlar.get(oda.tahta), { tip: 'katildi', kim: id });
+      // İnternet bağlantısı kısa süre kopup yeniden bağlanan cihaz yeni katılmış sayılmaz
+      if (id !== oda.tahta && !oda.bilinen.has(id)) { oda.bilinen.add(id); olayYaz(oda.cihazlar.get(oda.tahta), { tip: 'katildi', kim: id }); }
       req.on('close', () => {
         clearInterval(canli);
         if (oda.cihazlar.get(id) === cihaz) oda.cihazlar.delete(id);
-        if (id === oda.tahta) {
-          // Tahta ayrıldıysa kısa bir süre bekle (sayfa yenilenmiş olabilir), sonra odayı kapat
-          setTimeout(() => {
-            if (oda.cihazlar.has(oda.tahta)) return;
-            for (const c of oda.cihazlar.values()) olayYaz(c, { tip: 'kapandi' });
-            odalar.delete(kod); console.log(`Oda kapandı: ${kod}`);
-          }, 20000);
-        } else olayYaz(oda.cihazlar.get(oda.tahta), { tip: 'ayrildi', kim: id });
+        // Kısa bir süre bekle: bağlantı geri gelirse hiçbir şey olmamış gibi devam et
+        setTimeout(() => {
+          if (!odalar.has(kod) || oda.cihazlar.has(id)) return;
+          if (id === oda.tahta) odaKapat(kod);
+          else { oda.bilinen.delete(id); olayYaz(oda.cihazlar.get(oda.tahta), { tip: 'ayrildi', kim: id }); }
+        }, id === oda.tahta ? 60000 : 30000);
       });
       return;
     }
@@ -95,6 +118,7 @@ const sunucu = http.createServer(async (req, res) => {
       const { oda: kod, id, kime, mesaj } = await govdeOku(req);
       const oda = odalar.get(String(kod));
       if (!oda || !id || !mesaj) return gonderJson(res, 404, { hata: 'Oda bulunamadı.' });
+      if (id !== oda.tahta && !oda.bilinen.has(id)) return gonderJson(res, 403, { hata: 'Bu odada değilsin.' });
       if (id === oda.tahta) {
         // Tahtadan: tek bir cihaza ya da herkese
         if (kime) olayYaz(oda.cihazlar.get(kime), mesaj);

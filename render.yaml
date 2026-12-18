@@ -1,0 +1,19 @@
+# Render (render.com) için oyun sunucusu ayarı.
+# Render'da: New > Blueprint > bu depoyu seçin. Sunucu kendiliğinden kurulur.
+# Adres: https://vucut-yarisi.onrender.com (ad alınmışsa Render başka bir ad verir;
+# o zaman package.json > oyunSunucusu satırını yeni adresle değiştirin).
+services:
+  - type: web
+    name: vucut-yarisi
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: node araclar/oyunu_olustur.js
+    startCommand: node sunucu/sunucu.js
+    healthCheckPath: /api/bilgi
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VY_BULUT
+        value: "1"

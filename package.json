@@ -1,18 +1,19 @@
 {
   "name": "vucut-yarisi",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "private": true,
   "description": "Vücut Yarışı: lise biyoloji bilgi yarışması oyunu (bilgisayar, telefon ve tarayıcı)",
+  "oyunSunucusu": "https://vucut-yarisi.onrender.com",
   "main": "masaustu/main.js",
   "author": "biologist966",
   "scripts": {
-    "start": "node araclar/oyunu_olustur.js && node sunucu/sunucu.js",
+    "start": "node araclar/oyunu_olustur.js && electron .",
     "hazirla": "node araclar/oyunu_olustur.js",
     "yazitipi": "node araclar/yazi_tipini_indir.js",
-    "uygulama": "node araclar/oyunu_olustur.js && electron .",
     "exe": "node araclar/oyunu_olustur.js && electron-builder --win portable",
     "kurulum": "node araclar/oyunu_olustur.js && electron-builder --win nsis",
-    "android": "node araclar/oyunu_olustur.js"
+    "android": "node araclar/oyunu_olustur.js",
+    "sunucu": "node araclar/oyunu_olustur.js && node sunucu/sunucu.js"
   },
   "devDependencies": {
     "electron": "^39.0.0",
@@ -21,10 +22,27 @@
   "build": {
     "appId": "com.biologist966.vucutyarisi",
     "productName": "Vücut Yarışı",
-    "directories": { "output": "dist" },
-    "files": ["masaustu/**", "oyun/**", "sunucu/**", "package.json"],
-    "win": { "target": ["portable"], "artifactName": "VucutYarisi-${version}.exe" },
-    "portable": { "artifactName": "VucutYarisi-${version}.exe" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "VucutYarisi-Kurulum-${version}.exe" }
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "masaustu/**",
+      "oyun/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "VucutYarisi-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "VucutYarisi-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "VucutYarisi-Kurulum-${version}.exe"
+    }
   }
 }

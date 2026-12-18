@@ -1,24 +1,13 @@
 // Vücut Yarışı masaüstü uygulaması (Electron): Windows'ta .exe olarak çalışır.
-// Uygulama açılınca birlikte oyun sunucusunu da kendi içinde başlatır;
-// böylece bu bilgisayar tahta olur, telefonlar aynı Wi-Fi'dan bağlanabilir.
-// Çalıştırmak: npm run uygulama    .exe üretmek: npm run exe
-const { app, BrowserWindow, Menu, dialog } = require('electron');
+// Oyun kendi penceresinde açılır. Birlikte oyun için internetteki oyun sunucusuna bağlanır
+// (adres package.json > oyunSunucusu), böylece farklı Wi-Fi'lardaki gruplar aynı odada oynar.
+// Çalıştırmak: npm start    .exe üretmek: npm run exe
+const { app, BrowserWindow, Menu, shell } = require('electron');
 const path = require('path');
-
-process.env.VY_OYUN_KLASORU = path.join(__dirname, '..', 'oyun');
-const sunucu = require('../sunucu/sunucu.js');
 
 let pencere = null;
 
-async function ac() {
-  let port;
-  try {
-    port = await sunucu.baslat(Number(process.env.PORT) || 3000);
-  } catch (e) {
-    dialog.showErrorBox('Vücut Yarışı', `Oyun sunucusu açılamadı: ${e.message}`);
-    app.quit();
-    return;
-  }
+function ac() {
   pencere = new BrowserWindow({
     width: 560,
     height: 940,
@@ -30,7 +19,9 @@ async function ac() {
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
   Menu.setApplicationMenu(null);
-  pencere.loadURL(`http://localhost:${port}/`);
+  pencere.loadFile(path.join(__dirname, '..', 'oyun', 'index.html'));
+  // Oyundaki dış bağlantılar normal tarayıcıda açılsın
+  pencere.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
   pencere.on('closed', () => { pencere = null; });
 }
 

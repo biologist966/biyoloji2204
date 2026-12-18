@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vücut Yarışı demo 11</title>
+<title>Vücut Yarışı demo 12</title>
 <meta name="claude:search" content="Lise biyoloji bilgi yarışması oyununun onuncu demosu. Gruplar aynı Wi-Fi'daki farklı cihazlardan bir oda koduyla birlikte oynayabilir. Organları görünen anatomik bir insan vücudu haritasında Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları birer uçtan başlar; doğru cevap verdikçe renk dalgası ve uçan mikrop efektleriyle komşu organlara yerleşir, sonra yayılmaya çalışır. Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını ve soru süresini seçer. Krem tonlarında sıcak bir tema, el yazısı tarzı yazı tipi ve arka plan müziği vardır.">
 <style>@font-face{font-family:'Patrick Hand';src:url(fonts/PatrickHand.woff2) format('woff2');font-display:swap}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&subset=latin-ext&display=swap">
@@ -55,7 +55,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <button class="big ikinci" id="b-oda">Oda kur <small>Tahta / öğretmen ekranı</small></button>
     <button class="big ikinci" id="b-katil">Odaya katıl <small>Grup telefonu</small></button>
   </div>
-  <span class="tag">Demo 11 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
+  <span class="tag">Demo 12 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
 </section>
 
 <style>
@@ -116,7 +116,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <section class="lobi hide" id="s-lobi">
   <h2>Bekleme odası</h2>
-  <p style="margin:0;color:var(--soft)">Gruplar telefonlarından bu adresi açıp oda kodunu girsin.</p>
+  <p style="margin:0;color:var(--soft)">Gruplar nerede olursa olsun bu kodla katılabilir.</p>
   <div class="kod" id="l-kod">····</div>
   <div class="adres" id="l-adres"></div>
   <div class="katilan" id="l-liste"></div>
@@ -875,36 +875,56 @@ function cevapla(k){
 /* ---------- Birlikte oyun: tahta ve grup telefonları ----------
    Oyunu tahta (öğretmen ekranı) yürütür. Sunucu yalnızca mesajları iletir.
    Telefonlar soruları cevaplar ve sıraları gelince hedef seçer; harita ve efektler herkeste görünür. */
-const Ag = {mod:null, kod:null, id:null, es:null, oyuncular:{}, benim:null, adresler:[]};
-const agPost = (yol, veri) => fetch(yol, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(veri)}).then(r => r.json());
+// İnternetteki oyun sunucusu (package.json > oyunSunucusu). Oyun bir sunucudan açıldıysa önce o denenir.
+const BULUT = '__SUNUCU__'.replace(/\/+$/, '');
+const Ag = {mod:null, kod:null, id:null, es:null, oyuncular:{}, benim:null, adresler:[], api:BULUT, bulut:true};
+const agPost = (yol, veri) => fetch(Ag.api + yol, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(veri)}).then(r => r.json());
 function yayin(mesaj, kime){ if (Ag.mod === 'tahta' && Ag.kod) agPost('/api/gonder', {oda:Ag.kod, id:Ag.id, kime, mesaj}).catch(() => {}); }
 function tahtaya(mesaj){ if (Ag.mod === 'oyuncu' && Ag.kod) agPost('/api/gonder', {oda:Ag.kod, id:Ag.id, mesaj}).catch(() => {}); }
 function dinle(isle){
   Ag.es?.close();
-  Ag.es = new EventSource(`/api/olay?oda=${encodeURIComponent(Ag.kod)}&id=${encodeURIComponent(Ag.id)}`);
+  Ag.es = new EventSource(`${Ag.api}/api/olay?oda=${encodeURIComponent(Ag.kod)}&id=${encodeURIComponent(Ag.id)}`);
   Ag.es.onmessage = e => { try { isle(JSON.parse(e.data)); } catch (h) { console.error(h); } };
 }
 const haritaVeri = () => ({sahip:S.sahip, deger:S.deger, odak:S.odak, elendi:S.elendi, faz:S.faz, hamle:S.hamle, oyuncular:S.oyuncular, tur:S.tur});
-// Sunucu varsa (npm start ile açıldıysa) birlikte oyun düğmelerini göster
-if (location.protocol.startsWith('http')) fetch('/api/bilgi').then(r => r.ok ? r.json() : null).then(b => { if (b && Array.isArray(b.adresler)) { Ag.adresler = b.adresler; $('agbtn').classList.remove('hide'); } }).catch(() => {});
+// Birlikte oyun: oyun bir sunucudan açıldıysa (npm start ya da internet) o sunucu, değilse internetteki sunucu
+const bilgiAl = (taban, ms) => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return fetch(taban + '/api/bilgi', {signal:c.signal}).then(r => r.ok ? r.json() : null).catch(() => null); };
+(async () => {
+  if (location.protocol.startsWith('http')){
+    const b = await bilgiAl('', 3000);
+    if (b && Array.isArray(b.adresler)){ Object.assign(Ag, {api:'', adresler:b.adresler, bulut:!!b.bulut || !b.adresler.length}); $('agbtn').classList.remove('hide'); return; }
+  }
+  if (BULUT.startsWith('http')){ $('agbtn').classList.remove('hide'); bilgiAl(BULUT, 90000); } // sunucuyu önceden uyandır
+})();
+// Sunucu uykudaysa ilk bağlantı uzun sürebilir: bekleme mesajı göster
+async function baglan(is){
+  const t = setTimeout(() => { $('banner').innerHTML = `<div><small>Bağlantı</small><h2>Sunucuya bağlanılıyor…</h2><p>Sunucu bir süredir kullanılmadıysa uyanması 1 dakika kadar sürebilir.</p></div>`; $('banner').classList.remove('hide'); }, 1500);
+  try { return await is(); } finally { clearTimeout(t); if ($('banner').textContent.includes('bağlanılıyor')) $('banner').classList.add('hide'); }
+}
 
 /* --- Tahta --- */
 $('b-oda').onclick = () => { Ses.baslat(); Ag.mod = 'tahta-kur'; $('b-kur').textContent = 'Oda aç'; kurulumEkrani(); };
 $('b-start').addEventListener('click', () => { Ag.mod = null; $('b-kur').textContent = 'Rolleri seç'; }, true);
 async function odaAc(){
   try {
-    const r = await agPost('/api/oda', {});
+    const r = await baglan(() => agPost('/api/oda', {}));
+    if (r.hata) return alertYok(r.hata);
     Object.assign(Ag, {mod:'tahta', kod:r.kod, id:r.id, oyuncular:{}});
     dinle(tahtaIsle); lobiCiz(); goster('lobi'); scrollTo(0,0);
-  } catch { alertYok('Sunucuya ulaşılamadı. Sunucu penceresi açık mı?'); }
+  } catch { alertYok('Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.'); }
 }
 const alertYok = m => { $('banner').innerHTML = `<div><small>Bağlantı</small><h2>Sorun var</h2><p>${esc(m)}</p><button class="go" id="b-ok">Tamam</button></div>`; $('banner').classList.remove('hide'); $('b-ok').onclick = () => $('banner').classList.add('hide'); };
 const doluRoller = () => Object.values(Ag.oyuncular).map(o => o.rol);
 function lobiYay(kime){ yayin({tip:'lobi', dolu:doluRoller(), grup:A.grup}, kime); }
 function lobiCiz(){
   $('l-kod').textContent = Ag.kod;
-  const ana = Ag.adresler.find(a => /\/\/(192\.168|10\.|172\.)/.test(a)) || Ag.adresler[0] || location.origin;
-  $('l-adres').innerHTML = `Telefonda açılacak adres:<b>${esc(ana)}</b>${Ag.adresler.length > 1 ? `<small style="color:var(--soft)">Diğer: ${Ag.adresler.filter(a => a !== ana).map(esc).join(', ')}</small>` : ''}`;
+  if (Ag.bulut){
+    const web = Ag.api || location.origin;
+    $('l-adres').innerHTML = `Gruplar Vücut Yarışı uygulamasında “Odaya katıl”a basıp bu kodu girsin.<small style="color:var(--soft)">Uygulaması olmayan tarayıcıdan açabilir: ${esc(web)}</small>`;
+  } else {
+    const ana = Ag.adresler.find(a => /\/\/(192\.168|10\.|172\.)/.test(a)) || Ag.adresler[0] || location.origin;
+    $('l-adres').innerHTML = `Telefonda açılacak adres:<b>${esc(ana)}</b>${Ag.adresler.length > 1 ? `<small style="color:var(--soft)">Diğer: ${Ag.adresler.filter(a => a !== ana).map(esc).join(', ')}</small>` : ''}`;
+  }
   const insanlar = Object.values(Ag.oyuncular);
   const satirlar = insanlar.map(o => `<div class="ky">${ICON[o.rol]()}<div>${R[o.rol].ad}<small>${esc(o.ad || 'Grup')} · telefondan</small></div></div>`);
   for (let i = insanlar.length; i < A.grup; i++) satirlar.push(`<div class="ky bos"><div>Boş yer<small>Kimse katılmazsa bilgisayar oynar</small></div></div>`);
@@ -965,12 +985,12 @@ $('f-katil').addEventListener('submit', async e => {
   const kod = $('kod').value.trim();
   if (!/^\d{4}$/.test(kod)) { $('k-hata').textContent = 'Oda kodu 4 rakamdır.'; return; }
   try {
-    const r = await agPost('/api/katil', {kod});
+    const r = await baglan(() => agPost('/api/katil', {kod}));
     if (r.hata) { $('k-hata').textContent = r.hata; return; }
     Object.assign(Ag, {mod:'oyuncu', kod:r.kod, id:r.id});
     dinle(oyuncuIsle);
     $('f-katil').classList.add('hide'); $('k-rol').classList.remove('hide');
-  } catch { $('k-hata').textContent = 'Sunucuya ulaşılamadı.'; }
+  } catch { $('k-hata').textContent = 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.'; }
 });
 $('k-rgrid').onclick = e => { const c = e.target.closest('.rcard'); if (!c || c.disabled) return; tahtaya({tip:'rolsec', rol:c.dataset.r, ad:$('ad').value.trim()}); };
 function rolKartlari(dolu, grup){
