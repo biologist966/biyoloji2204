@@ -51,8 +51,13 @@ function gonderJson(res, kod, veri) {
 }
 
 function olayYaz(cihaz, veri) {
-  if (cihaz && cihaz.res && !cihaz.res.writableEnded) cihaz.res.write(`data: ${JSON.stringify(veri)}\n\n`);
+  if (!cihaz || !cihaz.res || cihaz.res.writableEnded || cihaz.res.destroyed) return;
+  try { cihaz.res.write(`data: ${JSON.stringify(veri)}\n\n`); } catch (e) { console.error('Yazılamadı:', e.message); }
 }
+
+// Beklenmedik bir hata tek bir bağlantıyı etkilesin, bütün sunucuyu kapatmasın
+process.on('uncaughtException', e => console.error('Beklenmedik hata (sunucu çalışmaya devam ediyor):', e));
+process.on('unhandledRejection', e => console.error('Yakalanmamış hata (sunucu çalışmaya devam ediyor):', e));
 
 function govdeOku(req) {
   return new Promise((ok, hata) => {
@@ -98,7 +103,8 @@ const sunucu = http.createServer(async (req, res) => {
       res.write(': bagli\n\n');
       const cihaz = { res };
       oda.cihazlar.set(id, cihaz);
-      const canli = setInterval(() => res.write(': nabiz\n\n'), 15000);
+      const canli = setInterval(() => { if (!res.writableEnded && !res.destroyed) try { res.write(': nabiz\n\n'); } catch {} }, 15000);
+      res.on('error', () => {});
       // İnternet bağlantısı kısa süre kopup yeniden bağlanan cihaz yeni katılmış sayılmaz
       if (id !== oda.tahta && !oda.bilinen.has(id)) { oda.bilinen.add(id); olayYaz(oda.cihazlar.get(oda.tahta), { tip: 'katildi', kim: id }); }
       req.on('close', () => {
