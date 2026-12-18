@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** Demo 8 (prototip). Tek cihazda oynanır, diğer grupları bilgisayar oynar.
+**Durum:** Demo 9 (prototip). Tek cihazda oynanır, diğer grupları bilgisayar oynar.
 
 ## Bilgisayarda oynamak
 
