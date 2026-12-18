@@ -15,9 +15,23 @@ android {
         versionName "0.11"
     }
 
+    // İmza bilgileri GitHub Secrets'tan gelir; anahtar asla depoya konmaz
+    signingConfigs {
+        release {
+            def dosya = System.getenv("VY_ANAHTAR_DOSYASI")
+            if (dosya) {
+                storeFile file(dosya)
+                storePassword System.getenv("VY_ANAHTAR_SIFRESI")
+                keyAlias System.getenv("VY_ANAHTAR_ADI")
+                keyPassword System.getenv("VY_ANAHTAR_ADI_SIFRESI")
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
+            if (System.getenv("VY_ANAHTAR_DOSYASI")) signingConfig signingConfigs.release
         }
     }
 

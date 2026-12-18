@@ -1,0 +1,106 @@
+# Sürüm (Release) oluşturur: Android APK + Windows .exe
+# Çalıştırmak: GitHub > Actions > "Sürüm oluştur" > Run workflow
+# ya da "v" ile başlayan bir etiket gönderin (ör. v0.11.0).
+name: Sürüm oluştur
+
+on:
+  workflow_dispatch:
+    inputs:
+      surum:
+        description: "Sürüm etiketi (ör. v0.11.0)"
+        required: true
+        default: "v0.11.0"
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  SURUM: ${{ github.event.inputs.surum || github.ref_name }}
+
+jobs:
+  android:
+    name: Android (APK / AAB)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Oyunu oluştur ve android klasörüne kopyala
+        run: node araclar/oyunu_olustur.js
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: SDK 36 kur
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+      - name: İmza anahtarını hazırla (varsa)
+        env:
+          ANAHTAR_BASE64: ${{ secrets.ANDROID_ANAHTAR_BASE64 }}
+        run: |
+          if [ -n "$ANAHTAR_BASE64" ]; then
+            echo "$ANAHTAR_BASE64" | base64 -d > "$RUNNER_TEMP/anahtar.jks"
+            echo "VY_ANAHTAR_DOSYASI=$RUNNER_TEMP/anahtar.jks" >> "$GITHUB_ENV"
+          fi
+      - name: Derle
+        working-directory: android
+        env:
+          VY_ANAHTAR_SIFRESI: ${{ secrets.ANDROID_ANAHTAR_SIFRESI }}
+          VY_ANAHTAR_ADI: ${{ secrets.ANDROID_ANAHTAR_ADI }}
+          VY_ANAHTAR_ADI_SIFRESI: ${{ secrets.ANDROID_ANAHTAR_ADI_SIFRESI }}
+        run: |
+          mkdir -p ../cikti
+          if [ -n "$VY_ANAHTAR_DOSYASI" ]; then
+            gradle --no-daemon assembleRelease bundleRelease
+            cp app/build/outputs/apk/release/app-release.apk "../cikti/VucutYarisi-$SURUM.apk"
+            cp app/build/outputs/bundle/release/app-release.aab "../cikti/VucutYarisi-$SURUM-PlayStore.aab"
+          else
+            gradle --no-daemon assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk "../cikti/VucutYarisi-$SURUM-deneme.apk"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: cikti/*
+
+  windows:
+    name: Windows (.exe)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*.exe
+
+  surum:
+    name: Sürüm sayfası
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dosyalar
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.SURUM }}
+          name: Vücut Yarışı ${{ env.SURUM }}
+          files: dosyalar/*
+          body: |
+            **Windows:** `VucutYarisi-….exe` dosyasını indirip çift tıklayın (kurulum gerekmez).
+            Windows uyarı verirse: Ek bilgi → Yine de çalıştır.
+
+            **Android:** `.apk` dosyasını telefona indirip açın (bilinmeyen kaynaklara izin vermeniz gerekebilir).
+            `-deneme.apk` imzasız deneme sürümüdür; Play Store'a `.aab` dosyası yüklenir.
