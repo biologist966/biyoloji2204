@@ -1,6 +1,6 @@
 {
   "name": "vucut-yarisi",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "private": true,
   "description": "Vücut Yarışı: lise biyoloji bilgi yarışması oyunu (bilgisayar, telefon ve tarayıcı)",
   "oyunSunucusu": "https://vucut-yarisi.onrender.com",

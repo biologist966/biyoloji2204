@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** Demo 12 (prototip). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
+**Durum:** Demo 13 (prototip). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
 
 ## Birlikte oynamak (farklı yerlerden, internet üzerinden)
 
@@ -28,6 +28,15 @@ Depoya her gönderimde Render sunucuyu kendiliğinden günceller. Odalar sunucun
 ### Aynı Wi-Fi'da, internetsiz
 
 `npm run sunucu` ile bilgisayarda yerel bir sunucu açılır; telefonlar ekranda yazan `http://192.168…:3000` adresini tarayıcıdan açar.
+
+## Seri modu (tek kişi, bota karşı)
+
+Ana ekranda **Seri modu**. Saldıran (Virüs, Bakteri, Mantar) ya da savunan (Savunma Hücreleri) olursun.
+Her karşılaşmada sana ve bota aynı 3 soru gelir. Kazandıkça serin artar ve bot güçlenir; ilk yenilgide oyun biter.
+
+## Rekorlar
+
+Ana ekranda **Rekorlar**: tek cihazdaki en yüksek puan, kazanılan oyunlar, en uzun saldırı ve savunma serisi, bir seride en çok doğru. Rekorlar o cihazda saklanır.
 
 ## Tek cihazda oynamak
 
@@ -102,7 +111,11 @@ Uygulama kimliği (`com.biologist966.vucutyarisi`) Play Store'a ilk yüklemeden 
 
 1. **Başlangıç:** Her grup vücudun bir ucundan başlar (başlangıç bölgesi 1000 puan, direnç 2).
 2. **Yerleşme:** Herkese aynı soru gelir. Doğru bilenler hız sırasıyla en yakın boş organa kendiliğinden yerleşir. Her grup 4 bölgeye ulaşınca biter. Bölge başına 200 puan.
-3. **Yayılma (6 tur):** Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler, cevap hızına göre sırayla, kendi organlarına komşu bir organ seçer: boş organa yerleşir ya da başka grubun organını alır. Bir grup, kendisinden daha hızlı doğru cevap veren grubun organını alamaz. Alınan organ 400 puan olur. Başlangıç bölgesi 2 kez seçilirse düşer ve o grubun organları karşı gruba geçer.
+3. **Yayılma (6 tur):** Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler, cevap hızına göre sırayla, kendi organlarına komşu bir organ seçer.
+   - Vücutta boş organ kaldıkça yalnızca boş organlara yerleşilir; rakibin organına ancak bütün organlar dolunca geçilir.
+   - Bir grup, kendisinden daha hızlı doğru cevap veren grubun organını seçemez.
+   - Rakibin organı seçilince **3 soruluk karşılaşma** olur: iki gruba aynı sorular gelir, daha çok doğru bilen kazanır, eşitlikte toplam süresi az olan. Saldıran kazanırsa organı alır (400 puan); savunan kazanırsa organı korur (+100 puan).
+   - Başlangıç bölgesi 2 kez kaybedilirse düşer ve o grubun organları karşı gruba geçer.
 4. En çok puanı toplayan grup kazanır.
 
 Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını (2–4) ve soru süresini (10–30 sn) seçer.

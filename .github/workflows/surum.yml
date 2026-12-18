@@ -1,15 +1,15 @@
 # Sürüm (Release) oluşturur: Android APK + Windows .exe
 # Çalıştırmak: GitHub > Actions > "Sürüm oluştur" > Run workflow
-# ya da "v" ile başlayan bir etiket gönderin (ör. v0.12.0).
+# ya da "v" ile başlayan bir etiket gönderin (ör. v0.13.0).
 name: Sürüm oluştur
 
 on:
   workflow_dispatch:
     inputs:
       surum:
-        description: "Sürüm etiketi (ör. v0.12.0)"
+        description: "Sürüm etiketi (ör. v0.13.0)"
         required: true
-        default: "v0.12.0"
+        default: "v0.13.0"
   push:
     tags: ["v*"]
 

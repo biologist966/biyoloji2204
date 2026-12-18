@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vücut Yarışı demo 12</title>
+<title>Vücut Yarışı demo 13</title>
 <meta name="claude:search" content="Lise biyoloji bilgi yarışması oyununun onuncu demosu. Gruplar aynı Wi-Fi'daki farklı cihazlardan bir oda koduyla birlikte oynayabilir. Organları görünen anatomik bir insan vücudu haritasında Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları birer uçtan başlar; doğru cevap verdikçe renk dalgası ve uçan mikrop efektleriyle komşu organlara yerleşir, sonra yayılmaya çalışır. Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını ve soru süresini seçer. Krem tonlarında sıcak bir tema, el yazısı tarzı yazı tipi ve arka plan müziği vardır.">
 <style>@font-face{font-family:'Patrick Hand';src:url(fonts/PatrickHand.woff2) format('woff2');font-display:swap}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&subset=latin-ext&display=swap">
@@ -55,10 +55,16 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <button class="big ikinci" id="b-oda">Oda kur <small>Tahta / öğretmen ekranı</small></button>
     <button class="big ikinci" id="b-katil">Odaya katıl <small>Grup telefonu</small></button>
   </div>
-  <span class="tag">Demo 12 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
+  <div class="agbtn">
+    <button class="big ikinci" id="b-seri">Seri modu <small>Tek kişi, bota karşı</small></button>
+    <button class="big ikinci" id="b-rekor">Rekorlar <small>En iyi skorların</small></button>
+  </div>
+  <span class="tag">Demo 13 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
 </section>
 
 <style>
+.geri{align-self:flex-start;background:var(--bg2);font-size:19px;padding:6px 16px 6px 12px;box-shadow:0 2px 0 var(--line);display:flex;align-items:center;gap:4px}
+.geri svg{width:18px;height:18px}
 .setup{flex:1;padding:20px 16px 28px;display:flex;flex-direction:column;gap:18px}
 .setup h2{font-size:36px;color:var(--accent);padding-right:120px}
 .setup>p{margin:-10px 0 0;color:var(--soft)}
@@ -74,6 +80,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .uyar{color:#a4461c;display:block;margin-top:4px}
 </style>
 <section class="setup hide" id="s-setup">
+  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
   <h2>Oyunu kur</h2>
   <p>Kuralları oyunu kuran kişi belirler.</p>
   <div class="grp"><h3>Sınıf seviyesi <small>birden fazla seçilebilir</small></h3><div class="seg" id="a-sinif"></div></div>
@@ -115,6 +122,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .rgrid .rcard:disabled{opacity:.35;cursor:not-allowed}
 </style>
 <section class="lobi hide" id="s-lobi">
+  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
   <h2>Bekleme odası</h2>
   <p style="margin:0;color:var(--soft)">Gruplar nerede olursa olsun bu kodla katılabilir.</p>
   <div class="kod" id="l-kod">····</div>
@@ -124,6 +132,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <span class="tag" id="l-not"></span>
 </section>
 <section class="lobi hide" id="s-katil">
+  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
   <h2>Odaya katıl</h2>
   <form class="giris" id="f-katil">
     <label for="kod">Oda kodu</label>
@@ -141,6 +150,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </section>
 
 <section class="roles hide" id="s-roles">
+  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
   <h2>Rolünü seç</h2>
   <p id="rnot"></p>
   <div class="rgrid" id="rgrid"></div>
@@ -234,6 +244,32 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .why small{display:block;color:var(--soft);margin-top:4px;font-size:15px}
 .res .go{background:var(--accent);color:#fff;font-size:21px;box-shadow:0 3px 0 #d95a28}
 </style>
+<style>
+.seri,.rekor{flex:1;padding:20px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.seri h2,.rekor h2{font-size:36px;color:var(--accent);padding-right:120px}
+.seri>p,.rekor>p{margin:0;color:var(--soft)}
+.rkart{background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 3px 0 var(--line);display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center}
+.rkart svg{width:52px;height:52px}
+.rkart b{font-size:21px;font-weight:400;display:block;line-height:1.15}
+.rkart small{color:var(--soft);font-size:15px}
+.rkart .n{font-size:30px;color:var(--accent)}
+.yenirekor{background:#ffe08a;color:#7a4b00;border-radius:999px;padding:4px 14px;font-size:19px;animation:pop .4s ease-out}
+</style>
+<section class="seri hide" id="s-seri">
+  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
+  <h2>Seri modu</h2>
+  <p>Bota karşı tek başına oynarsın. Her karşılaşmada ikinize aynı 3 soru gelir; daha çok doğru bilen kazanır, eşitlikte daha hızlı olan. Her kazandığın karşılaşma serini bir artırır, bot da giderek güçlenir. İlk yenilgide oyun biter.</p>
+  <div class="rgrid" id="seri-grid"></div>
+  <div class="ozet" id="seri-ozet"></div>
+</section>
+<section class="rekor hide" id="s-rekor">
+  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
+  <h2>Rekorlar</h2>
+  <p>Bu cihazda oynanan oyunların en iyileri.</p>
+  <div id="rekor-liste" style="display:grid;gap:10px"></div>
+  <button class="geri" id="b-rsifir" type="button" style="align-self:center;margin-top:6px">Rekorları sıfırla</button>
+</section>
+
 <div class="sheet hide" id="s-q"><div class="qbox" id="qbox"></div></div>
 
 <style>
@@ -242,6 +278,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .banner small{color:var(--accent);font-size:17px}
 .banner h2{font-size:34px}
 .banner p{margin:0;color:var(--soft)}
+.bekleyazi{color:var(--soft);font-size:17px;text-align:center;margin:4px 0 0;animation:bob 1.8s ease-in-out infinite}
 .banner .go{background:var(--accent);color:#fff;box-shadow:0 3px 0 #d95a28;font-size:21px}
 .banner ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left}
 .banner li{display:flex;gap:8px;align-items:center}
@@ -445,7 +482,7 @@ function enYakinBos(p){
 }
 const kaynak = (p, id) => { const k = KOMSU[id].filter(x => S.sahip[x] === p); return k.length ? M[rnd(k)] : M[id]; };
 
-function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end']) $(id).classList.toggle('hide', id !== 's-'+ekran); }
+function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor']) $(id).classList.toggle('hide', id !== 's-'+ekran); }
 $('crew').innerHTML = ROLLER.map(r => ICON[r.id]()).join('');
 $('b-menu').onclick = () => {
   $('banner').innerHTML = `<div><small>Menü</small><h2>Ne yapmak istersin?</h2><p>Ana menüye dönersen bu oyun biter.</p><button class="go" id="b-devam">Oyuna devam et</button><button id="b-cik" style="background:var(--bg2)">Ana menüye dön</button></div>`;
@@ -454,6 +491,18 @@ $('b-menu').onclick = () => {
   $('b-cik').onclick = () => { S = null; location.reload(); };
 };
 $('b-start').onclick = () => { Ses.baslat(); kurulumEkrani(); };
+// Her sayfadaki "Geri" düğmesi
+function odadanCik(){ Ag.es?.close(); Object.assign(Ag, {mod:null, kod:null, id:null, es:null, oyuncular:{}, benim:null}); $('b-kur').textContent = 'Rolleri seç'; }
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-geri]'); if (!g) return;
+  const ekran = g.closest('section').id;
+  if (ekran === 's-setup'){ if (Ag.mod === 'tahta-kur') odadanCik(); goster('start'); }
+  else if (ekran === 's-roles') kurulumEkrani();
+  else if (ekran === 's-lobi'){ odadanCik(); Ag.mod = 'tahta-kur'; $('b-kur').textContent = 'Oda aç'; kurulumEkrani(); }
+  else if (ekran === 's-katil'){ odadanCik(); $('kod').value = ''; $('k-hata').textContent = ''; goster('start'); }
+  else goster('start');
+  scrollTo(0,0);
+});
 $('b-kur').onclick = () => { if (Ag.mod === 'tahta-kur') return odaAc(); S = yeni(); rolEkrani(); };
 function rolEkrani(){
   $('rnot').textContent = `Kalan rollerden ${A.grup-1} tanesini bilgisayar alacak.`;
@@ -532,8 +581,9 @@ function isaretler(){
 }
 const onceki = {};
 function skorlar(){
-  const f = {yerlesme:['2. evre','Yerleşme'], yayilma:['3. evre',`Yayılma ${Math.max(1, Math.min(S.hamle, A.saldiri))}/${A.saldiri}`]}[S.faz] || ['1. evre','Başlangıç'];
+  const f = {yerlesme:['2. evre','Yerleşme'], yayilma:['3. evre',`Yayılma ${Math.max(1, Math.min(S.hamle, A.saldiri))}/${A.saldiri}`], seri:['Seri modu',`Seri ${S.seri || 0}`]}[S.faz] || ['1. evre','Başlangıç'];
   $('phase').innerHTML = `<small>${f[0]}</small>${f[1]}`;
+  if (S.mod === 'seri'){ $('scores').innerHTML = S.oyuncular.map(p => `<span class="chip ${p===S.ben?'me':''}" title="${R[p].ad}">${ICON[p]()}${bolgeleri(p).length} organ</span>`).join(''); return; }
   $('scores').innerHTML = S.oyuncular.map(p => { const v = puan(p), deg = onceki[p] !== undefined && onceki[p] !== v; onceki[p] = v;
     return `<span class="chip ${p===S.ben?'me':''} ${S.elendi[p]?'out':''} ${deg?'bump':''}" title="${R[p].ad}">${ICON[p]()}${v}</span>`; }).join('');
 }
@@ -636,8 +686,13 @@ function duyuru(ust, baslik, metin, ek = ''){
   return new Promise(res => {
     $('banner').innerHTML = `<div><small>${ust}</small><h2>${baslik}</h2><p>${metin}</p>${ek}<button class="go" id="b-ok">Tamam</button></div>`;
     $('banner').classList.remove('hide'); $('b-ok').focus({preventScroll:true});
-    $('b-ok').onclick = () => { $('banner').classList.add('hide'); res(); };
+    $('b-ok').onclick = () => { $('banner').classList.add('hide'); yayin({tip:'duyuruKapat'}); res(); };
   });
+}
+// Telefonda: öğretmen bilgisayarı "Tamam" deyince kendiliğinden kapanır
+function duyuruGoster(ust, baslik, metin, ek = ''){
+  $('banner').innerHTML = `<div><small>${ust}</small><h2>${baslik}</h2><p>${metin}</p>${ek}<p class="bekleyazi">Öğretmen ekranından devam edilecek…</p></div>`;
+  $('banner').classList.remove('hide');
 }
 let secimCoz = null;
 function bolgeSectir(sec){ guncelle(sec); return new Promise(res => { secimCoz = res; }); }
@@ -680,7 +735,8 @@ async function yerlesmeTuru(){
   }
   return canli().some(yerlesebilir);
 }
-const hedefler = p => IDS.filter(id => S.sahip[id] !== p && (!S.sahip[id] || !S.elendi[S.sahip[id]]) && komsuMu(p, id));
+// Vücutta boş organ kaldıkça yalnızca boş organlara yayılınır; rakibin organına ancak bütün organlar dolunca geçilir
+const hedefler = p => { const h = IDS.filter(id => S.sahip[id] !== p && (!S.sahip[id] || !S.elendi[S.sahip[id]]) && komsuMu(p, id)); return bos().length ? h.filter(id => !S.sahip[id]) : h; };
 // Yayılma: soru bütün gruplara aynı anda gelir; doğru cevap verenler hız sırasıyla birer hedef seçer.
 // Bir grup, kendisinden daha hızlı doğru cevap veren grubun organına yayılamaz.
 async function yayilmaTuru(){
@@ -695,10 +751,11 @@ async function yayilmaTuru(){
     const p = sira[i]; if (S.elendi[p]) continue;
     const onde = new Set(sira.slice(0, i));
     const h = hedefler(p).filter(id => !S.sahip[id] || !onde.has(S.sahip[id]));
-    if (!h.length){ durum(p, `${R[p].ad} yayılamıyor`, 'Komşusunda seçebileceği organ yok.'); await wait(1000); continue; }
+    const tumuDolu = !bos().length;
+    if (!h.length){ durum(p, `${R[p].ad} yayılamıyor`, bos().length ? 'Komşusunda boş organ yok. Bütün organlar dolmadan rakibin organına geçilemez.' : 'Komşusunda seçebileceği organ yok.'); await wait(1000); continue; }
     await bildir(p, p === S.ben ? 'Sıra sende!' : `Sıra ${R[p].ad} grubunda`);
     let id;
-    if (p === S.ben){ durum(p, 'Hedefini seç', 'Kendi organına komşu, parlayan bir organa dokun.'); id = await bolgeSectir(h); }
+    if (p === S.ben){ durum(p, 'Hedefini seç', tumuDolu ? 'Parlayan bir organa dokun. Rakibin organını seçersen 3 soruluk karşılaşma olur.' : 'Parlayan boş bir organa dokun.'); id = await bolgeSectir(h); }
     else if (S.uzak?.[p]){ durum(p, `${R[p].ad} hedefini seçiyor…`, 'Grup telefonundan parlayan bir organa dokunuyor.'); guncelle(h); id = await uzakSec(p, h); guncelle(); }
     else {
       durum(p, `${R[p].ad} hedef seçiyor…`, `${i+1}. sırada`); guncelle(); await wait(800);
@@ -708,19 +765,28 @@ async function yayilmaTuru(){
     const sahibi = S.sahip[id] || null, src = kaynak(p, id);
     okCiz(src, M[id], R[p].hex); await wait(600); okSil();
     if (!sahibi){ durum(p, `${R[p].ad} ${AD[id]} bölgesine yerleşiyor`, `Boş organ, ${PUAN.yerlesme} puan`); await yerles(p, id, PUAN.yerlesme, src); }
-    else if (S.odak[sahibi]?.bolge === id){
-      S.odak[sahibi].can--;
-      if (S.odak[sahibi].can <= 0){
-        durum(p, `${R[p].ad}, ${R[sahibi].ad} grubunun başlangıç bölgesini düşürdü`, `${R[sahibi].ad} oyundan çıkıyor, organları ${R[p].ad} grubuna geçiyor.`);
-        const devir = bolgeleri(sahibi).filter(x => x !== id);
-        await yerles(p, id, S.deger[id], src);
-        for (const x of devir){ S.sahip[x] = null; await yerles(p, x, S.deger[x], M[id]); }
-        S.elendi[sahibi] = true; guncelle();
-      } else { durum(p, `${R[p].ad}, ${R[sahibi].ad} başlangıç bölgesini zayıflattı`, `Bölgenin ${S.odak[sahibi].can} direnci kaldı.`); await hasar(id, p); }
-    } else {
-      const deger = Math.max(S.deger[id] || 0, PUAN.yayilma);
-      durum(p, p === 'savunma' ? `Savunma Hücreleri ${AD[id]} bölgesini temizliyor` : `${R[p].ad} ${AD[id]} bölgesine yerleşiyor`, `${R[sahibi].ad} bu organı kaybetti. Organ artık ${deger} puan.`);
-      await yerles(p, id, deger, src);
+    else {
+      // Organın sahibi savunur: 3 soruluk karşılaşma
+      const {kazanan, skor} = await duello(p, sahibi, id);
+      const sk = `${skor[p].d}–${skor[sahibi].d}`;
+      if (kazanan !== p){
+        S.deger[id] = (S.deger[id] || 0) + PUAN.koruma;
+        durum(sahibi, `${R[sahibi].ad} ${AD[id]} bölgesini savundu`, `Karşılaşma ${sk} bitti. Organa ${PUAN.koruma} puan eklendi.`);
+        await koru(id, sahibi);
+      } else if (S.odak[sahibi]?.bolge === id){
+        S.odak[sahibi].can--;
+        if (S.odak[sahibi].can <= 0){
+          durum(p, `${R[p].ad}, ${R[sahibi].ad} grubunun başlangıç bölgesini düşürdü`, `Karşılaşma ${sk}. ${R[sahibi].ad} oyundan çıkıyor, organları ${R[p].ad} grubuna geçiyor.`);
+          const devir = bolgeleri(sahibi).filter(x => x !== id);
+          await yerles(p, id, S.deger[id], src);
+          for (const x of devir){ S.sahip[x] = null; await yerles(p, x, S.deger[x], M[id]); }
+          S.elendi[sahibi] = true; guncelle();
+        } else { durum(p, `${R[p].ad}, ${R[sahibi].ad} başlangıç bölgesini zayıflattı`, `Karşılaşma ${sk}. Bölgenin ${S.odak[sahibi].can} direnci kaldı.`); await hasar(id, p); }
+      } else {
+        const deger = Math.max(S.deger[id] || 0, PUAN.yayilma);
+        durum(p, p === 'savunma' ? `Savunma Hücreleri ${AD[id]} bölgesini temizledi` : `${R[p].ad} ${AD[id]} bölgesini aldı`, `Karşılaşma ${sk}. Organ artık ${deger} puan.`);
+        await yerles(p, id, deger, src);
+      }
     }
   }
   return canli().length > 1;
@@ -738,6 +804,27 @@ async function sonucUygula(s){
   else if (tur === 'koru') await koru(bolge, savunan);
 }
 
+/* ---------- Karşılaşma: 3 soru, çok doğru bilen kazanır; eşitlikte toplam süresi az olan ---------- */
+async function duello(sal, sav, id){
+  const skor = {[sal]:{d:0, t:0}, [sav]:{d:0, t:0}};
+  const izlenir = sal === S.ben || sav === S.ben || S.uzak?.[sal] || S.uzak?.[sav];
+  if (!izlenir){
+    // İki bilgisayar grubu arasındaki karşılaşma hızlıca sonuçlanır
+    durum(sal, `${R[sal].ad} ile ${R[sav].ad} ${AD[id]} için karşılaşıyor`, '3 soruluk karşılaşma');
+    for (let i = 0; i < 3; i++){ const q = soruSec(id); for (const p of [sal, sav]){ const c = botCevap(p, q), ok = c.dogru && c.sure !== null; skor[p].d += ok ? 1 : 0; skor[p].t += ok ? c.sure : A.sure; } }
+    await wait(1200);
+  } else {
+    await bildir(sav, `${AD[id]} için karşılaşma!`);
+    for (let no = 1; no <= 3; no++){
+      await soruTuru({mod:'duello', katilan:[sal, sav], bolge:id, saldiran:sal, savunan:sav, no, skor});
+      if (Math.abs(skor[sal].d - skor[sav].d) > 3 - no) break; // sonuç belli oldu
+    }
+  }
+  const a = skor[sal], b = skor[sav];
+  const kazanan = a.d > b.d || (a.d === b.d && a.d > 0 && a.t < b.t) ? sal : sav;
+  return {kazanan, skor};
+}
+
 /* ---------- Soru ---------- */
 let Q = null, t0 = 0, raf = 0, bitti = true, sonucCoz = null, sonSn = 99;
 function soruSec(bid){
@@ -750,7 +837,12 @@ function soruSec(bid){
   const q = rnd(havuz); S.kullanilan.push(q.id); return q;
 }
 const okumaSure = q => Math.min(4, 1.2 + q.soru.split(/\s+/).length * 0.22);
-function botCevap(p, q){ const dogru = Math.random() < (BOT_DOGRU[q.zorluk] || .6), sure = +(1.5 + Math.random()*0.9*A.sure).toFixed(1); return {rol:p, dogru, sure: sure > A.sure ? null : sure}; }
+function botCevap(p, q){
+  const g = S?.mod === 'seri' ? Math.min(S.seri, 12) : 0; // seri modunda bot her galibiyetle güçlenir
+  const dogru = Math.random() < Math.min(.93, (BOT_DOGRU[q.zorluk] || .6) + g * .03);
+  const sure = +(1.4 + Math.random() * (0.9 - g * .04) * A.sure).toFixed(1);
+  return {rol:p, dogru, sure: sure > A.sure ? null : sure};
+}
 
 function soruTuru(opt){
   return new Promise(res => {
@@ -765,7 +857,8 @@ function soruTuru(opt){
     else if (opt.mod === 'yayilma') baslik = 'En hızlı olan önce yayılır';
     else {
       ust = `${esc(AD[opt.bolge])} · ${etiket}`;
-      baslik = opt.savunan ? `${R[opt.saldiran].ad} yayılmaya çalışıyor` : `${R[opt.saldiran].ad} boş organa yerleşmek istiyor`;
+      baslik = opt.mod === 'duello' ? `Karşılaşma · ${opt.no}. soru <small style="color:var(--soft)">${opt.skor[opt.saldiran].d}–${opt.skor[opt.savunan].d}</small>`
+        : opt.savunan ? `${R[opt.saldiran].ad} yayılmaya çalışıyor` : `${R[opt.saldiran].ad} boş organa yerleşmek istiyor`;
       vs = opt.savunan ? `<div class="vs">${ICON[opt.saldiran]()}<i>ile</i>${ICON[opt.savunan]()}</div>` : `<div class="vs">${ICON[opt.saldiran]()}</div>`;
     }
     const okuma = okumaSure(q);
@@ -825,7 +918,19 @@ function cevapla(k){
   const sirali = [...hepsi].sort((a,b) => anahtar(a) - anahtar(b));
   const kazanan = sirali[0].dogru && sirali[0].sure !== null ? sirali[0].rol : null;
   let ikon = '', baslik = '', alt = '', sonuc = hepsi;
-  if (Q.mod === 'yerlesme' || Q.mod === 'yayilma'){
+  let dugme = 'Haritada gör';
+  if (Q.mod === 'duello'){
+    for (const x of hepsi){ const s = Q.skor[x.rol]; if (!s) continue; const ok = x.dogru && x.sure !== null; s.d += ok ? 1 : 0; s.t += ok ? x.sure : A.sure; }
+    const a = Q.saldiran, b = Q.savunan, sa = Q.skor[a], sb = Q.skor[b];
+    const bitiyor = Q.no === 3 || Math.abs(sa.d - sb.d) > 3 - Q.no;
+    ikon = ICON[sa.d >= sb.d ? a : b]();
+    baslik = `${R[a].ad} ${sa.d} – ${sb.d} ${R[b].ad}`;
+    if (bitiyor){
+      const kaz = sa.d > sb.d || (sa.d === sb.d && sa.d > 0 && sa.t < sb.t) ? a : b;
+      alt = `${R[kaz].ad}${kaz === S.ben ? ' (sen)' : ''} karşılaşmayı kazandı${sa.d === sb.d && sa.d > 0 ? ': doğru sayısı eşit, daha hızlıydı' : ''}.`;
+      ikon = ICON[kaz]();
+    } else { alt = `${Q.no}. soru bitti. Üç soruda daha çok doğru bilen kazanır, eşitlikte daha hızlı olan.`; dugme = 'Sonraki soru'; }
+  } else if (Q.mod === 'yerlesme' || Q.mod === 'yayilma'){
     const d = sirali.filter(x => x.dogru && x.sure !== null);
     if (!d.length){ baslik = 'Kimse doğru cevap veremedi'; alt = Q.mod === 'yayilma' ? 'Bu turda kimse yayılamadı.' : 'Yeni bir soru gelecek.'; }
     else { ikon = ICON[d[0].rol](); baslik = d.map((x,i) => `${i+1}. ${R[x.rol].ad}`).join(', '); alt = Q.mod === 'yayilma' ? 'Bu sırayla hedef seçecekler. Daha hızlı olanın organına yayılamazlar.' : 'Bu sırayla en yakın boş organa yerleşecekler.'; }
@@ -865,7 +970,7 @@ function cevapla(k){
     <div class="win">${ikon}<div><b>${baslik}</b><span>${alt}</span></div></div>
     <div class="rows">${sirali.map(satir).join('')}</div>
     <div class="why"><b>Doğru cevap:</b> ${esc(Q.q.secenekler[Q.q.dogru])}. ${esc(Q.q.aciklama)}<small>Kaynak: ${esc(Q.q.kaynak)}</small></div>
-    <button class="go" id="devam">Haritada gör</button></div>`;
+    <button class="go" id="devam">${dugme}</button></div>`;
   skorlar();
   $('sonuc').scrollIntoView({behavior:'smooth', block:'start'});
   $('devam').focus({preventScroll:true});
@@ -877,41 +982,70 @@ function cevapla(k){
    Telefonlar soruları cevaplar ve sıraları gelince hedef seçer; harita ve efektler herkeste görünür. */
 // İnternetteki oyun sunucusu (package.json > oyunSunucusu). Oyun bir sunucudan açıldıysa önce o denenir.
 const BULUT = '__SUNUCU__'.replace(/\/+$/, '');
-const Ag = {mod:null, kod:null, id:null, es:null, oyuncular:{}, benim:null, adresler:[], api:BULUT, bulut:true};
-const agPost = (yol, veri) => fetch(Ag.api + yol, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(veri)}).then(r => r.json());
+const kayitliSunucu = () => { try { return localStorage.getItem('vs-sunucu') || ''; } catch { return ''; } };
+const Ag = {mod:null, kod:null, id:null, es:null, oyuncular:{}, benim:null, adresler:[], api:kayitliSunucu() || BULUT, bulut:true};
+const agPost = (yol, veri, ms = 20000) => { const c = new AbortController(); const z = setTimeout(() => c.abort(), ms);
+  return fetch(Ag.api + yol, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(veri), signal:c.signal}).then(r => r.json()).finally(() => clearTimeout(z)); };
 function yayin(mesaj, kime){ if (Ag.mod === 'tahta' && Ag.kod) agPost('/api/gonder', {oda:Ag.kod, id:Ag.id, kime, mesaj}).catch(() => {}); }
 function tahtaya(mesaj){ if (Ag.mod === 'oyuncu' && Ag.kod) agPost('/api/gonder', {oda:Ag.kod, id:Ag.id, mesaj}).catch(() => {}); }
 function dinle(isle){
   Ag.es?.close();
   Ag.es = new EventSource(`${Ag.api}/api/olay?oda=${encodeURIComponent(Ag.kod)}&id=${encodeURIComponent(Ag.id)}`);
   Ag.es.onmessage = e => { try { isle(JSON.parse(e.data)); } catch (h) { console.error(h); } };
+  Ag.es.onerror = () => { if (Ag.es?.readyState === 2) alertYok('Sunucuyla bağlantı koptu. İnternet bağlantını kontrol edip odaya yeniden katıl.'); };
 }
 const haritaVeri = () => ({sahip:S.sahip, deger:S.deger, odak:S.odak, elendi:S.elendi, faz:S.faz, hamle:S.hamle, oyuncular:S.oyuncular, tur:S.tur});
 // Birlikte oyun: oyun bir sunucudan açıldıysa (npm start ya da internet) o sunucu, değilse internetteki sunucu
 const bilgiAl = (taban, ms) => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return fetch(taban + '/api/bilgi', {signal:c.signal}).then(r => r.ok ? r.json() : null).catch(() => null); };
 (async () => {
-  if (location.protocol.startsWith('http')){
+  if (location.protocol.startsWith('http') && !kayitliSunucu()){
     const b = await bilgiAl('', 3000);
     if (b && Array.isArray(b.adresler)){ Object.assign(Ag, {api:'', adresler:b.adresler, bulut:!!b.bulut || !b.adresler.length}); $('agbtn').classList.remove('hide'); return; }
   }
-  if (BULUT.startsWith('http')){ $('agbtn').classList.remove('hide'); bilgiAl(BULUT, 90000); } // sunucuyu önceden uyandır
+  if (Ag.api.startsWith('http')){ $('agbtn').classList.remove('hide'); bilgiAl(Ag.api, 90000); } // sunucuyu önceden uyandır
 })();
-// Sunucu uykudaysa ilk bağlantı uzun sürebilir: bekleme mesajı göster
-async function baglan(is){
-  const t = setTimeout(() => { $('banner').innerHTML = `<div><small>Bağlantı</small><h2>Sunucuya bağlanılıyor…</h2><p>Sunucu bir süredir kullanılmadıysa uyanması 1 dakika kadar sürebilir.</p></div>`; $('banner').classList.remove('hide'); }, 1500);
-  try { return await is(); } finally { clearTimeout(t); if ($('banner').textContent.includes('bağlanılıyor')) $('banner').classList.add('hide'); }
+// Sunucuya bağlanmadan önce uyanık mı bak; uyuyorsa geçen süreyi göstererek bekle
+async function sunucuHazir(){
+  if (navigator.onLine === false) return 'internet';
+  const bas = Date.now();
+  const yaz = () => { const sn = Math.round((Date.now() - bas) / 1000);
+    $('banner').innerHTML = `<div><small>Bağlantı</small><h2>Sunucuya bağlanılıyor…</h2><p>Sunucu bir süredir kullanılmadıysa uyanması 1 dakika kadar sürebilir.</p><p><b style="font-size:30px;color:var(--accent)">${sn} sn</b></p></div>`;
+    $('banner').classList.remove('hide'); };
+  const z1 = setTimeout(yaz, 1200), z2 = setInterval(() => { if (Date.now() - bas > 1200) yaz(); }, 1000);
+  const b = await bilgiAl(Ag.api, 90000);
+  clearTimeout(z1); clearInterval(z2); $('banner').classList.add('hide');
+  return b ? true : navigator.onLine === false ? 'internet' : 'sunucu';
+}
+// Bağlantı sorununu anlaşılır anlat; tekrar dene ve sunucu adresini değiştirme imkânı ver
+function baglantiHatasi(neden, tekrar){
+  const adres = Ag.api || location.origin;
+  const metin = neden === 'internet' ? 'Bu cihazın internet bağlantısı yok. Wi-Fi ya da mobil veriyi açıp tekrar dene.'
+    : neden === 'oda' ? 'Sunucu cevap verdi ama işlem tamamlanamadı. Tekrar dene.'
+    : 'Oyun sunucusuna ulaşılamadı. Sunucu kapalı olabilir ya da adresi yanlış olabilir.';
+  $('banner').innerHTML = `<div><small>Bağlantı</small><h2>Bağlanamadı</h2><p>${metin}</p>
+    <label style="text-align:left;font-size:16px;color:var(--soft)">Sunucu adresi<input id="b-adres" value="${esc(adres)}" autocomplete="off" spellcheck="false" style="font:inherit;font-size:17px;width:100%;border:2px solid var(--line);border-radius:12px;padding:6px 8px;margin-top:4px;background:#fff;color:var(--ink)"></label>
+    <button class="go" id="b-tekrar">Tekrar dene</button><button id="b-ok" style="background:var(--bg2)">Kapat</button></div>`;
+  $('banner').classList.remove('hide');
+  $('b-ok').onclick = () => $('banner').classList.add('hide');
+  $('b-tekrar').onclick = () => {
+    let a = $('b-adres').value.trim().replace(/\/+$/, '');
+    if (a && !/^https?:\/\//.test(a)) a = 'https://' + a;
+    if (a && a !== (Ag.api || location.origin)){ Ag.api = a; Ag.bulut = true; try { localStorage.setItem('vs-sunucu', a === BULUT ? '' : a); } catch {} }
+    $('banner').classList.add('hide'); tekrar();
+  };
 }
 
 /* --- Tahta --- */
 $('b-oda').onclick = () => { Ses.baslat(); Ag.mod = 'tahta-kur'; $('b-kur').textContent = 'Oda aç'; kurulumEkrani(); };
 $('b-start').addEventListener('click', () => { Ag.mod = null; $('b-kur').textContent = 'Rolleri seç'; }, true);
 async function odaAc(){
+  const h = await sunucuHazir(); if (h !== true) return baglantiHatasi(h, odaAc);
   try {
-    const r = await baglan(() => agPost('/api/oda', {}));
+    const r = await agPost('/api/oda', {});
     if (r.hata) return alertYok(r.hata);
     Object.assign(Ag, {mod:'tahta', kod:r.kod, id:r.id, oyuncular:{}});
     dinle(tahtaIsle); lobiCiz(); goster('lobi'); scrollTo(0,0);
-  } catch { alertYok('Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.'); }
+  } catch { baglantiHatasi(navigator.onLine === false ? 'internet' : 'oda', odaAc); }
 }
 const alertYok = m => { $('banner').innerHTML = `<div><small>Bağlantı</small><h2>Sorun var</h2><p>${esc(m)}</p><button class="go" id="b-ok">Tamam</button></div>`; $('banner').classList.remove('hide'); $('b-ok').onclick = () => $('banner').classList.add('hide'); };
 const doluRoller = () => Object.values(Ag.oyuncular).map(o => o.rol);
@@ -984,13 +1118,15 @@ $('f-katil').addEventListener('submit', async e => {
   e.preventDefault(); $('k-hata').textContent = '';
   const kod = $('kod').value.trim();
   if (!/^\d{4}$/.test(kod)) { $('k-hata').textContent = 'Oda kodu 4 rakamdır.'; return; }
+  const tekrar = () => $('f-katil').requestSubmit();
+  const h = await sunucuHazir(); if (h !== true) return baglantiHatasi(h, tekrar);
   try {
-    const r = await baglan(() => agPost('/api/katil', {kod}));
+    const r = await agPost('/api/katil', {kod});
     if (r.hata) { $('k-hata').textContent = r.hata; return; }
     Object.assign(Ag, {mod:'oyuncu', kod:r.kod, id:r.id});
     dinle(oyuncuIsle);
     $('f-katil').classList.add('hide'); $('k-rol').classList.remove('hide');
-  } catch { $('k-hata').textContent = 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.'; }
+  } catch { baglantiHatasi(navigator.onLine === false ? 'internet' : 'oda', tekrar); }
 });
 $('k-rgrid').onclick = e => { const c = e.target.closest('.rcard'); if (!c || c.disabled) return; tahtaya({tip:'rolsec', rol:c.dataset.r, ad:$('ad').value.trim()}); };
 function rolKartlari(dolu, grup){
@@ -1014,14 +1150,15 @@ function oyuncuIsle(m){
     case 'hasar': if (S) hasar(m.id, m.p); break;
     case 'koru': if (S) koru(m.id, m.p); break;
     case 'durum': if (S) $('status').innerHTML = `${m.p ? ICON[m.p]() : ''}<div><b>${m.p === S.ben && /seçiyor|hedefini/.test(m.baslik) ? 'Hedefini seç' : m.baslik}</b><span>${m.alt}</span></div>`; break;
-    case 'duyuru': duyuru(m.ust, m.baslik, m.metin, m.ek); break;
+    case 'duyuru': duyuruGoster(m.ust, m.baslik, m.metin, m.ek); break;
+    case 'duyuruKapat': $('banner').classList.add('hide'); break;
     case 'bildir': if (S) bildir(m.p, m.p === S.ben ? 'Sıra sende!' : m.yazi); break;
     case 'ok': okCiz(m.a, m.b, m.renk); break;
     case 'oksil': okSil(); break;
     case 'soru': oyuncuSoru(m); break;
     case 'sonuc': oyuncuSonuc(m); break;
     case 'kapat': $('s-q').classList.add('hide'); break;
-    case 'sec': bolgeSectir(m.secenekler).then(id => { tahtaya({tip:'secim', id}); durum(S.ben, 'Seçimin gönderildi', AD[id]); }); break;
+    case 'sec': $('s-q').classList.add('hide'); $('banner').classList.add('hide'); bolgeSectir(m.secenekler).then(id => { tahtaya({tip:'secim', id}); durum(S.ben, 'Seçimin gönderildi', AD[id]); }); break;
     case 'son': if (S){ Object.assign(S, m.S); $('s-q').classList.add('hide'); son(); $('b-again').textContent = 'Ana menü'; $('b-again').onclick = () => location.reload(); } break;
     case 'kapandi': Ag.es?.close(); alertYok('Oda kapandı. Öğretmen ekranı kapatılmış olabilir.'); break;
   }
@@ -1073,9 +1210,108 @@ function oyuncuSonuc(m){
     if (k === m.dogru) b.classList.add('right'); else if (k === oSoru.secti) b.classList.add('wrong'); });
   if (oSoru.katil) Ses.efekt(oSoru.secti === m.dogru ? 'dogru' : 'yanlis');
   $('ready').textContent = '';
-  $('sonuc').innerHTML = `<div class="res">${m.html}<button class="go" id="o-kapat">Haritaya dön</button></div>`;
-  $('o-kapat').onclick = () => $('s-q').classList.add('hide');
+  $('sonuc').innerHTML = `<div class="res">${m.html}<p class="bekleyazi">Öğretmen ekranında “Haritada gör” denince harita açılacak.</p></div>`;
   $('sonuc').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ---------- Rekorlar (bu cihazda saklanır) ---------- */
+const rekorOku = () => { try { return JSON.parse(localStorage.getItem('vs-rekor')) || {}; } catch { return {}; } };
+const rekorYaz = r => { try { localStorage.setItem('vs-rekor', JSON.stringify(r)); } catch {} };
+const bugun = () => new Date().toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'});
+function rekorEkrani(){
+  const r = rekorOku(), o = r.oyun || {}, sr = r.seri || {};
+  const kart = (ikon, baslik, alt, n) => `<div class="rkart">${ikon}<div><b>${baslik}</b><small>${alt}</small></div><span class="n">${n}</span></div>`;
+  const yok = '<small style="color:var(--soft)">henüz yok</small>';
+  $('rekor-liste').innerHTML = [
+    kart(o.enIyi ? ICON[o.enIyi.rol]() : ICON.virus(), 'En yüksek puan', o.enIyi ? `Tek cihazda oyun · ${R[o.enIyi.rol].ad} · ${o.enIyi.tarih}` : 'Tek cihazda oyun', o.enIyi ? o.enIyi.puan : yok),
+    kart(ICON.savunma(), 'Kazanılan oyunlar', `Tek cihazda oynanan ${o.sayi || 0} oyundan`, o.kazanma || 0),
+    kart(sr.saldiran ? ICON[sr.saldiran.rol]() : ICON.bakteri(), 'En uzun saldırı serisi', sr.saldiran ? `Seri modu · ${sr.saldiran.tarih}` : 'Seri modu, saldıran', sr.saldiran ? sr.saldiran.seri : yok),
+    kart(ICON.savunma(), 'En uzun savunma serisi', sr.savunan ? `Seri modu · ${sr.savunan.tarih}` : 'Seri modu, savunan', sr.savunan ? sr.savunan.seri : yok),
+    kart(ICON.mantar(), 'Bir seride en çok doğru', sr.dogru ? `Seri modu · ${sr.dogru.tarih}` : 'Seri modu', sr.dogru ? sr.dogru.n : yok)
+  ].join('');
+  $('b-rsifir').textContent = 'Rekorları sıfırla'; $('b-rsifir').dataset.onay = '';
+  goster('rekor'); scrollTo(0,0);
+}
+$('b-rekor').onclick = () => { Ses.baslat(); rekorEkrani(); };
+$('b-rsifir').onclick = () => {
+  if (!$('b-rsifir').dataset.onay){ $('b-rsifir').dataset.onay = '1'; $('b-rsifir').textContent = 'Emin misin? Silmek için tekrar bas'; return; }
+  rekorYaz({}); rekorEkrani();
+};
+function oyunRekoru(kazandi){
+  const r = rekorOku(); r.oyun = r.oyun || {}; const o = r.oyun, p = puan(S.ben);
+  o.sayi = (o.sayi || 0) + 1; if (kazandi) o.kazanma = (o.kazanma || 0) + 1;
+  const yeni = !o.enIyi || p > o.enIyi.puan; if (yeni) o.enIyi = {puan:p, rol:S.ben, tarih:bugun()};
+  rekorYaz(r); return yeni;
+}
+
+/* ---------- Seri modu: tek kişi, bota karşı ---------- */
+const SERI_UCLAR = ['sagayak','solayak','sagkol','solkol'];
+function seriEkrani(){
+  $('seri-grid').innerHTML = ROLLER.map(r => `<button class="rcard" data-r="${r.id}" style="border-color:${r.hex}">${ICON[r.id]()}<b>${r.ad}</b><span>${r.id === 'savunma' ? 'Savunan ol: bütün vücut senin, bota karşı organlarını koru.' : 'Saldıran ol: bir uçtan gir, vücudu bota karşı organ organ al.'}</span></button>`).join('');
+  $('seri-ozet').innerHTML = `Sorular: <b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>, ${{kolay:'kolay',orta:'orta',zor:'zor',karisik:'karışık'}[A.zorluk]} · soru başına ${A.sure} sn<span class="uyar" style="color:var(--soft)">Bunları “Tek cihazda oyna” ekranındaki ayarlar belirler.</span>`;
+  goster('seri'); scrollTo(0,0);
+}
+$('b-seri').onclick = () => { Ses.baslat(); seriEkrani(); };
+$('seri-grid').onclick = e => { const c = e.target.closest('.rcard'); if (c) seriBaslat(c.dataset.r); };
+async function seriBaslat(rol){
+  const bot = rol === 'savunma' ? rnd(['virus','bakteri','mantar']) : 'savunma', uc = rnd(SERI_UCLAR);
+  S = {...yeni(), mod:'seri', ben:rol, bot, oyuncular:[rol, bot], faz:'seri', seri:0, dogru:0};
+  const saldiran = rol === 'savunma' ? bot : rol, savunan = rol === 'savunma' ? rol : bot;
+  for (const id of IDS){ S.sahip[id] = id === uc ? saldiran : savunan; S.deger[id] = PUAN.yerlesme; }
+  goster('map'); haritaKur(); guncelle(); scrollTo(0,0);
+  await duyuru('Seri modu', rol === 'savunma' ? 'Vücudu savun' : 'Vücuda yayıl',
+    rol === 'savunma' ? `Bütün organlar senin. ${R[bot].ad} ${AD[uc]} bölgesinden girdi ve organlarına saldıracak. Her saldırıda 3 soruluk karşılaşma olur: kazanırsan organ senin kalır ve serin artar. İlk kaybettiğin organda oyun biter.`
+      : `${AD[uc]} bölgesinden girdin; geri kalan bütün organlar Savunma Hücrelerinin. Komşu bir organ seç, 3 soruluk karşılaşmayı kazanırsan organ senin olur ve serin artar. İlk yenilgide oyun biter.`,
+    `<ul><li>${ICON[rol]()}<span><b>${R[rol].ad} (sen)</b></span></li><li>${ICON[bot]()}<span><b>${R[bot].ad}</b>: bilgisayar</span></li></ul>`);
+  seriDongu();
+}
+async function seriDongu(){
+  const benSaldiran = S.ben !== 'savunma';
+  while (S && S.mod === 'seri'){
+    const sal = benSaldiran ? S.ben : S.bot, sav = benSaldiran ? S.bot : S.ben;
+    const h = IDS.filter(id => S.sahip[id] === sav && komsuMu(sal, id));
+    if (!h.length) break;
+    let id;
+    if (benSaldiran){ durum(S.ben, 'Hedefini seç', 'Kendi organına komşu, parlayan bir organa dokun.'); id = await bolgeSectir(h); }
+    else { durum(S.bot, `${R[S.bot].ad} hedef seçiyor…`, `Serin: ${S.seri}`); await wait(900); id = rnd(h); }
+    const src = kaynak(sal, id);
+    okCiz(src, M[id], R[sal].hex); await wait(600); okSil();
+    const {kazanan, skor} = await duello(sal, sav, id);
+    S.dogru += skor[S.ben].d;
+    const sk = `${skor[S.ben].d}–${skor[S.bot].d}`;
+    if (kazanan !== S.ben){
+      if (benSaldiran){ durum(S.bot, `${R[S.bot].ad} ${AD[id]} bölgesini savundu`, `Karşılaşma ${sk}. Serin ${S.seri} oldu.`); await koru(id, S.bot); }
+      else { durum(S.bot, `${R[S.bot].ad} ${AD[id]} bölgesini aldı`, `Karşılaşma ${sk}. Serin ${S.seri} oldu.`); await yerles(S.bot, id, PUAN.yayilma, src); }
+      await wait(900); break;
+    }
+    S.seri++; Ses.efekt('dogru');
+    if (benSaldiran){ durum(S.ben, `${AD[id]} senin!`, `Karşılaşma ${sk}. Seri: ${S.seri}`); await yerles(S.ben, id, PUAN.yayilma, src); }
+    else { durum(S.ben, `${AD[id]} bölgesini savundun!`, `Karşılaşma ${sk}. Seri: ${S.seri}`); await koru(id, S.ben); }
+    yuzen(M[id], `Seri ${S.seri}`, '#ff7a45'); skorlar();
+    if (S.seri % 3 === 0) await bildir(S.bot, 'Bot güçleniyor!');
+  }
+  if (S?.mod === 'seri') seriSon();
+}
+function seriSon(){
+  const benSaldiran = S.ben !== 'savunma', tam = benSaldiran && !IDS.some(id => S.sahip[id] === S.bot);
+  const r = rekorOku(); r.seri = r.seri || {}; const tur = benSaldiran ? 'saldiran' : 'savunan';
+  const yeni = S.seri > 0 && (!r.seri[tur] || S.seri > r.seri[tur].seri);
+  if (yeni) r.seri[tur] = {seri:S.seri, rol:S.ben, tarih:bugun()};
+  if (S.dogru > 0 && (!r.seri.dogru || S.dogru > r.seri.dogru.n)) r.seri.dogru = {n:S.dogru, tarih:bugun()};
+  rekorYaz(r);
+  const eski = yeni ? null : r.seri[tur];
+  $('s-end').innerHTML = `<h2>${tam ? 'Bütün vücut senin!' : 'Seri bitti'}</h2>
+    <div class="pd p1" style="max-width:none">${ICON[S.ben]()}</div>
+    <div class="kod" style="font-size:64px;letter-spacing:2px">${S.seri}</div>
+    <p style="margin:0">${benSaldiran ? 'organ aldın' : 'saldırı savuşturdun'} · ${S.dogru} doğru cevap</p>
+    ${yeni ? '<span class="yenirekor">Yeni rekor!</span>' : eski ? `<p style="margin:0;color:var(--soft)">Rekorun: ${eski.seri}</p>` : ''}
+    <button class="big" id="b-again">Tekrar oyna</button>
+    <button class="big ikinci" id="b-ana">Ana menü</button>`;
+  goster('end'); scrollTo(0,0);
+  const rol = S.ben;
+  $('b-again').onclick = () => { document.querySelector('.konfeti')?.remove(); seriBaslat(rol); };
+  $('b-ana').onclick = () => { document.querySelector('.konfeti')?.remove(); S = null; goster('start'); scrollTo(0,0); };
+  if (yeni || tam){ Ses.efekt('kazan'); konfeti(R[rol].hex); } else Ses.efekt('yanlis');
 }
 
 /* ---------- Oyun sonu ---------- */
@@ -1101,6 +1337,7 @@ function son(){
     <div class="rank">${sira.map((p,i) => `<div class="rk"><b>${i+1}</b>${ICON[p]()}<span>${R[p].ad}${p===S.ben?' (sen)':''}${S.elendi[p]?' · oyun dışı':''}<br><small>${say(p)} organ</small></span><span class="n">${puan(p)} puan</span></div>`).join('')}</div>
     <button class="big" id="b-again">Yeni oyun kur</button>`;
   goster('end'); scrollTo(0,0);
+  if (S.ben && Ag.mod !== 'oyuncu' && Ag.mod !== 'tahta' && oyunRekoru(sira[0] === S.ben)) $('s-end').querySelector('h2').insertAdjacentHTML('afterend', '<span class="yenirekor">Yeni puan rekoru!</span>');
   $('b-again').onclick = () => { document.querySelector('.konfeti')?.remove(); kurulumEkrani(); };
   Ses.efekt('kazan'); konfeti(R[sira[0]].hex);
   yayin({tip:'son', S:haritaVeri()});
@@ -1110,6 +1347,7 @@ const baslat = d => {
   S = d && d.ben && d.faz && d.faz !== 'basla' ? d : null;
   if (!S){ goster('start'); return; }
   if (S.ayar) A = {...A, ...S.ayar, ...SABIT};
+  if (S.mod === 'seri'){ S = null; goster('start'); return; }
   if (S.faz === 'son'){ son(); return; }
   goster('map'); haritaKur(); guncelle(); ilerle();
 };
