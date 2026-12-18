@@ -11,7 +11,7 @@ services:
     buildCommand: node araclar/oyunu_olustur.js
     startCommand: node sunucu/sunucu.js
     healthCheckPath: /api/bilgi
-    autoDeploy: true
+    autoDeployTrigger: commit
     envVars:
       - key: NODE_VERSION
         value: "22"
