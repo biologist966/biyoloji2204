@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** Demo 10 (prototip). Tek cihazda ya da sınıfta farklı cihazlardan birlikte oynanır.
+**Durum:** Demo 11 (prototip). Tek cihazda ya da sınıfta farklı cihazlardan birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
 
 ## Sınıfta birlikte oynamak (farklı cihazlardan)
 
@@ -32,61 +32,34 @@ Oyun sırasında sorular telefonlarda cevaplanır; yayılma sırası gelen grup 
 
 `oyun/index.html` dosyasına çift tıklayın (Chrome önerilir) ve **Tek cihazda oyna**'yı seçin. Diğer grupları bilgisayar oynar. Kurulum gerekmez.
 
-## Android uygulaması (APK) yapmak
+## Bilgisayar uygulaması (.exe)
 
-Oyun web teknolojisiyle yazıldı. [Capacitor](https://capacitorjs.com/) onu bir Android uygulamasına paketler. Aynı kod hem tarayıcıda hem telefonda çalışır.
-
-### Bir kez kurulacak programlar
-
-1. **Node.js** (LTS sürümü): https://nodejs.org
-2. **Android Studio**: https://developer.android.com/studio
-   İlk açılışta önerilen kurulumu seçin. Android SDK'yı ve Java'yı kendisi kurar.
-
-Android Studio, Windows 10 veya 11 ister.
-
-### İlk kez
-
-Proje klasöründe bir komut penceresi açın: klasörün adres çubuğuna `cmd` yazıp Enter'a basın. Sonra sırayla:
+Bir kez Node.js kurun (nodejs.org, LTS sürümü). Sonra proje klasöründe bir terminal açıp:
 
 ```
 npm install
-npm run yazitipi
-npm run android-ekle
-npm run ac
+npm run uygulama     (uygulamayı denemek için açar)
+npm run exe          (tek dosyalık .exe üretir)
 ```
 
-| Komut | Ne yapar |
-| --- | --- |
-| `npm install` | Capacitor'ı indirir (`node_modules` klasörü oluşur). |
-| `npm run yazitipi` | El yazısı yazı tipini indirir; uygulama internetsiz de doğru görünür. |
-| `npm run android-ekle` | Oyunu oluşturur ve `android` klasöründe Android projesini kurar. |
-| `npm run ac` | Projeyi Android Studio'da açar. |
+`.exe` dosyası `dist/VucutYarisi-0.11.0.exe` olarak oluşur; kurulum gerektirmez, çift tıklayınca açılır.
+Kurulum sihirbazlı bir sürüm isterseniz: `npm run kurulum`.
 
-**Ekranı dik tutmak (bir kez):** `android/app/src/main/AndroidManifest.xml` dosyasında `<activity` satırının içine `android:screenOrientation="portrait"` ekleyin.
+Uygulama açılınca birlikte oyun sunucusu da kendiliğinden çalışır. Yani bu bilgisayar tahta olur: **Oda kur** deyin, telefonlar aynı Wi-Fi'dan ekrandaki adrese girip odaya katılsın. Windows güvenlik duvarı sorarsa **Özel ağlar** için izin verin.
 
-### APK üretmek (telefonda denemek için)
+Not: `.exe` imzasız olduğu için Windows ilk açılışta "Windows bilgisayarınızı korudu" diyebilir: **Ek bilgi → Yine de çalıştır**.
 
-Android Studio'da: **Build → Build App Bundle(s) / APK(s) → Build APK(s)**.
-APK şurada oluşur: `android/app/build/outputs/apk/debug/app-debug.apk`.
-Bu dosyayı telefona kopyalayıp açın. Telefon "bilinmeyen kaynaklardan yükleme" izni isteyebilir.
+## Android uygulaması (APK / AAB)
 
-### Play Store için (AAB)
+`android` klasörü, oyunu Android uygulamasına çeviren Android Studio projesidir. Ayrıntılar `android/BENI_OKU.md` dosyasında.
 
-Play Store yeni uygulamalar için APK değil **AAB** (Android App Bundle) ister.
-Android Studio'da: **Build → Generate Signed App Bundle / APK → Android App Bundle**.
-Burada bir **imza anahtarı (keystore)** oluşturursunuz.
+1. Oyunu değiştirdiyseniz önce `npm run android` çalıştırın (oyun `android/app/src/main/assets/www/` içine kopyalanır).
+2. Android Studio: **File → Open → android** klasörü.
+3. **Build → Build App Bundle(s) / APK(s) → Build APK(s)**. APK: `android/app/build/outputs/apk/debug/app-debug.apk`.
+4. Play Store için: **Build → Generate Signed App Bundle / APK → Android App Bundle**. İmza anahtarını (keystore) güvenli bir yerde yedekleyin ve depoya koymayın.
 
-> **Önemli:** İmza anahtarını ve şifresini güvenli bir yerde yedekleyin ve depoya koymayın. Kaybolursa uygulamanın güncellemesini yükleyemezsiniz.
-
-### Oyunu değiştirdikten sonra
-
-Soru ekledikten ya da kodu değiştirdikten sonra:
-
-```
-npm run android
-```
-
-Bu komut oyunu yeniden oluşturur ve Android projesine kopyalar. Sonra Android Studio'da yeniden APK üretin.
+Uygulama Google Play'in istediği gibi Android 16'yı (API 36) hedefler; Android 7 ve sonrasında çalışır.
+APK içindeki oyun tek cihaz modunda çalışır. Sınıfta birlikte oyun için tahta olarak bilgisayar uygulaması (`.exe`) ya da `npm start` kullanılır; telefonlar tarayıcıdan bağlanır.
 
 ## Klasörler
 
@@ -98,9 +71,10 @@ Bu komut oyunu yeniden oluşturur ve Android projesine kopyalar. Sonra Android S
 | `kaynak/vucut.json`, `kaynak/vucut.py` | Anatomik vücut çizimi ve onu üreten betik. |
 | `araclar/` | Oyunu oluşturan ve yazı tipini indiren komutlar. |
 | `sunucu/sunucu.js` | Birlikte oyun sunucusu (`npm start`). Ek paket gerektirmez. |
-| `capacitor.config.json` | Uygulamanın adı ve kimliği. |
+| `masaustu/main.js` | Bilgisayar uygulaması (Electron, `.exe`). |
+| `android/` | Android Studio projesi (`.apk` / `.aab`). |
 
-Uygulama kimliği (`com.biologist966.vucutyarisi`) Play Store'a ilk yüklemeden sonra değiştirilemez. Başka bir kimlik isterseniz ilk yüklemeden önce `capacitor.config.json` dosyasında değiştirin.
+Uygulama kimliği (`com.biologist966.vucutyarisi`) Play Store'a ilk yüklemeden sonra değiştirilemez. Başka bir kimlik isterseniz ilk yüklemeden önce `android/app/build.gradle` (`applicationId`) ve `package.json` (`appId`) içinde değiştirin.
 
 ## Soru ekleme
 
@@ -123,7 +97,7 @@ Uygulama kimliği (`com.biologist966.vucutyarisi`) Play Store'a ilk yüklemeden 
 
 1. **Başlangıç:** Her grup vücudun bir ucundan başlar (başlangıç bölgesi 1000 puan, direnç 2).
 2. **Yerleşme:** Herkese aynı soru gelir. Doğru bilenler hız sırasıyla en yakın boş organa kendiliğinden yerleşir. Her grup 4 bölgeye ulaşınca biter. Bölge başına 200 puan.
-3. **Yayılma:** Her grup 4 kez komşu bir organa yayılmaya çalışır. Boş organa doğru cevapla yerleşilir; başka grubun organında hız yarışı olur. Yeni organ 400 puan, koruyan gruba +100 puan. Başlangıç bölgesi 2 kez kaybedilirse düşer.
+3. **Yayılma (6 tur):** Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler, cevap hızına göre sırayla, kendi organlarına komşu bir organ seçer: boş organa yerleşir ya da başka grubun organını alır. Bir grup, kendisinden daha hızlı doğru cevap veren grubun organını alamaz. Alınan organ 400 puan olur. Başlangıç bölgesi 2 kez seçilirse düşer ve o grubun organları karşı gruba geçer.
 4. En çok puanı toplayan grup kazanır.
 
 Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını (2–4) ve soru süresini (10–30 sn) seçer.
@@ -131,6 +105,7 @@ Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını (2–4) ve soru
 ## Sıradaki adımlar
 
 - Telefon uygulamasından (APK) odaya katılma: uygulamaya sunucu adresi girme ekranı.
+- `.exe` ve `.apk` derlemelerini gerçek cihazlarda denemek.
 - İnternet üzerinden (farklı ağlardan) oynama için sunucuyu bir barındırma hizmetine koymak.
 - 9, 10 ve 11. sınıf için tam soru bankaları.
 - Uygulama simgesi ve açılış ekranı.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vücut Yarışı demo 10</title>
+<title>Vücut Yarışı demo 11</title>
 <meta name="claude:search" content="Lise biyoloji bilgi yarışması oyununun onuncu demosu. Gruplar aynı Wi-Fi'daki farklı cihazlardan bir oda koduyla birlikte oynayabilir. Organları görünen anatomik bir insan vücudu haritasında Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları birer uçtan başlar; doğru cevap verdikçe renk dalgası ve uçan mikrop efektleriyle komşu organlara yerleşir, sonra yayılmaya çalışır. Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını ve soru süresini seçer. Krem tonlarında sıcak bir tema, el yazısı tarzı yazı tipi ve arka plan müziği vardır.">
 <style>@font-face{font-family:'Patrick Hand';src:url(fonts/PatrickHand.woff2) format('woff2');font-display:swap}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&subset=latin-ext&display=swap">
@@ -48,14 +48,14 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="steps">
     <span><b>1. Başlangıç:</b> Her grup vücudun bir ucundan başlar.</span>
     <span><b>2. Yerleşme:</b> Doğru bildikçe yakındaki organlara yerleşirsin.</span>
-    <span><b>3. Yayılma:</b> Komşu organlara yayıl. En çok puanı toplayan kazanır.</span>
+    <span><b>3. Yayılma:</b> Soruyu en hızlı bilen önce yayılır. En çok puanı toplayan kazanır.</span>
   </div>
   <button class="big" id="b-start">Tek cihazda oyna</button>
   <div class="agbtn hide" id="agbtn">
     <button class="big ikinci" id="b-oda">Oda kur <small>Tahta / öğretmen ekranı</small></button>
     <button class="big ikinci" id="b-katil">Odaya katıl <small>Grup telefonu</small></button>
   </div>
-  <span class="tag">Demo 10 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
+  <span class="tag">Demo 11 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
 </section>
 
 <style>
@@ -401,7 +401,7 @@ const SECENEK = {
   grup:[[2,'2 grup'],[3,'3 grup'],[4,'4 grup']],
   sure:[[10,'10 sn'],[15,'15 sn'],[20,'20 sn'],[30,'30 sn']]
 };
-const SABIT = {hedef:4, kule:2, saldiri:4};
+const SABIT = {hedef:4, kule:2, saldiri:6};
 let A = {sinif:[10], zorluk:'karisik', grup:3, sure:15, ...SABIT};
 try { const k = JSON.parse(localStorage.getItem('vs-ayar8') || 'null'); if (k && Array.isArray(k.sinif)) { A = {...A, ...k, ...SABIT}; A.sinif.sort((x,y) => x-y); } } catch {}
 const PUAN = {odak:1000, yerlesme:200, yayilma:400, koruma:100};
@@ -532,7 +532,7 @@ function isaretler(){
 }
 const onceki = {};
 function skorlar(){
-  const f = {yerlesme:['2. evre','Yerleşme'], yayilma:['3. evre',`Yayılma ${Math.min(Math.floor(Math.max(0,S.hamle-1)/S.oyuncular.length)+1, A.saldiri)}/${A.saldiri}`]}[S.faz] || ['1. evre','Başlangıç'];
+  const f = {yerlesme:['2. evre','Yerleşme'], yayilma:['3. evre',`Yayılma ${Math.max(1, Math.min(S.hamle, A.saldiri))}/${A.saldiri}`]}[S.faz] || ['1. evre','Başlangıç'];
   $('phase').innerHTML = `<small>${f[0]}</small>${f[1]}`;
   $('scores').innerHTML = S.oyuncular.map(p => { const v = puan(p), deg = onceki[p] !== undefined && onceki[p] !== v; onceki[p] = v;
     return `<span class="chip ${p===S.ben?'me':''} ${S.elendi[p]?'out':''} ${deg?'bump':''}" title="${R[p].ad}">${ICON[p]()}${v}</span>`; }).join('');
@@ -655,11 +655,11 @@ async function ilerle(){
       if (S.faz === 'yerlesme'){
         if (!(await yerlesmeTuru())){
           S.faz = 'yayilma'; guncelle();
-          await duyuru('3. evre', 'Yayılma', `Her grup ${A.saldiri} kez yayılmaya çalışır. Hedef, kendi organlarına komşu bir organ olmalı. Boş organa doğru cevapla yerleşirsin; başka grubun organında o grupla hız yarışırsın. Yeni yerleşilen organ ${PUAN.yayilma} puan, organını koruyan gruba ${PUAN.koruma} puan. Bir başlangıç bölgesi ${A.kule} kez kaybedilirse düşer ve o grubun bütün organları karşı gruba geçer.`);
+          await duyuru('3. evre', 'Yayılma', `${A.saldiri} tur sürer. Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler hız sırasıyla, kendi organlarına komşu bir organ seçer: boş organa yerleşir ya da başka grubun organını alır. Senden daha hızlı doğru cevap veren grubun organına yayılamazsın. Alınan organ ${PUAN.yayilma} puan olur. Bir başlangıç bölgesi ${A.kule} kez kaybedilirse düşer ve o grubun bütün organları karşı gruba geçer.`);
         }
         continue;
       }
-      if (S.faz === 'yayilma'){ if (!(await yayilmaAdimi())) S.faz = 'son'; continue; }
+      if (S.faz === 'yayilma'){ if (!(await yayilmaTuru())) S.faz = 'son'; continue; }
       if (S.faz === 'son'){ son(); break; }
       break;
     }
@@ -681,27 +681,48 @@ async function yerlesmeTuru(){
   return canli().some(yerlesebilir);
 }
 const hedefler = p => IDS.filter(id => S.sahip[id] !== p && (!S.sahip[id] || !S.elendi[S.sahip[id]]) && komsuMu(p, id));
-async function yayilmaAdimi(){
-  if (canli().length <= 1 || S.hamle >= A.saldiri * S.oyuncular.length) return false;
-  const p = S.oyuncular[S.hamle % S.oyuncular.length]; S.hamle++;
-  if (S.elendi[p]) return true;
-  const h = hedefler(p);
-  await bildir(p, p === S.ben ? 'Sıra sende!' : `Sıra ${R[p].ad} grubunda`);
-  if (!S.oyuncular.includes(p)) return true;
-  if (!h.length){ durum(p, `${R[p].ad} yayılamıyor`, 'Komşusunda uygun organ yok, sıra geçiyor.'); guncelle(); await wait(1200); return true; }
-  let id;
-  if (p === S.ben){ durum(p, 'Yayılma sırası sende', 'Kendi organına komşu, parlayan bir organa dokun.'); id = await bolgeSectir(h); }
-  else if (S.uzak?.[p]){ durum(p, `${R[p].ad} hedefini seçiyor…`, 'Grup telefonundan parlayan bir organa dokunuyor.'); guncelle(h); id = await uzakSec(p, h); guncelle(); }
-  else {
-    durum(p, `${R[p].ad} yayılmaya çalışıyor…`, 'Hedef organ seçiliyor.'); guncelle(); await wait(900);
-    const bosH = h.filter(i => !S.sahip[i]), dig = h.filter(i => S.sahip[i] && S.odak[S.sahip[i]]?.bolge !== i);
-    id = rnd(bosH.length ? bosH : dig.length && Math.random() < .75 ? dig : h);
-    guncelle([id]); await wait(900); guncelle();
+// Yayılma: soru bütün gruplara aynı anda gelir; doğru cevap verenler hız sırasıyla birer hedef seçer.
+// Bir grup, kendisinden daha hızlı doğru cevap veren grubun organına yayılamaz.
+async function yayilmaTuru(){
+  if (canli().length <= 1 || S.hamle >= A.saldiri) return false;
+  const katilan = canli().filter(p => hedefler(p).length);
+  if (!katilan.length) return false;
+  S.hamle++;
+  durum(null, 'Soru geliyor', 'En hızlı doğru cevap veren önce hedef seçer.'); guncelle(); await wait(500);
+  const sonuc = await soruTuru({mod:'yayilma', katilan, bolge:null});
+  const sira = sonuc.filter(x => x.dogru && x.sure !== null).sort((a,b) => a.sure - b.sure).map(x => x.rol);
+  for (let i = 0; i < sira.length; i++){
+    const p = sira[i]; if (S.elendi[p]) continue;
+    const onde = new Set(sira.slice(0, i));
+    const h = hedefler(p).filter(id => !S.sahip[id] || !onde.has(S.sahip[id]));
+    if (!h.length){ durum(p, `${R[p].ad} yayılamıyor`, 'Komşusunda seçebileceği organ yok.'); await wait(1000); continue; }
+    await bildir(p, p === S.ben ? 'Sıra sende!' : `Sıra ${R[p].ad} grubunda`);
+    let id;
+    if (p === S.ben){ durum(p, 'Hedefini seç', 'Kendi organına komşu, parlayan bir organa dokun.'); id = await bolgeSectir(h); }
+    else if (S.uzak?.[p]){ durum(p, `${R[p].ad} hedefini seçiyor…`, 'Grup telefonundan parlayan bir organa dokunuyor.'); guncelle(h); id = await uzakSec(p, h); guncelle(); }
+    else {
+      durum(p, `${R[p].ad} hedef seçiyor…`, `${i+1}. sırada`); guncelle(); await wait(800);
+      const bosH = h.filter(x => !S.sahip[x]), dig = h.filter(x => S.sahip[x] && S.odak[S.sahip[x]]?.bolge !== x);
+      id = rnd(bosH.length ? bosH : dig.length && Math.random() < .75 ? dig : h);
+    }
+    const sahibi = S.sahip[id] || null, src = kaynak(p, id);
+    okCiz(src, M[id], R[p].hex); await wait(600); okSil();
+    if (!sahibi){ durum(p, `${R[p].ad} ${AD[id]} bölgesine yerleşiyor`, `Boş organ, ${PUAN.yerlesme} puan`); await yerles(p, id, PUAN.yerlesme, src); }
+    else if (S.odak[sahibi]?.bolge === id){
+      S.odak[sahibi].can--;
+      if (S.odak[sahibi].can <= 0){
+        durum(p, `${R[p].ad}, ${R[sahibi].ad} grubunun başlangıç bölgesini düşürdü`, `${R[sahibi].ad} oyundan çıkıyor, organları ${R[p].ad} grubuna geçiyor.`);
+        const devir = bolgeleri(sahibi).filter(x => x !== id);
+        await yerles(p, id, S.deger[id], src);
+        for (const x of devir){ S.sahip[x] = null; await yerles(p, x, S.deger[x], M[id]); }
+        S.elendi[sahibi] = true; guncelle();
+      } else { durum(p, `${R[p].ad}, ${R[sahibi].ad} başlangıç bölgesini zayıflattı`, `Bölgenin ${S.odak[sahibi].can} direnci kaldı.`); await hasar(id, p); }
+    } else {
+      const deger = Math.max(S.deger[id] || 0, PUAN.yayilma);
+      durum(p, p === 'savunma' ? `Savunma Hücreleri ${AD[id]} bölgesini temizliyor` : `${R[p].ad} ${AD[id]} bölgesine yerleşiyor`, `${R[sahibi].ad} bu organı kaybetti. Organ artık ${deger} puan.`);
+      await yerles(p, id, deger, src);
+    }
   }
-  const savunan = S.sahip[id] || null, src = kaynak(p, id);
-  okCiz(src, M[id], R[p].hex);
-  const sonuc = await soruTuru({mod:'yayilma', katilan: savunan ? [p, savunan] : [p], bolge:id, saldiran:p, savunan, src});
-  await sonucUygula(sonuc);
   return canli().length > 1;
 }
 // Soru kapandıktan sonra haritada efektle uygula
@@ -741,6 +762,7 @@ function soruTuru(opt){
     const etiket = `${q.sinif}. sınıf · ${{kolay:'Kolay',orta:'Orta',zor:'Zor'}[q.zorluk]} · ${esc(q.konu)}`;
     let baslik, ust = etiket, vs = '';
     if (opt.mod === 'yerlesme') baslik = 'Doğru bilen yerleşir';
+    else if (opt.mod === 'yayilma') baslik = 'En hızlı olan önce yayılır';
     else {
       ust = `${esc(AD[opt.bolge])} · ${etiket}`;
       baslik = opt.savunan ? `${R[opt.saldiran].ad} yayılmaya çalışıyor` : `${R[opt.saldiran].ad} boş organa yerleşmek istiyor`;
@@ -803,10 +825,10 @@ function cevapla(k){
   const sirali = [...hepsi].sort((a,b) => anahtar(a) - anahtar(b));
   const kazanan = sirali[0].dogru && sirali[0].sure !== null ? sirali[0].rol : null;
   let ikon = '', baslik = '', alt = '', sonuc = hepsi;
-  if (Q.mod === 'yerlesme'){
+  if (Q.mod === 'yerlesme' || Q.mod === 'yayilma'){
     const d = sirali.filter(x => x.dogru && x.sure !== null);
-    if (!d.length){ baslik = 'Kimse doğru cevap veremedi'; alt = 'Yeni bir soru gelecek.'; }
-    else { ikon = ICON[d[0].rol](); baslik = d.map((x,i) => `${i+1}. ${R[x.rol].ad}`).join(', '); alt = 'Bu sırayla en yakın boş organa yerleşecekler.'; }
+    if (!d.length){ baslik = 'Kimse doğru cevap veremedi'; alt = Q.mod === 'yayilma' ? 'Bu turda kimse yayılamadı.' : 'Yeni bir soru gelecek.'; }
+    else { ikon = ICON[d[0].rol](); baslik = d.map((x,i) => `${i+1}. ${R[x.rol].ad}`).join(', '); alt = Q.mod === 'yayilma' ? 'Bu sırayla hedef seçecekler. Daha hızlı olanın organına yayılamazlar.' : 'Bu sırayla en yakın boş organa yerleşecekler.'; }
   } else {
     const {bolge, saldiran, savunan} = Q, odak = savunan && S.odak[savunan]?.bolge === bolge;
     sonuc = {tur:'yok', bolge, saldiran, savunan, src:Q.src};

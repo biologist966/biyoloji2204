@@ -14,8 +14,8 @@ const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
 
-const PORT = Number(process.env.PORT) || 3000;
-const KOK = path.join(__dirname, '..', 'oyun');
+let PORT = Number(process.env.PORT) || 3000;
+const KOK = process.env.VY_OYUN_KLASORU || path.join(__dirname, '..', 'oyun');
 const odalar = new Map(); // kod -> { tahta: id, cihazlar: Map(id -> {res, ad}) }
 
 const yeniKod = () => { let k; do { k = String(Math.floor(1000 + Math.random() * 9000)); } while (odalar.has(k)); return k; };
@@ -117,13 +117,32 @@ const sunucu = http.createServer(async (req, res) => {
   }
 });
 
-sunucu.listen(PORT, '0.0.0.0', () => {
-  const liste = adresler();
-  console.log('\nVücut Yarışı sunucusu çalışıyor.\n');
-  console.log(`Bu bilgisayarda (tahta):   http://localhost:${PORT}`);
-  if (liste.length) {
-    console.log('Telefonlardan (aynı Wi-Fi):');
-    for (const a of liste) console.log(`   ${a}`);
-  } else console.log('Ağ bağlantısı bulunamadı. Telefonların bağlanması için bilgisayar Wi-Fi\'a bağlı olmalı.');
-  console.log('\nKapatmak için bu pencerede Ctrl+C.\n');
-});
+// Sunucuyu başlatır; port doluysa sıradakini dener. Açılan portu döndürür.
+function baslat(port = PORT, deneme = 10) {
+  return new Promise((ok, hata) => {
+    const dene = (p, kalan) => {
+      sunucu.once('error', e => {
+        if (e.code === 'EADDRINUSE' && kalan > 0) dene(p + 1, kalan - 1);
+        else hata(e);
+      });
+      sunucu.listen(p, '0.0.0.0', () => { PORT = p; ok(p); });
+    };
+    dene(port, deneme);
+  });
+}
+
+module.exports = { baslat, adresler: () => adresler() };
+
+// "node sunucu/sunucu.js" ya da "npm start" ile çalıştırıldıysa
+if (require.main === module) {
+  baslat().then(port => {
+    const liste = adresler();
+    console.log('\nVücut Yarışı sunucusu çalışıyor.\n');
+    console.log(`Bu bilgisayarda (tahta):   http://localhost:${port}`);
+    if (liste.length) {
+      console.log('Telefonlardan (aynı Wi-Fi):');
+      for (const a of liste) console.log(`   ${a}`);
+    } else console.log('Ağ bağlantısı bulunamadı. Telefonların bağlanması için bilgisayar Wi-Fi\'a bağlı olmalı.');
+    console.log('\nKapatmak için bu pencerede Ctrl+C.\n');
+  }).catch(e => { console.error('Sunucu açılamadı:', e.message); process.exit(1); });
+}

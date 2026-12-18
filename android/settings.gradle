@@ -1,0 +1,17 @@
+// Vücut Yarışı Android projesi. Android Studio'da bu "android" klasörünü açın.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "VucutYarisi"
+include ':app'

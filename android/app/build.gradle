@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.biologist966.vucutyarisi'
+    // Google Play, 31 Ağustos 2026'dan itibaren yeni uygulamalarda en az API 36 (Android 16) istiyor
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.biologist966.vucutyarisi"
+        minSdk 24
+        targetSdk 36
+        versionCode 11
+        versionName "0.11"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

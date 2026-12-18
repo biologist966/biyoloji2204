@@ -2,7 +2,7 @@
 // Şablona soru bankası (sorular/sorular.json) ve vücut çizimi (kaynak/vucut.json) yerleştirilir.
 // Çıktılar:
 //   oyun/index.html  -> bilgisayarda çift tıklayarak oynanır
-//   www/index.html   -> Capacitor'ın Android uygulamasına koyduğu kopya
+//   android/app/src/main/assets/www/index.html -> Android uygulamasının (APK) içindeki kopya
 // Kullanım: npm run hazirla   (ya da: node araclar/oyunu_olustur.js)
 const fs = require('fs');
 const path = require('path');
@@ -24,7 +24,7 @@ if (hatalar.length) {
 
 const html = sablon.replace('__SORULAR__', () => gom(sorular)).replace('__BEDEN__', () => gom(vucut));
 
-for (const klasor of ['oyun', 'www']) {
+for (const klasor of ['oyun', path.join('android', 'app', 'src', 'main', 'assets', 'www')]) {
   fs.mkdirSync(yol(klasor, 'fonts'), { recursive: true });
   fs.writeFileSync(yol(klasor, 'index.html'), html, 'utf8');
   const yazi = yol('kaynak', 'fonts', 'PatrickHand.woff2');
