@@ -1,9 +1,10 @@
 {
   "name": "vucut-yarisi",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "description": "Vücut Yarışı: lise biyoloji bilgi yarışması oyunu (Android ve tarayıcı)",
   "scripts": {
+    "start": "node araclar/oyunu_olustur.js && node sunucu/sunucu.js",
     "yazitipi": "node araclar/yazi_tipini_indir.js",
     "hazirla": "node araclar/oyunu_olustur.js",
     "android-ekle": "npm run hazirla && npx cap add android",
