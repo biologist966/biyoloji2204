@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** Demo 15 (prototip). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
+**Durum:** Demo 16 (prototip). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
 
 ## Birlikte oynamak (farklı yerlerden, internet üzerinden)
 
@@ -28,6 +28,11 @@ Depoya her gönderimde Render sunucuyu kendiliğinden günceller. Odalar sunucun
 ### Aynı Wi-Fi'da, internetsiz
 
 `npm run sunucu` ile bilgisayarda yerel bir sunucu açılır; telefonlar ekranda yazan `http://192.168…:3000` adresini tarayıcıdan açar.
+
+## Vücut haritası
+
+22 bölge: beyin, ağız ve boğaz, sağ ve sol kol, sağ ve sol ön kol ve el, sağ ve sol akciğer, kalp, karaciğer, mide, dalak, pankreas, sağ ve sol böbrek, ince bağırsak, kalın bağırsak, idrar kesesi, sağ ve sol bacak, sağ ve sol ayak.
+Roller: Virüs (kırmızı), Bakteri (sarı), Mantar (yeşil), Savunma Hücreleri (mavi, antikor).
 
 ## Seri modu (tek kişi, bota karşı)
 
@@ -132,9 +137,8 @@ Uygulama kimliği (`com.biologist966.vucutyarisi`) Play Store'a ilk yüklemeden 
 ## Kurallar (özet)
 
 1. **Başlangıç:** Her grup vücudun bir ucundan başlar (başlangıç bölgesi 1000 puan, direnç 2).
-2. **Yerleşme:** Herkese aynı soru gelir. Doğru bilenler hız sırasıyla en yakın boş organa kendiliğinden yerleşir. Her grup 4 bölgeye ulaşınca biter. Bölge başına 200 puan.
+2. **Yerleşme:** Her turda herkese aynı soru gelir. Doğru bilenler hız sırasıyla yanlarındaki boş organa yerleşir; yanlarında boş organ kalmadıysa vücudun başka bir boş yerine. Vücut dolana kadar sürer.
 3. **Yayılma (6 tur):** Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler, cevap hızına göre sırayla, kendi organlarına komşu bir organ seçer.
-   - Vücutta boş organ kaldıkça yalnızca boş organlara yerleşilir; rakibin organına ancak bütün organlar dolunca geçilir.
    - Bir grup, kendisinden daha hızlı doğru cevap veren grubun organını seçemez.
    - Rakibin organı seçilince **3 soruluk karşılaşma** olur: iki gruba aynı sorular gelir, daha çok doğru bilen kazanır, eşitlikte toplam süresi az olan. Saldıran kazanırsa organı alır (400 puan); savunan kazanırsa organı korur (+100 puan).
    - Başlangıç bölgesi 2 kez kaybedilirse düşer ve o grubun organları karşı gruba geçer.

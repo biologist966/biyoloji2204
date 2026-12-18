@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vücut Yarışı demo 15</title>
+<title>Vücut Yarışı demo 16</title>
 <meta name="claude:search" content="Lise biyoloji bilgi yarışması oyununun onuncu demosu. Gruplar aynı Wi-Fi'daki farklı cihazlardan bir oda koduyla birlikte oynayabilir. Organları görünen anatomik bir insan vücudu haritasında Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları birer uçtan başlar; doğru cevap verdikçe renk dalgası ve uçan mikrop efektleriyle komşu organlara yerleşir, sonra yayılmaya çalışır. Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını ve soru süresini seçer. Krem tonlarında sıcak bir tema, el yazısı tarzı yazı tipi ve arka plan müziği vardır.">
 <style>@font-face{font-family:'Patrick Hand';src:url(fonts/PatrickHand.woff2) format('woff2');font-display:swap}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&subset=latin-ext&display=swap">
@@ -47,7 +47,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <p>Gruplar aynı vücutta yarışıyor. Soruya en hızlı doğru cevabı veren kazanır.</p>
   <div class="steps">
     <span><b>1. Başlangıç:</b> Her grup vücudun bir ucundan başlar.</span>
-    <span><b>2. Yerleşme:</b> Doğru bildikçe yakındaki organlara yerleşirsin.</span>
+    <span><b>2. Yerleşme:</b> Doğru bildikçe boş organlara yerleşirsin; vücut dolana kadar sürer.</span>
     <span><b>3. Yayılma:</b> Soruyu en hızlı bilen önce yayılır. En çok puanı toplayan kazanır.</span>
   </div>
   <button class="big" id="b-start">Tek cihazda oyna</button>
@@ -60,7 +60,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <button class="big ikinci" id="b-rekor">Rekorlar <small>En iyi skorların</small></button>
   </div>
   <button class="big ikinci" id="b-yz">Yapay zekâ ile soru üret <small>Öğretmen için · Gemini anahtarı gerekir</small></button>
-  <span class="tag">Demo 15 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
+  <span class="tag">Demo 16 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
 </section>
 
 <style>
@@ -201,6 +201,15 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
 @keyframes pop2{from{transform:scale(0)}}
 .shake{transform-box:fill-box;transform-origin:center;animation:sh .45s}
 @keyframes sh{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+.sirasende{position:fixed;left:50%;top:78px;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 20px 10px 12px;border-radius:999px;color:#fff;font-size:24px;box-shadow:0 5px 0 #0003;pointer-events:none;white-space:nowrap}
+.sirasende svg{width:46px;height:46px;background:#fff;border-radius:50%}
+.sirasende small{display:block;font-size:15px;opacity:.95}
+.sirasende{animation:siraGel .45s cubic-bezier(.3,1.6,.5,1) both,siraNabiz 1.1s .45s ease-in-out infinite}
+@keyframes siraGel{from{transform:translateX(-50%) scale(.4);opacity:0}}
+@keyframes siraNabiz{50%{transform:translateX(-50%) scale(1.07)}}
+#s-map.sirada .mapbox{outline:5px solid var(--sc);outline-offset:-2px;border-radius:24px}
+#s-map.sirada .status{background:var(--sc);color:#fff}
+#s-map.sirada .status span{color:#fff}
 .status{background:var(--card);margin:4px 10px 12px;border-radius:18px;padding:10px 14px;display:flex;gap:10px;align-items:center;min-height:64px;box-shadow:0 3px 0 var(--line)}
 .status svg{width:44px;height:44px;flex:none}
 .status b{font-size:21px;font-weight:400;line-height:1.15;display:block}
@@ -239,6 +248,15 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
 .opt.wrong{background:#fbe2df;outline:3px solid var(--no)}
 .opt:disabled{cursor:default}
 .watch{font-size:18px;color:var(--soft);text-align:center}
+.izle{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.iz{background:var(--card);border-radius:16px;padding:8px 10px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 0 var(--line);border:3px solid transparent;transition:border-color .3s,background .3s}
+.iz svg{width:40px;height:40px;flex:none}
+.iz span{font-size:18px;line-height:1.1}
+.iz small{display:block;color:var(--soft);font-size:14px}
+.iz em{font-style:normal;font-size:15px;color:var(--soft);display:block}
+.iz.cevap{border-color:#3a9d5d;background:#eef9f0}
+.iz.cevap em{color:#2f7d4a}
+.izbaslik{font-size:17px;color:var(--soft);text-align:center;margin:2px 0 -4px}
 .res{background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 0 var(--line)}
 .win{display:flex;gap:10px;align-items:center}
 .win svg{width:52px;height:52px;flex:none}
@@ -493,38 +511,57 @@ addEventListener('pointerdown', () => Ses.baslat(), {capture:true});
 
 /* ---------- Roller ve karakterler ---------- */
 const ROLLER = [
-  {id:'virus', ad:'Virüs', hex:'#9b6ae6', koyu:'#6f45b8', bilgi:'Hücreye girer, onun düzeneğiyle çoğalır.'},
-  {id:'bakteri', ad:'Bakteri', hex:'#f0a030', koyu:'#b8730e', bilgi:'Tek hücreli; hızlı bölünür, hızlı yayılır.'},
-  {id:'mantar', ad:'Mantar', hex:'#2fb397', koyu:'#1d806b', bilgi:'Maya hücreleri ve hiflerle yavaş ama kalıcı yerleşir.'},
-  {id:'savunma', ad:'Savunma Hücreleri', hex:'#4f8ff0', koyu:'#2c63b8', bilgi:'Vücudu korur, mikropların yerleştiği organları temizler.'}
+  {id:'virus', ad:'Virüs', hex:'#e5383b', koyu:'#a01a24', bilgi:'Hücreye girer, onun düzeneğiyle çoğalır.'},
+  {id:'bakteri', ad:'Bakteri', hex:'#f2b705', koyu:'#9a6b00', bilgi:'Tek hücreli; hızlı bölünür, hızlı yayılır.'},
+  {id:'mantar', ad:'Mantar', hex:'#3fa34d', koyu:'#1f6b2c', bilgi:'Maya hücreleri ve hiflerle yavaş ama kalıcı yerleşir.'},
+  {id:'savunma', ad:'Savunma Hücreleri', hex:'#2f7de1', koyu:'#14509e', bilgi:'Vücudu korur, mikropların yerleştiği organları temizler.'}
 ];
 const R = Object.fromEntries(ROLLER.map(r => [r.id, r]));
 const eyes = (x, y, g) => `<circle cx="${x-g}" cy="${y}" r="2.6" fill="#4a2c1f"/><circle cx="${x+g}" cy="${y}" r="2.6" fill="#4a2c1f"/><circle cx="${x-g+.8}" cy="${y-.9}" r=".9" fill="#fff"/><circle cx="${x+g+.8}" cy="${y-.9}" r=".9" fill="#fff"/>`;
 const smile = (x, y) => `<path d="M${x-5} ${y} q5 4 10 0" stroke="#4a2c1f" stroke-width="2" fill="none" stroke-linecap="round"/>`;
 const cheek = (x, y) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#ff8fa3" opacity=".6"/>`;
+// Rol sembolleri: her biri şeklinden tanınır (dikenli virüs, kamçılı bakteri, şapkalı mantar, Y antikor)
 const ICIN = {
-  virus: () => { let s=''; for(let i=0;i<10;i++){const a=i*Math.PI/5, x1=32+17*Math.cos(a), y1=32+17*Math.sin(a), x2=32+26*Math.cos(a), y2=32+26*Math.sin(a); s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6f45b8" stroke-width="3"/><circle cx="${x2}" cy="${y2}" r="3.4" fill="#d6c0ff"/>`;}
-    return `${s}<polygon points="32,13 48,22 48,42 32,51 16,42 16,22" fill="#9b6ae6" stroke="#6f45b8" stroke-width="2.5" stroke-linejoin="round"/>${eyes(32,31,6)}${cheek(22,37)}${cheek(42,37)}${smile(32,38)}`; },
-  bakteri: () => `<path d="M42 36 q5 -6 9 0 t9 0" stroke="#b8730e" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="6" y="20" width="44" height="24" rx="12" fill="#f0a030" stroke="#b8730e" stroke-width="2.5"/>${eyes(26,31,6)}${cheek(16,36)}${cheek(36,36)}${smile(26,37)}`,
-  mantar: () => `<path d="M44 46 q8 4 12 12 M46 40 q10 -2 14 -8" stroke="#1d806b" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="45" cy="20" rx="10" ry="9" fill="#8fe0cf" stroke="#1d806b" stroke-width="2.5"/><ellipse cx="28" cy="38" rx="19" ry="17" fill="#2fb397" stroke="#1d806b" stroke-width="2.5"/>${eyes(28,36,6)}${cheek(17,41)}${cheek(39,41)}${smile(28,43)}`,
-  savunma: () => `<path d="M32 6 C46 6 58 16 57 31 C58 46 46 58 31 57 C16 58 6 46 7 31 C6 17 18 6 32 6Z" fill="#e3eeff" stroke="#4f8ff0" stroke-width="3"/><path d="M18 22 q6 -6 12 0 q6 -6 12 0 q6 6 0 10 q-6 4 -12 0 q-6 4 -12 0 q-6 -4 0 -10Z" fill="#8db8f7" opacity=".8"/>${eyes(32,37,7)}${cheek(21,42)}${cheek(43,42)}${smile(32,44)}`
+  virus: () => { let s = '';
+    for (let i = 0; i < 12; i++){ const a = i * Math.PI / 6, c = Math.cos(a), n = Math.sin(a);
+      s += `<line x1="${32+15*c}" y1="${32+15*n}" x2="${32+25*c}" y2="${32+25*n}" stroke="#a01a24" stroke-width="3.2" stroke-linecap="round"/><circle cx="${32+26*c}" cy="${32+26*n}" r="4.2" fill="#ff8a8c" stroke="#a01a24" stroke-width="2"/>`; }
+    return `${s}<circle cx="32" cy="32" r="17" fill="#e5383b" stroke="#a01a24" stroke-width="3"/><circle cx="26" cy="27" r="3.2" fill="#ffb3b4"/><circle cx="37" cy="36" r="2.6" fill="#ffb3b4"/><circle cx="30" cy="39" r="2" fill="#ffb3b4"/><circle cx="39" cy="25" r="2" fill="#ffb3b4"/>`; },
+  bakteri: () => `<path d="M50 32 q4 -7 8 0 t6 2" stroke="#9a6b00" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M49 26 q5 -9 11 -6" stroke="#9a6b00" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M49 38 q5 9 11 6" stroke="#9a6b00" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    ${[14,22,30,38].map(x => `<line x1="${x}" y1="20" x2="${x-2}" y2="15" stroke="#9a6b00" stroke-width="1.6" stroke-linecap="round"/><line x1="${x}" y1="44" x2="${x-2}" y2="49" stroke="#9a6b00" stroke-width="1.6" stroke-linecap="round"/>`).join('')}
+    <rect x="4" y="19" width="48" height="26" rx="13" fill="#f2b705" stroke="#9a6b00" stroke-width="3"/><path d="M14 32 q4 -6 8 0 t8 0 t8 0" stroke="#9a6b00" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+  mantar: () => `<path d="M24 38 q-1 12 -3 18 h22 q-2 -6 -3 -18 z" fill="#f3ead8" stroke="#1f6b2c" stroke-width="2.6" stroke-linejoin="round"/><path d="M6 38 C6 18 18 8 32 8 C46 8 58 18 58 38 Z" fill="#3fa34d" stroke="#1f6b2c" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="22" cy="22" r="4.5" fill="#c9f0cf"/><circle cx="38" cy="17" r="3.4" fill="#c9f0cf"/><circle cx="46" cy="29" r="4" fill="#c9f0cf"/><circle cx="31" cy="31" r="3" fill="#c9f0cf"/><circle cx="15" cy="33" r="2.6" fill="#c9f0cf"/>`,
+  savunma: () => `<path d="M32 58 V36 M32 36 L13 13 M32 36 L51 13" stroke="#14509e" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M32 58 V36 M32 36 L13 13 M32 36 L51 13" stroke="#2f7de1" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M25 36 L8 18 M39 36 L56 18" stroke="#9cc4f5" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="13" r="4.5" fill="#ffd23f" stroke="#14509e" stroke-width="2"/><circle cx="51" cy="13" r="4.5" fill="#ffd23f" stroke="#14509e" stroke-width="2"/>`
 };
 const ICON = Object.fromEntries(Object.keys(ICIN).map(k => [k, () => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICIN[k]()}</svg>`]));
 const mini = (rol, x, y, s) => `<g transform="translate(${x} ${y})"><svg x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" viewBox="0 0 64 64" overflow="visible">${ICIN[rol]()}</svg></g>`;
 
 /* ---------- Bölgeler ---------- */
-const AD = {beyin:'Beyin', agiz:'Ağız ve boğaz', sagkol:'Sağ kol', solkol:'Sol kol', akciger:'Akciğerler', kalp:'Kalp', karaciger:'Karaciğer', mide:'Mide', pankreas:'Pankreas', incebagirsak:'İnce bağırsak', kalinbagirsak:'Kalın bağırsak', sagbacak:'Sağ bacak', solbacak:'Sol bacak', sagayak:'Sağ ayak', solayak:'Sol ayak'};
-const HAVUZ = {beyin:['hucre','kas'], agiz:['agiz','besin'], sagkol:['kas'], solkol:['kas'], akciger:['akciger'], kalp:['kan'], karaciger:['karaciger'], mide:['mide'], pankreas:['pankreas'], incebagirsak:['incebagirsak'], kalinbagirsak:['kalinbagirsak'], sagbacak:['hucre','akciger'], solbacak:['hucre','akciger'], sagayak:['cevre'], solayak:['cevre']};
+const AD = {beyin:'Beyin', agiz:'Ağız ve boğaz', sagkol:'Sağ kol', solkol:'Sol kol', sagel:'Sağ ön kol ve el', solel:'Sol ön kol ve el',
+  sagakciger:'Sağ akciğer', solakciger:'Sol akciğer', kalp:'Kalp', karaciger:'Karaciğer', mide:'Mide', dalak:'Dalak', pankreas:'Pankreas',
+  sagbobrek:'Sağ böbrek', solbobrek:'Sol böbrek', incebagirsak:'İnce bağırsak', kalinbagirsak:'Kalın bağırsak', mesane:'İdrar kesesi',
+  sagbacak:'Sağ bacak', solbacak:'Sol bacak', sagayak:'Sağ ayak', solayak:'Sol ayak'};
+// Her organa hangi konulardan soru gelir (sorudaki "bolge" alanı)
+const HAVUZ = {beyin:['hucre'], agiz:['agiz','besin'], sagkol:['kas'], solkol:['kas'], sagel:['kas','hucre'], solel:['kas','hucre'],
+  sagakciger:['akciger'], solakciger:['akciger'], kalp:['kan'], karaciger:['karaciger'], mide:['mide'], dalak:['kan','kas'], pankreas:['pankreas'],
+  sagbobrek:['bosaltim','kan'], solbobrek:['bosaltim','kan'], incebagirsak:['incebagirsak'], kalinbagirsak:['kalinbagirsak'], mesane:['bosaltim'],
+  sagbacak:['hucre','besin'], solbacak:['hucre','besin'], sagayak:['cevre'], solayak:['cevre']};
 const KOMSU = {
-  beyin:['agiz'], agiz:['beyin','akciger'], sagkol:['akciger'], solkol:['akciger'],
-  akciger:['agiz','sagkol','solkol','kalp','karaciger','mide'], kalp:['akciger','mide'],
-  karaciger:['akciger','mide','pankreas'], mide:['kalp','akciger','karaciger','pankreas'],
-  pankreas:['karaciger','mide','incebagirsak','kalinbagirsak'],
-  incebagirsak:['pankreas','kalinbagirsak'], kalinbagirsak:['pankreas','incebagirsak','sagbacak','solbacak'],
-  sagbacak:['kalinbagirsak','sagayak'], solbacak:['kalinbagirsak','solayak'], sagayak:['sagbacak'], solayak:['solbacak']
+  beyin:['agiz'], agiz:['beyin','sagkol','solkol','sagakciger','solakciger'],
+  sagkol:['agiz','sagel','sagakciger'], solkol:['agiz','solel','solakciger'], sagel:['sagkol'], solel:['solkol'],
+  sagakciger:['agiz','sagkol','solakciger','kalp','karaciger'], solakciger:['agiz','solkol','sagakciger','kalp','mide','dalak'],
+  kalp:['sagakciger','solakciger','karaciger','mide'],
+  karaciger:['sagakciger','kalp','mide','sagbobrek','pankreas'], mide:['kalp','solakciger','karaciger','dalak','pankreas'],
+  dalak:['solakciger','mide','solbobrek','pankreas'],
+  pankreas:['karaciger','mide','dalak','sagbobrek','solbobrek','incebagirsak','kalinbagirsak'],
+  sagbobrek:['karaciger','pankreas','kalinbagirsak'], solbobrek:['dalak','pankreas','kalinbagirsak'],
+  incebagirsak:['pankreas','kalinbagirsak','mesane'], kalinbagirsak:['pankreas','sagbobrek','solbobrek','incebagirsak','mesane','sagbacak','solbacak'],
+  mesane:['incebagirsak','kalinbagirsak','sagbacak','solbacak'],
+  sagbacak:['kalinbagirsak','mesane','sagayak'], solbacak:['kalinbagirsak','mesane','solayak'], sagayak:['sagbacak'], solayak:['solbacak']
 };
 const IDS = Object.keys(AD);
-const UCLAR = {2:['beyin','solayak'], 3:['beyin','sagayak','solayak'], 4:['sagkol','solkol','sagayak','solayak']};
+const UCLAR = {2:['beyin','solayak'], 3:['beyin','sagayak','solayak'], 4:['sagel','solel','sagayak','solayak']};
 const M = BEDEN.MERKEZ;
 
 /* ---------- Kurulum ---------- */
@@ -579,7 +616,8 @@ const komsuMu = (p, id) => KOMSU[id].some(k => S.sahip[k] === p);
 const puan = p => bolgeleri(p).reduce((t, id) => t + (S.deger[id] || 0), 0);
 function mesafe(bas){ const d = {[bas]:0}, k = [bas]; while (k.length){ const x = k.shift(); for (const y of KOMSU[x]) if (d[y] === undefined){ d[y] = d[x]+1; k.push(y); } } return d; }
 function enYakinBos(p){
-  const aday = bos().filter(id => komsuMu(p, id)); if (!aday.length) return null;
+  // Önce kendi organlarına bitişik boş organ; yoksa vücuttaki herhangi bir boş organ
+  let aday = bos().filter(id => komsuMu(p, id)); if (!aday.length) aday = bos(); if (!aday.length) return null;
   const d = mesafe(S.odak[p].bolge), en = Math.min(...aday.map(id => d[id]));
   return rnd(aday.filter(id => d[id] === en));
 }
@@ -631,7 +669,7 @@ async function oyunuBaslat(){
   await duyuru('1. evre', 'Başlangıç', `Her grup vücudun bir ucundan başlıyor. Başlangıç bölgesi ${PUAN.odak} puan değerinde.`,
     `<ul>${S.oyuncular.map(p => `<li>${ICON[p]()}<span><b>${R[p].ad}${p===S.ben?' (sen)':''}</b>: ${AD[S.odak[p].bolge]}</span></li>`).join('')}</ul>`);
   for (const p of S.oyuncular){ const id = S.odak[p].bolge; durum(p, `${R[p].ad} ${AD[id]} bölgesinden giriyor`, 'Başlangıç bölgesi'); await yerles(p, id, PUAN.odak, null); }
-  await duyuru('2. evre', 'Yerleşme', `Herkese aynı soru gelir. Doğru bilen gruplar hız sırasıyla, kendiliğinden en yakın boş organa yerleşir. Her grup ${A.hedef} bölgeye ulaşınca yerleşme biter.`);
+  await duyuru('2. evre', 'Yerleşme', `Herkese aynı soru gelir. Doğru bilen gruplar hız sırasıyla, kendiliğinden yanlarındaki boş organa yerleşir; yanlarında boş organ kalmadıysa vücudun başka bir boş yerine. Vücutta boş organ kalmayınca karşılaşmalar başlar.`);
   ilerle();
 }
 
@@ -639,11 +677,11 @@ async function oyunuBaslat(){
 const NS = 'http://www.w3.org/2000/svg';
 function desen(r){
   const c = R[r.id].koyu; let motif;
-  if (r.id === 'virus') motif = `<g transform="translate(12 12)"><polygon points="0,-4 3.5,-2 3.5,2 0,4 -3.5,2 -3.5,-2" fill="${c}"/>${[0,60,120,180,240,300].map(a => `<line x1="0" y1="0" x2="${6.5*Math.cos(a*Math.PI/180)}" y2="${6.5*Math.sin(a*Math.PI/180)}" stroke="${c}" stroke-width="1.2"/>`).join('')}</g>`;
-  if (r.id === 'bakteri') motif = `<rect x="6" y="9.5" width="12" height="5" rx="2.5" fill="${c}"/><path d="M18 12 q2 -2 4 0" stroke="${c}" stroke-width="1" fill="none"/>`;
-  if (r.id === 'mantar') motif = `<circle cx="10" cy="13" r="3.6" fill="${c}"/><circle cx="14.5" cy="9" r="2.4" fill="${c}"/><path d="M7 15 q-3 3 -4 6" stroke="${c}" stroke-width="1" fill="none"/>`;
-  if (r.id === 'savunma') motif = `<path d="M12 18 V12 L8 7 M12 12 L16 7" stroke="${c}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
-  return `<pattern id="p-${r.id}" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="24" height="24" fill="${r.hex}" fill-opacity=".58"/>${motif}</pattern>`;
+  if (r.id === 'virus') motif = `<g transform="translate(12 12)"><circle r="3.6" fill="${c}"/>${[0,45,90,135,180,225,270,315].map(a => `<circle cx="${6*Math.cos(a*Math.PI/180)}" cy="${6*Math.sin(a*Math.PI/180)}" r="1.3" fill="${c}"/>`).join('')}</g>`;
+  if (r.id === 'bakteri') motif = `<rect x="5" y="9.5" width="13" height="5" rx="2.5" fill="${c}"/><path d="M18 12 q2 -2.5 4 0" stroke="${c}" stroke-width="1.1" fill="none"/>`;
+  if (r.id === 'mantar') motif = `<path d="M6 13 a6 5 0 0 1 12 0 z" fill="${c}"/><rect x="10.6" y="13" width="2.8" height="5" rx="1" fill="${c}"/>`;
+  if (r.id === 'savunma') motif = `<path d="M12 19 V13 L7.5 7 M12 13 L16.5 7" stroke="${c}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return `<pattern id="p-${r.id}" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="24" height="24" fill="${r.hex}" fill-opacity=".6"/>${motif}</pattern>`;
 }
 function haritaKur(){
   const zonlar = IDS.map(id => `<clipPath id="z-${id}" clip-rule="evenodd"><path d="${BEDEN.ALAN[id]}" clip-rule="evenodd"/></clipPath>`).join('');
@@ -809,9 +847,18 @@ function duyuruGoster(ust, baslik, metin, ek = ''){
   $('banner').classList.remove('hide');
 }
 let secimCoz = null;
-function bolgeSectir(sec){ sonSec = sec; secimCoz = () => {}; guncelle(sec); return new Promise(res => { secimCoz = res; }); }
+function bolgeSectir(sec){ sonSec = sec; secimCoz = () => {}; guncelle(sec); siraSende(true); return new Promise(res => { secimCoz = res; }); }
+// Sıra bu cihazdaki gruptaysa: büyük uyarı, rol renginde çerçeve, ses ve titreşim
+function siraSende(acik){
+  $('sira')?.remove();
+  const p = S?.ben; $('s-map').classList.toggle('sirada', !!(acik && p));
+  if (!acik || !p) return;
+  $('s-map').style.setProperty('--sc', R[p].hex);
+  document.body.insertAdjacentHTML('beforeend', `<div class="sirasende" id="sira" style="background:${R[p].hex}">${ICON[p]()}<div>Sıra sende!<small>Parlayan bir organa dokun</small></div></div>`);
+  Ses.efekt('sira'); try { navigator.vibrate?.([140, 70, 140]); } catch {}
+}
 function secTik(e){ const z = e.target.closest('.zone'); if (z && !z.classList.contains('can')) { balon(z.dataset.b); return; }
-  const g = e.target.closest('.zone.can'); if (!g || !secimCoz) return; const r = secimCoz; secimCoz = null; guncelle(); r(g.dataset.b); }
+  const g = e.target.closest('.zone.can'); if (!g || !secimCoz) return; const r = secimCoz; secimCoz = null; siraSende(false); guncelle(); r(g.dataset.b); }
 $('map').addEventListener('click', secTik);
 $('map').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); secTik(e); } });
 
@@ -824,7 +871,7 @@ async function ilerle(){
       if (S.faz === 'yerlesme'){
         if (!(await yerlesmeTuru())){
           S.faz = 'yayilma'; guncelle();
-          await duyuru('3. evre', 'Yayılma', `${A.saldiri} tur sürer. Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler hız sırasıyla, kendi organlarına komşu bir organ seçer: boş organa yerleşir ya da başka grubun organını alır. Senden daha hızlı doğru cevap veren grubun organına yayılamazsın. Alınan organ ${PUAN.yayilma} puan olur. Bir başlangıç bölgesi ${A.kule} kez kaybedilirse düşer ve o grubun bütün organları karşı gruba geçer.`);
+          await duyuru('3. evre', 'Yayılma', `Vücut doldu, karşılaşmalar başlıyor! ${A.saldiri} tur sürer. Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler hız sırasıyla, kendi organlarına komşu bir rakip organı seçer ve organın sahibiyle 3 soruluk karşılaşma yapar. Senden daha hızlı doğru cevap veren grubun organını seçemezsin. Alınan organ ${PUAN.yayilma} puan olur. Bir başlangıç bölgesi ${A.kule} kez kaybedilirse düşer ve o grubun bütün organları karşı gruba geçer.`);
         }
         continue;
       }
@@ -834,17 +881,18 @@ async function ilerle(){
     }
   } finally { calisiyor = false; }
 }
-const yerlesebilir = p => bolgeleri(p).length < A.hedef && enYakinBos(p) !== null;
+const yerlesebilir = p => bos().length > 0;
 async function yerlesmeTuru(){
   const adaylar = canli().filter(yerlesebilir);
-  if (!adaylar.length || S.tur >= 20) return false;
+  if (!adaylar.length || S.tur >= 40) return false;
   S.tur++;
   durum(null, 'Soru geliyor', 'Doğru bilenler hız sırasıyla en yakın organa yerleşecek.'); guncelle(); await wait(500);
   const sonuc = await soruTuru({mod:'yerlesme', katilan:adaylar, bolge:null});
   const sira = sonuc.filter(x => x.dogru && x.sure !== null).sort((a,b) => a.sure - b.sure).map(x => x.rol);
   for (const p of sira){
-    const id = enYakinBos(p); if (!id || bolgeleri(p).length >= A.hedef) continue;
-    durum(p, `${R[p].ad} ${AD[id]} bölgesine yerleşiyor`, `${bolgeleri(p).length + 1}/${A.hedef} bölge`);
+    const id = enYakinBos(p); if (!id) break;
+    const bitisik = komsuMu(p, id);
+    durum(p, `${R[p].ad} ${AD[id]} bölgesine yerleşiyor`, bitisik ? `Boş organ kaldı: ${bos().length - 1}` : 'Yanında boş organ kalmadığı için vücudun başka bir yerine yerleşti.');
     await yerles(p, id, PUAN.yerlesme, kaynak(p, id));
   }
   return canli().some(yerlesebilir);
@@ -940,7 +988,7 @@ async function duello(sal, sav, id){
 }
 
 /* ---------- Soru ---------- */
-let Q = null, t0 = 0, raf = 0, bitti = true, sonucCoz = null, sonSn = 99;
+let soruNo = 0, Q = null, t0 = 0, raf = 0, bitti = true, sonucCoz = null, sonSn = 99;
 function soruSec(bid){
   const konu = bid ? HAVUZ[bid] : null, ayarda = havuzAyar(), sinifta = SORULAR.filter(q => A.sinif.includes(q.sinif));
   const kul = q => !S.kullanilan.includes(q.id);
@@ -959,12 +1007,18 @@ function botCevap(p, q){
   return {rol:p, dogru, sure: sure > A.sure ? null : sure};
 }
 
+// Soruyu izleyen için: kimler cevaplıyor, kim cevapladı
+function izlePaneli(katilan, durumVar = true){
+  return `<div class="izbaslik">Bu soruyu cevaplayanlar · sen de cevabı aklından geçir</div><div class="izle">${katilan.map(p => `<div class="iz" id="iz-${p}">${ICON[p]()}<span>${R[p].ad}<small>${S.uzak?.[p] ? esc(Object.values(Ag.oyuncular).find(o => o.rol === p)?.ad || 'telefon') : p === S.ben ? 'sen' : Ag.mod === 'oyuncu' ? 'grup' : 'bilgisayar'}</small>${durumVar ? '<em>Düşünüyor…</em>' : ''}</span></div>`).join('')}</div>`;
+}
+function izIsaret(p){ const d = $('iz-'+p); if (!d || d.classList.contains('cevap')) return; d.classList.add('cevap'); const e = d.querySelector('em'); if (e) e.textContent = 'Cevapladı ✓'; }
 function soruTuru(opt){
   return new Promise(res => {
     sonucCoz = res;
     const q = soruSec(opt.bolge), sira = shuffle([0,1,2,3]), benVar = opt.katilan.includes(S.ben);
     const uzaklar = opt.katilan.filter(p => S.uzak?.[p]);
-    Q = {...opt, q, sira, benVar, uzaklar, uzakCevap:{}, botlar: opt.katilan.filter(p => p !== S.ben && !S.uzak?.[p]).map(p => botCevap(p, q))};
+    soruNo++;
+    Q = {...opt, no:opt.no, sNo:soruNo, q, sira, benVar, uzaklar, uzakCevap:{}, botlar: opt.katilan.filter(p => p !== S.ben && !S.uzak?.[p]).map(p => botCevap(p, q))};
     bitti = true;
     const etiket = `${q.sinif}. sınıf · ${{kolay:'Kolay',orta:'Orta',zor:'Zor'}[q.zorluk]} · ${esc(q.konu)}`;
     let baslik, ust = etiket, vs = '';
@@ -977,14 +1031,14 @@ function soruTuru(opt){
       vs = opt.savunan ? `<div class="vs">${ICON[opt.saldiran]()}<i>ile</i>${ICON[opt.savunan]()}</div>` : `<div class="vs">${ICON[opt.saldiran]()}</div>`;
     }
     const okuma = okumaSure(q);
-    yayin({tip:'soru', q:{soru:q.soru, secenekler:q.secenekler, sinif:q.sinif, zorluk:q.zorluk, konu:q.konu}, sira, katilan:opt.katilan, okuma, sure:A.sure, ust, baslik, vs});
+    yayin({tip:'soru', sNo:soruNo, q:{soru:q.soru, secenekler:q.secenekler, sinif:q.sinif, zorluk:q.zorluk, konu:q.konu}, sira, katilan:opt.katilan, okuma, sure:A.sure, ust, baslik, vs});
     $('qbox').innerHTML = `
       <div class="qhead">${vs}<div><div class="where">${ust}</div><h3>${baslik}</h3></div></div>
       <div class="timer" aria-hidden="true"><i id="bar"></i></div>
       <div class="ready" id="ready">${benVar ? 'Soruyu oku, süre birazdan başlıyor…' : 'Bu soruyu izliyorsun'}</div>
       <div class="qtext">${esc(q.soru)}</div>
       <div class="opts wait" id="opts">${sira.map((k,i) => `<button class="opt" data-k="${k}" disabled><em>${'ABCD'[i]}</em><span>${esc(q.secenekler[k])}</span></button>`).join('')}</div>
-      ${benVar ? '' : `<div class="watch">Bu soruyu ${opt.katilan.map(p => R[p].ad).join(' ve ')} cevaplıyor${uzaklar.length ? ' (telefonlarından)' : ''}. Cevabı aklından geçir.</div>`}
+      ${benVar ? '' : izlePaneli(opt.katilan)}
       <div id="sonuc"></div>`;
     $('s-q').classList.remove('hide'); $('s-q').scrollTop = 0;
     // Okuma süresi bitince seçenekler açılır ve süre başlar
@@ -993,6 +1047,7 @@ function soruTuru(opt){
       if (benVar) document.querySelectorAll('.opt').forEach(b => b.disabled = false);
       $('ready').textContent = benVar ? `${A.sure} saniyen var` : 'Gruplar cevaplıyor…';
       bitti = false; t0 = performance.now();
+      if (!benVar){ const bu = Q; for (const c of Q.botlar) if (c.sure !== null) setTimeout(() => { if (Q === bu && !bitti) izIsaret(c.rol); }, c.sure * 1000 * Math.min(1, (uzaklar.length ? A.sure + 1.5 : 6) / A.sure)); }
       const sure = benVar ? A.sure : uzaklar.length ? A.sure + 1.5 : 6;
       const tick = () => {
         const kalan = Math.max(0, 1 - (performance.now()-t0)/1000/sure);
@@ -1014,7 +1069,7 @@ function soruTuru(opt){
 }
 $('qbox').addEventListener('click', e => {
   const o = e.target.closest('.opt'); if (o && !bitti && Q.benVar) return cevapla(+o.dataset.k);
-  if (e.target.closest('#devam')) { yayin({tip:'kapat'}); $('s-q').classList.add('hide'); const r = sonucCoz; sonucCoz = null; r && r(Q.sonuc); }
+  if (e.target.closest('#devam')) { yayin({tip:'kapat', sNo:Q.sNo}); $('s-q').classList.add('hide'); const r = sonucCoz; sonucCoz = null; r && r(Q.sonuc); }
 });
 addEventListener('keydown', e => {
   if (bitti || !Q?.benVar || $('s-q').classList.contains('hide')) return;
@@ -1160,7 +1215,21 @@ const kayitliSunucu = () => { try { return localStorage.getItem('vs-sunucu') || 
 const Ag = {mod:null, kod:null, id:null, es:null, oyuncular:{}, benim:null, adresler:[], api:kayitliSunucu() || BULUT, bulut:true};
 const agPost = (yol, veri, ms = 20000) => { const c = new AbortController(); const z = setTimeout(() => c.abort(), ms);
   return fetch(Ag.api + yol, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(veri), signal:c.signal}).then(r => r.json()).finally(() => clearTimeout(z)); };
-function yayin(mesaj, kime){ if (Ag.mod === 'tahta' && Ag.kod) agPost('/api/gonder', {oda:Ag.kod, id:Ag.id, kime, mesaj}).catch(() => {}); }
+// Tahtanın mesajları telefonlara gönderildiği sırayla ulaşsın: kuyruğa alınır, art arda gelenler tek istekte toplu gider
+const yayinKuyruk = []; let yayinGidiyor = false;
+function yayin(mesaj, kime){ if (Ag.mod === 'tahta' && Ag.kod){ yayinKuyruk.push({mesaj, kime}); yayinBosalt(); } }
+async function yayinBosalt(){
+  if (yayinGidiyor) return; yayinGidiyor = true;
+  while (yayinKuyruk.length){
+    const kime = yayinKuyruk[0].kime, grup = [];
+    while (yayinKuyruk.length && yayinKuyruk[0].kime === kime && grup.length < 40) grup.push(yayinKuyruk.shift().mesaj);
+    for (let deneme = 0; deneme < 3; deneme++){
+      try { await agPost('/api/gonder', {oda:Ag.kod, id:Ag.id, kime, mesaj: grup.length === 1 ? grup[0] : {tip:'toplu', liste:grup}}); break; }
+      catch { await wait(400); }
+    }
+  }
+  yayinGidiyor = false;
+}
 function tahtaya(mesaj){ if (Ag.mod === 'oyuncu' && Ag.kod) agPost('/api/gonder', {oda:Ag.kod, id:Ag.id, mesaj}).catch(() => {}); }
 function dinle(isle){
   Ag.es?.close();
@@ -1256,7 +1325,7 @@ let uzakSecimler = {};
 function uzakSec(p, secenekler){
   return new Promise(res => {
     const bit = id => { clearTimeout(z); delete uzakSecimler[p]; res(id); };
-    const z = setTimeout(() => bit(rnd(secenekler)), 30000);
+    const z = setTimeout(() => { if (S.uzak?.[p]) yayin({tip:'sure'}, S.uzak[p]); bit(rnd(secenekler)); }, 30000);
     uzakSecimler[p] = id => secenekler.includes(id) && bit(id);
     yayin({tip:'sec', secenekler}, S.uzak[p]);
   });
@@ -1292,7 +1361,7 @@ function tahtaIsle(m){
     return;
   }
   if (m.tip === 'cevap' && kimRol && Q && !bitti && Q.uzaklar?.includes(kimRol) && !Q.uzakCevap[kimRol]){
-    Q.uzakCevap[kimRol] = {k:+m.k, sure:Math.max(0, +m.sure || 0)};
+    Q.uzakCevap[kimRol] = {k:+m.k, sure:Math.max(0, +m.sure || 0)}; izIsaret(kimRol);
     if (Q.uzaklar.every(p => Q.uzakCevap[p]) && !Q.benVar) cevapla(null);
     return;
   }
@@ -1345,6 +1414,7 @@ let oSoru = null;
 let haritaBekliyor = false, oYanlis = [];
 function oyuncuIsle(m){
   switch (m.tip){
+    case 'toplu': for (const x of m.liste || []) oyuncuIsle(x); break;
     case 'lobi': if (!S) rolKartlari(m.dolu, m.grup); break;
     case 'kabul': oturumYaz(m.rol); Ag.benim = m.rol; $('k-rol').classList.add('hide'); $('k-ikon').innerHTML = ICON[m.rol](); $('k-bekle').classList.remove('hide'); Ses.efekt('dogru'); break;
     case 'red': $('k-hata').textContent = m.neden; break;
@@ -1354,6 +1424,7 @@ function oyuncuIsle(m){
       goster('map'); haritaKur(); guncelle(); scrollTo(0,0);
       $('b-menu').classList.add('hide');
       break;
+    case 'sure': if (secimCoz){ secimCoz = null; siraSende(false); guncelle(); } break;
     case 'harita': if (S){ Object.assign(S, m.S); if (!haritaBekliyor){ haritaBekliyor = true; requestAnimationFrame(() => { haritaBekliyor = false; S && guncelle(); }); } } break;
     case 'yerles': if (S) yerles(m.p, m.id, m.deger, m.src); break;
     case 'hasar': if (S) hasar(m.id, m.p); break;
@@ -1366,7 +1437,7 @@ function oyuncuIsle(m){
     case 'oksil': okSil(); break;
     case 'soru': oyuncuSoru(m); break;
     case 'sonuc': oyuncuSonuc(m); break;
-    case 'kapat': $('s-q').classList.add('hide'); break;
+    case 'kapat': if (!oSoru || m.sNo === undefined || oSoru.sNo === m.sNo) $('s-q').classList.add('hide'); break;
     case 'sec': $('s-q').classList.add('hide'); $('banner').classList.add('hide'); bolgeSectir(m.secenekler).then(id => { tahtaya({tip:'secim', id}); durum(S.ben, 'Seçimin gönderildi', AD[id]); }); break;
     case 'son': oturumSil(); if (S){ Object.assign(S, m.S); $('s-q').classList.add('hide'); son(); $('b-again').textContent = 'Ana menü'; $('b-again').onclick = () => location.reload(); } break;
     case 'kapandi': oturumSil(); Ag.es?.close(); alertYok('Oda kapandı. Öğretmen ekranı kapatılmış olabilir.'); break;
@@ -1381,7 +1452,7 @@ function oyuncuSoru(m){
     <div class="ready" id="ready">${katil ? 'Soruyu oku, süre birazdan başlıyor…' : 'Bu soruyu izliyorsun'}</div>
     <div class="qtext">${esc(m.q.soru)}</div>
     <div class="opts wait" id="opts">${m.sira.map((k,i) => `<button class="opt" data-ok="${k}" disabled><em>${'ABCD'[i]}</em><span>${esc(m.q.secenekler[k])}</span></button>`).join('')}</div>
-    ${katil ? '' : `<div class="watch">Bu soruyu ${m.katilan.map(p => R[p].ad).join(' ve ')} cevaplıyor. Cevabı aklından geçir.</div>`}
+    ${katil ? '' : izlePaneli(m.katilan, false)}
     <div id="sonuc"></div>`;
   $('s-q').classList.remove('hide'); $('s-q').scrollTop = 0;
   setTimeout(() => {
@@ -1426,7 +1497,7 @@ function oyuncuSonuc(m){
 
 /* ---------- Yapay zekâ ile soru (Gemini): anahtarı öğretmen girer, yalnızca bu cihazda saklanır ---------- */
 const YZ_API = 'https://generativelanguage.googleapis.com/v1beta';
-const YZ_BOLGE = {hucre:'hücre, hücre bölünmesi, kalıtım, DNA, sinir sistemi, homeostazi', kas:'destek ve hareket, kas, iskelet, bağışıklık', agiz:'ağızda sindirim, dişler, tükürük', besin:'besinler, enzimler, fotosentez, solunum ve enerji, ATP', akciger:'solunum sistemi, gaz değişimi', kan:'kan, dolaşım sistemi, kalp, damarlar', karaciger:'karaciğer, safra', mide:'mide, midede sindirim', pankreas:'pankreas, hormonlar, endokrin sistem', incebagirsak:'ince bağırsak, emilim', kalinbagirsak:'kalın bağırsak, boşaltım sistemi, böbrek', cevre:'ekosistem, ekoloji, canlıların sınıflandırılması, biyoçeşitlilik, çevre'};
+const YZ_BOLGE = {hucre:'hücre, hücre bölünmesi, kalıtım, DNA, sinir sistemi, homeostazi', kas:'destek ve hareket, kas, iskelet, bağışıklık', agiz:'ağızda sindirim, dişler, tükürük', besin:'besinler, enzimler, fotosentez, solunum ve enerji, ATP', akciger:'solunum sistemi, gaz değişimi', kan:'kan, dolaşım sistemi, kalp, damarlar', karaciger:'karaciğer, safra', mide:'mide, midede sindirim', pankreas:'pankreas, hormonlar, endokrin sistem', incebagirsak:'ince bağırsak, emilim', kalinbagirsak:'kalın bağırsak', bosaltim:'boşaltım sistemi, böbrek, idrar oluşumu, idrar kesesi', cevre:'ekosistem, ekoloji, canlıların sınıflandırılması, biyoçeşitlilik, çevre'};
 let yzGeri = 'start', yzTaslak = [], yzModel = '';
 const yzAnahtar = () => { try { return localStorage.getItem('vs-gemini') || ''; } catch { return ''; } };
 const yzAyar = {sinif:10, zorluk:'orta', adet:10};
@@ -1634,7 +1705,7 @@ function raporVeri(){
   return {gruplar, konuSira, sorular, soruSay:k.length, insanVar};
 }
 function raporEkrani(){
-  const r = raporVeri(), yuzde = x => Math.round(x * 100), renk = o => o >= .75 ? '#3a9d5d' : o >= .5 ? '#f0a030' : '#d9534f';
+  const r = raporVeri(), yuzde = x => Math.round(x * 100), renk = o => o >= .75 ? '#3a9d5d' : o >= .5 ? '#e8a317' : '#d9534f';
   const zayif = r.konuSira.filter(x => x.oran < .6);
   $('rapor-ic').innerHTML = `<p style="margin:0;color:var(--soft)">${r.soruSay} soru soruldu.${r.insanVar ? ' Konu ve soru istatistiklerinde yalnızca öğrenci gruplarının cevapları sayıldı.' : ''}</p>
     <div class="kutu" style="background:var(--card);border-radius:18px;padding:14px;box-shadow:0 3px 0 var(--line)"><h3>Tekrar edilmesi önerilen konular</h3>
@@ -1686,7 +1757,7 @@ function oyunRekoru(kazandi){
 }
 
 /* ---------- Seri modu: tek kişi, bota karşı ---------- */
-const SERI_UCLAR = ['sagayak','solayak','sagkol','solkol'];
+const SERI_UCLAR = ['sagayak','solayak','sagel','solel'];
 function seriEkrani(){
   $('seri-grid').innerHTML = ROLLER.map(r => `<button class="rcard" data-r="${r.id}" style="border-color:${r.hex}">${ICON[r.id]()}<b>${r.ad}</b><span>${r.id === 'savunma' ? 'Savunan ol: bütün vücut senin, bota karşı organlarını koru.' : 'Saldıran ol: bir uçtan gir, vücudu bota karşı organ organ al.'}</span></button>`).join('');
   $('seri-ozet').innerHTML = `Sorular: <b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>${A.konu?.length ? ` (${A.konu.map(esc).join(', ')})` : ''}, ${{kolay:'kolay',orta:'orta',zor:'zor',karisik:'karışık'}[A.zorluk]} · soru başına ${A.sure} sn<span class="uyar" style="color:var(--soft)">Bunları “Tek cihazda oyna” ekranındaki ayarlar belirler.</span>`;
@@ -1760,7 +1831,7 @@ function seriSon(){
 function konfeti(ana){
   if (azHareket) return;
   document.querySelector('.konfeti')?.remove();
-  const k = document.createElement('div'), renk = [ana, '#ff7a45', '#ffb347', '#4f8ff0', '#2fb397', '#9b6ae6', '#ff5d73'];
+  const k = document.createElement('div'), renk = [ana, '#ff7a45', '#f2b705', '#2f7de1', '#3fa34d', '#e5383b', '#ffffff'];
   k.className = 'konfeti'; k.setAttribute('aria-hidden', 'true');
   k.innerHTML = Array.from({length:70}, () => `<i style="left:${Math.random()*100}%;background:${rnd(renk)};animation-duration:${2.2+Math.random()*2.2}s;animation-delay:${Math.random()*1.2}s;transform:rotate(${Math.random()*180}deg)"></i>`).join('');
   document.body.append(k); setTimeout(() => k.remove(), 6000);
