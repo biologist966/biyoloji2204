@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** Demo 13 (prototip). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
+**Durum:** Demo 14 (prototip). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
 
 ## Birlikte oynamak (farklı yerlerden, internet üzerinden)
 
@@ -33,6 +33,19 @@ Depoya her gönderimde Render sunucuyu kendiliğinden günceller. Odalar sunucun
 
 Ana ekranda **Seri modu**. Saldıran (Virüs, Bakteri, Mantar) ya da savunan (Savunma Hücreleri) olursun.
 Her karşılaşmada sana ve bota aynı 3 soru gelir. Kazandıkça serin artar ve bot güçlenir; ilk yenilgide oyun biter.
+
+## Yapay zekâ ile soru (öğretmen)
+
+Ana ekranda **Yapay zekâ ile soru üret** (ya da oyun kurma ekranındaki aynı düğme).
+
+1. Google AI Studio'dan (aistudio.google.com) bir Gemini API anahtarı alın: **Get API key → Create API key**.
+2. Anahtarı yapıştırıp **Kaydet ve dene** deyin. Uygulama, anahtarın açtığı en güncel Gemini Flash modelini kendisi seçer.
+3. Sınıf, zorluk, soru sayısı ve isterseniz konu ile ek talimat seçip **Soruları yazdır** deyin.
+4. Gelen soruları okuyun; hatalı olanları **Çıkar** ile işaretleyin, sonra **oyuna ekle** deyin.
+
+Gemini'ye oyunun tarzı anlatılır: kısa soru kökü, 4 kısa seçenek, tek kesin doğru cevap, 1-2 cümlelik açıklama, MEB programı kapsamı ve oyundaki örnek sorular.
+Anahtar ve sorular yalnızca o cihazda saklanır. Birlikte oyunda sorular öğretmenin cihazından gelir; öğrenci telefonlarına anahtar gerekmez.
+Yapay zekâ hata yapabilir: soruları oyuna eklemeden önce mutlaka okuyun.
 
 ## Rekorlar
 

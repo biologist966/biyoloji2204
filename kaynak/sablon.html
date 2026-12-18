@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vücut Yarışı demo 13</title>
+<title>Vücut Yarışı demo 14</title>
 <meta name="claude:search" content="Lise biyoloji bilgi yarışması oyununun onuncu demosu. Gruplar aynı Wi-Fi'daki farklı cihazlardan bir oda koduyla birlikte oynayabilir. Organları görünen anatomik bir insan vücudu haritasında Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları birer uçtan başlar; doğru cevap verdikçe renk dalgası ve uçan mikrop efektleriyle komşu organlara yerleşir, sonra yayılmaya çalışır. Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını ve soru süresini seçer. Krem tonlarında sıcak bir tema, el yazısı tarzı yazı tipi ve arka plan müziği vardır.">
 <style>@font-face{font-family:'Patrick Hand';src:url(fonts/PatrickHand.woff2) format('woff2');font-display:swap}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&subset=latin-ext&display=swap">
@@ -59,7 +59,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <button class="big ikinci" id="b-seri">Seri modu <small>Tek kişi, bota karşı</small></button>
     <button class="big ikinci" id="b-rekor">Rekorlar <small>En iyi skorların</small></button>
   </div>
-  <span class="tag">Demo 13 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
+  <button class="big ikinci" id="b-yz">Yapay zekâ ile soru üret <small>Öğretmen için · Gemini anahtarı gerekir</small></button>
+  <span class="tag">Demo 14 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
 </section>
 
 <style>
@@ -88,6 +89,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="grp"><h3>Grup sayısı</h3><div class="seg" id="a-grup"></div></div>
   <div class="grp"><h3>Soru süresi <small>soruyu okuma süresi ayrıca eklenir</small></h3><div class="seg" id="a-sure"></div></div>
   <div class="ozet" id="ozet"></div>
+  <button class="geri" id="b-yz2" type="button" style="align-self:stretch;justify-content:center">Yapay zekâ ile soru üret</button>
   <button class="big" id="b-kur">Rolleri seç</button>
 </section>
 
@@ -172,8 +174,14 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .chip svg{width:28px;height:28px}
 .chip.me{outline:2.5px solid var(--accent)}
 .chip.out{opacity:.4;text-decoration:line-through}
-.mapbox{display:flex;justify-content:center}
-#map{width:100%;max-height:calc(100dvh - 200px);height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mapbox{display:grid;justify-items:center;contain:layout paint}
+.mapbox>svg{grid-area:1/1}
+#map,#ust{width:100%;max-height:calc(100dvh - 200px);height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#ust{pointer-events:none;will-change:transform}
+.secili{animation:hl2 1.2s ease-in-out infinite}
+@keyframes hl2{0%,100%{fill-opacity:.08}50%{fill-opacity:.38}}
+body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
+.hafif .pulse,.hafif .crew svg,.hafif .toast svg,.hafif .bekleyazi{animation:none}
 .hit{fill:transparent;cursor:default}
 .zone.can .hit{cursor:pointer}
 .zone .hl{opacity:0;fill:#fff}
@@ -210,7 +218,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .qhead .where{font-size:16px;color:var(--soft);line-height:1.25}
 .qhead h3{font-size:23px}
 .timer{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
-.timer i{display:block;height:100%;width:100%;background:var(--accent2);border-radius:99px;transform-origin:left}
+.timer i{display:block;height:100%;width:100%;background:var(--accent2);border-radius:99px;transform-origin:left;will-change:transform}
 .ready{font-size:18px;color:var(--soft);text-align:center;margin-top:-4px}
 .ready.acil{color:#d9362f;font-size:24px;animation:acil .5s ease-in-out infinite alternate}
 @keyframes acil{to{transform:scale(1.12)}}
@@ -261,6 +269,58 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <p>Bota karşı tek başına oynarsın. Her karşılaşmada ikinize aynı 3 soru gelir; daha çok doğru bilen kazanır, eşitlikte daha hızlı olan. Her kazandığın karşılaşma serini bir artırır, bot da giderek güçlenir. İlk yenilgide oyun biter.</p>
   <div class="rgrid" id="seri-grid"></div>
   <div class="ozet" id="seri-ozet"></div>
+</section>
+<style>
+.yz .kutu{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 3px 0 var(--line);display:grid;gap:10px}
+.yz .kutu h3{font-size:23px}
+.yz label{font-size:18px;display:grid;gap:4px}
+.yz input,.yz textarea{font:inherit;font-size:18px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
+.yz textarea{min-height:70px;resize:vertical}
+.yz input:focus,.yz textarea:focus{outline:none;border-color:var(--accent)}
+.yz .not{font-size:15px;color:var(--soft);margin:0}
+.yz .durum{font-size:17px;min-height:1.2em;margin:0}
+.yz .durum.hata{color:#c2410c}
+.yz .durum.ok{color:#2f7d4a}
+.ysoru{background:var(--bg);border-radius:14px;padding:10px 12px;display:grid;gap:6px;border:2px solid var(--line)}
+.ysoru.sil{opacity:.45;text-decoration:line-through}
+.ysoru b{font-weight:400;font-size:19px}
+.ysoru ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ysoru li{background:#fff;border-radius:10px;padding:3px 8px;font-size:16px}
+.ysoru li.d{background:#d9f2df;color:#1f6b3a}
+.ysoru small{color:var(--soft);font-size:14px}
+.ysoru .ust{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ysoru .ust button{font-size:15px;padding:3px 12px;background:var(--bg2)}
+.yz .satir{display:flex;gap:8px;flex-wrap:wrap}
+.yz .satir button{flex:1}
+</style>
+<section class="rekor yz hide" id="s-yz">
+  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
+  <h2>Yapay zekâ ile soru</h2>
+  <p>Gemini, oyunun tarzında kısa, 4 seçenekli sorular yazar. Sorular oyuna eklenmeden önce burada kontrol edilir.</p>
+  <div class="kutu">
+    <h3>1. Gemini anahtarı</h3>
+    <label>API anahtarı<input id="yz-anahtar" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"></label>
+    <p class="not">Anahtarı Google AI Studio'dan (aistudio.google.com) alırsın: <b style="font-weight:400">Get API key → Create API key</b>. Anahtar yalnızca bu cihazda saklanır ve yalnızca Google'a gönderilir; öğrenci telefonlarına gitmez.</p>
+    <div class="satir"><button class="go" id="yz-kaydet" type="button">Kaydet ve dene</button><button id="yz-unut" type="button" style="background:var(--bg2)">Anahtarı sil</button></div>
+    <p class="durum" id="yz-adurum"></p>
+  </div>
+  <div class="kutu">
+    <h3>2. Soru yazdır</h3>
+    <div class="grp"><h3 style="font-size:19px">Sınıf</h3><div class="seg" id="yz-sinif"></div></div>
+    <div class="grp"><h3 style="font-size:19px">Zorluk</h3><div class="seg" id="yz-zorluk"></div></div>
+    <div class="grp"><h3 style="font-size:19px">Kaç soru</h3><div class="seg" id="yz-adet"></div></div>
+    <label>Konu (isteğe bağlı)<input id="yz-konu" maxlength="80" placeholder="Örneğin: Hücre zarından madde geçişi"></label>
+    <label>Ek talimat (isteğe bağlı)<textarea id="yz-ek" maxlength="400" placeholder="Örneğin: Günlük hayattan örnekler kullan, enzim adlarını sor"></textarea></label>
+    <button class="big" id="yz-uret" type="button">Soruları yazdır</button>
+    <p class="durum" id="yz-durum"></p>
+    <div id="yz-onizle" style="display:grid;gap:8px"></div>
+    <button class="big hide" id="yz-ekle" type="button">Seçili soruları oyuna ekle</button>
+  </div>
+  <div class="kutu">
+    <h3>3. Oyundaki yapay zekâ soruları</h3>
+    <p class="not" id="yz-ozet"></p>
+    <div class="satir"><button id="yz-ac" type="button"></button><button id="yz-temizle" type="button" style="background:var(--bg2)">Hepsini sil</button></div>
+  </div>
 </section>
 <section class="rekor hide" id="s-rekor">
   <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
@@ -318,13 +378,20 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <script>
 {
 const $ = id => document.getElementById(id);
-const SORULAR = JSON.parse($('sorular').textContent);
+const HAZIR = JSON.parse($('sorular').textContent);
+const yzOku = () => { try { return JSON.parse(localStorage.getItem('vs-ysorular')) || []; } catch { return []; } };
+const yzAcik = () => { try { return localStorage.getItem('vs-ykullan') !== '0'; } catch { return true; } };
+let SORULAR = [...HAZIR, ...(yzAcik() ? yzOku() : [])];
+const havuzYenile = () => { SORULAR = [...HAZIR, ...(yzAcik() ? yzOku() : [])]; };
 const BEDEN = JSON.parse($('beden').textContent);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const rnd = a => a[Math.floor(Math.random()*a.length)];
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Telefon ve tabletlerde efektler sadeleşir (daha az parçacık, sürekli dönen animasyon yok)
+const HAFIF = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
+if (HAFIF) document.documentElement.classList.add('hafif');
 const anim = (ms, f) => new Promise(res => { if (azHareket) { f(1); return res(); } const t0 = performance.now(); const k = t => { const p = Math.min(1, (t - t0) / ms); f(p); p < 1 ? requestAnimationFrame(k) : res(); }; requestAnimationFrame(k); });
 const easeOut = p => 1 - (1 - p) ** 3;
 
@@ -453,7 +520,7 @@ function kurulumCiz(){
     }).join('');
   }
   const n = havuzAyar().length, ihtiyac = 8 + A.grup * A.saldiri;
-  $('ozet').innerHTML = `<b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>, zorluk: <b>${SECENEK.zorluk.find(z => z[0] === A.zorluk)[1]}</b>, <b>${A.grup} grup</b>, soru başına <b>${A.sure} sn</b>. Bu seçimde ${n} soru var.`
+  $('ozet').innerHTML = `<b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>, zorluk: <b>${SECENEK.zorluk.find(z => z[0] === A.zorluk)[1]}</b>, <b>${A.grup} grup</b>, soru başına <b>${A.sure} sn</b>. Bu seçimde ${n} soru var${havuzAyar().filter(q => q.yz).length ? ` (${havuzAyar().filter(q => q.yz).length} tanesi yapay zekâ sorusu)` : ''}.`
     + (n < ihtiyac ? `<span class="uyar">Bir oyun yaklaşık ${ihtiyac} soru kullanır. Soru az olduğu için tekrar edebilir ya da başka zorluktan soru gelebilir (demo).</span>` : '');
   try { localStorage.setItem('vs-ayar8', JSON.stringify(A)); } catch {}
 }
@@ -482,7 +549,7 @@ function enYakinBos(p){
 }
 const kaynak = (p, id) => { const k = KOMSU[id].filter(x => S.sahip[x] === p); return k.length ? M[rnd(k)] : M[id]; };
 
-function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor']) $(id).classList.toggle('hide', id !== 's-'+ekran); }
+function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz']) $(id).classList.toggle('hide', id !== 's-'+ekran); }
 $('crew').innerHTML = ROLLER.map(r => ICON[r.id]()).join('');
 $('b-menu').onclick = () => {
   $('banner').innerHTML = `<div><small>Menü</small><h2>Ne yapmak istersin?</h2><p>Ana menüye dönersen bu oyun biter.</p><button class="go" id="b-devam">Oyuna devam et</button><button id="b-cik" style="background:var(--bg2)">Ana menüye dön</button></div>`;
@@ -499,6 +566,7 @@ document.addEventListener('click', e => {
   if (ekran === 's-setup'){ if (Ag.mod === 'tahta-kur') odadanCik(); goster('start'); }
   else if (ekran === 's-roles') kurulumEkrani();
   else if (ekran === 's-lobi'){ odadanCik(); Ag.mod = 'tahta-kur'; $('b-kur').textContent = 'Oda aç'; kurulumEkrani(); }
+  else if (ekran === 's-yz'){ if (yzGeri === 'setup') kurulumEkrani(); else goster('start'); }
   else if (ekran === 's-katil'){ odadanCik(); $('kod').value = ''; $('k-hata').textContent = ''; goster('start'); }
   else goster('start');
   scrollTo(0,0);
@@ -544,26 +612,34 @@ function haritaKur(){
   const zonlar = IDS.map(id => `<clipPath id="z-${id}" clip-rule="evenodd"><path d="${BEDEN.ALAN[id]}" clip-rule="evenodd"/></clipPath>`).join('');
   $('map').innerHTML = `<defs>${BEDEN.DEFS}<clipPath id="cBody"><path d="${BEDEN.GOVDE}"/><path d="${BEDEN.BAS}"/></clipPath>${zonlar}${ROLLER.map(desen).join('')}</defs>
     <rect width="360" height="640" fill="#fff4e6"/>
-    ${BEDEN.GOVDE_SVG}
+    <path d="${BEDEN.GOVDE}" transform="translate(0 5)" fill="#8a5a44" opacity=".1"/><path d="${BEDEN.BAS}" transform="translate(0 5)" fill="#8a5a44" opacity=".1"/>
+    ${BEDEN.GOVDE_SVG.replace(/ ?filter="url\(#fGolge\)"/g, '')}
     <g clip-path="url(#cBody)">${BEDEN.ORGAN}
       <g id="katman">${IDS.map(id => `<g clip-path="url(#z-${id})"><rect id="o-${id}" x="0" y="0" width="360" height="640" fill="none"/><g id="y-${id}"></g><rect class="hlr" id="h-${id}" width="360" height="640" fill="#fff" opacity="0" pointer-events="none"/></g>`).join('')}</g>
       <g>${IDS.map(id => `<path class="edge" id="e-${id}" d="${BEDEN.ALAN[id]}" fill-rule="evenodd"/>`).join('')}</g>
       <g id="dokun">${IDS.map(id => `<g class="zone" data-b="${id}"><title>${AD[id]}</title><path class="hit" d="${BEDEN.ALAN[id]}" fill-rule="evenodd"/></g>`).join('')}</g>
     </g>
     <path d="${BEDEN.GOVDE}" fill="none" stroke="#c98a6e" stroke-width="2.4" pointer-events="none"/><path d="${BEDEN.BAS}" fill="none" stroke="#c98a6e" stroke-width="2.4" pointer-events="none"/>
-    <g id="isaret" pointer-events="none"></g><g id="efekt" pointer-events="none"></g>`;
+    `;
+  // Yanıp sönen işaretler ve efektler ayrı, hafif bir katmanda: büyük vücut çizimi her karede yeniden çizilmez
+  if (!$('ust')) $('map').insertAdjacentHTML('afterend', '<svg id="ust" viewBox="0 0 360 640" aria-hidden="true"></svg>');
+  $('ust').innerHTML = `<defs><clipPath id="cBody2"><path d="${BEDEN.GOVDE}"/><path d="${BEDEN.BAS}"/></clipPath></defs>
+    <g id="secim" clip-path="url(#cBody2)"></g><g id="isaret"></g><g id="efekt"></g>`;
+  sonIsaret = '';
 }
-function guncelle(sec = []){
+let sonSec = [];
+function guncelle(sec = secimCoz ? sonSec : []){
   for (const id of IDS){
     const o = S.sahip[id];
     $('o-'+id).setAttribute('fill', o ? `url(#p-${o})` : 'none');
     const z = document.querySelector(`.zone[data-b="${id}"]`), can = sec.includes(id);
     z.classList.toggle('can', can); $('e-'+id).classList.toggle('canE', can);
-    $('h-'+id).style.animation = can ? 'hl 1.2s ease-in-out infinite' : '';
+    $('h-'+id).setAttribute('opacity', can ? .12 : 0);
     if (can){ z.setAttribute('tabindex','0'); z.setAttribute('role','button'); } else { z.removeAttribute('tabindex'); z.removeAttribute('role'); }
     z.setAttribute('aria-label', `${AD[id]}, ${o ? R[o].ad + (S.odak[o]?.bolge === id ? ' başlangıç bölgesi' : '') : 'boş'}`);
     $('e-'+id).style.cssText = can ? 'stroke:#ff7a45;stroke-width:2.6;stroke-dasharray:none;opacity:1' : '';
   }
+  $('secim').innerHTML = sec.map(id => `<path class="secili" d="${BEDEN.ALAN[id]}" fill-rule="evenodd" fill="#fff"/>`).join('');
   isaretler(); skorlar();
   if (Ag.mod === 'tahta' && S.faz !== 'basla') yayin({tip:'harita', S:haritaVeri()});
 }
@@ -577,8 +653,9 @@ function isaretler(){
       h += Array.from({length:A.kule}, (_,i) => `<circle cx="${x + (i-(A.kule-1)/2)*10}" cy="${y+23}" r="4" fill="${i < S.odak[o].can ? '#ff5d73' : '#fff'}" stroke="#4a2c1f" stroke-width="1.2"/>`).join('') + '</g>';
     } else h += `<g data-m="${id}"><circle cx="${x}" cy="${y}" r="12.5" fill="#ffffffd9" stroke="${R[o].koyu}" stroke-width="1.8"/>${mini(o, x, y, 20)}</g>`;
   }
-  $('isaret').innerHTML = h;
+  if (h !== sonIsaret){ $('isaret').innerHTML = h; sonIsaret = h; }
 }
+let sonIsaret = '';
 const onceki = {};
 function skorlar(){
   const f = {yerlesme:['2. evre','Yerleşme'], yayilma:['3. evre',`Yayılma ${Math.max(1, Math.min(S.hamle, A.saldiri))}/${A.saldiri}`], seri:['Seri modu',`Seri ${S.seri || 0}`]}[S.faz] || ['1. evre','Başlangıç'];
@@ -600,7 +677,7 @@ async function dalga(id, rol, [sx, sy]){
   g.innerHTML = '';
 }
 // Mikroplar kaynaktan hedefe uçar
-function ucus(rol, [sx, sy], [tx, ty], n = 9){
+function ucus(rol, [sx, sy], [tx, ty], n = HAFIF ? 4 : 9){
   const ef = $('efekt'), isler = [];
   for (let i = 0; i < n; i++){
     const el = document.createElementNS(NS, 'g'); el.innerHTML = mini(rol, 0, 0, 16); el.setAttribute('transform', `translate(${sx} ${sy})`); el.setAttribute('opacity', 0); ef.append(el);
@@ -695,7 +772,7 @@ function duyuruGoster(ust, baslik, metin, ek = ''){
   $('banner').classList.remove('hide');
 }
 let secimCoz = null;
-function bolgeSectir(sec){ guncelle(sec); return new Promise(res => { secimCoz = res; }); }
+function bolgeSectir(sec){ sonSec = sec; secimCoz = () => {}; guncelle(sec); return new Promise(res => { secimCoz = res; }); }
 function secTik(e){ const z = e.target.closest('.zone'); if (z && !z.classList.contains('can')) { balon(z.dataset.b); return; }
   const g = e.target.closest('.zone.can'); if (!g || !secimCoz) return; const r = secimCoz; secimCoz = null; guncelle(); r(g.dataset.b); }
 $('map').addEventListener('click', secTik);
@@ -882,10 +959,14 @@ function soruTuru(opt){
       const tick = () => {
         const kalan = Math.max(0, 1 - (performance.now()-t0)/1000/sure);
         $('bar').style.transform = `scaleX(${kalan})`; $('bar').style.background = kalan < .25 ? '#ff5d5d' : '#ffb347';
-        if (!benVar && uzaklar.length) $('ready').textContent = `Gruplar telefonlarından cevaplıyor · ${Math.ceil(kalan*sure)} sn`;
-        if (benVar){ const sn = Math.ceil(kalan*sure); $('ready').textContent = `${sn} saniye`;
-          const acil = sn <= 3; $('ready').classList.toggle('acil', acil); document.querySelector('.timer')?.classList.toggle('acil', acil);
-          if (acil && sn !== sonSn) Ses.efekt('tik'); sonSn = sn; }
+        const sn = Math.ceil(kalan*sure);
+        if (sn !== sonSn){
+          if (!benVar && uzaklar.length) $('ready').textContent = `Gruplar telefonlarından cevaplıyor · ${sn} sn`;
+          if (benVar){ $('ready').textContent = `${sn} saniye`;
+            const acil = sn <= 3; $('ready').classList.toggle('acil', acil); document.querySelector('.timer')?.classList.toggle('acil', acil);
+            if (acil) Ses.efekt('tik'); }
+          sonSn = sn;
+        }
         if (kalan <= 0) return cevapla(null);
         raf = requestAnimationFrame(tick);
       };
@@ -1135,6 +1216,7 @@ function rolKartlari(dolu, grup){
   if (tam) $('k-hata').textContent = 'Oda dolu.';
 }
 let oSoru = null;
+let haritaBekliyor = false;
 function oyuncuIsle(m){
   switch (m.tip){
     case 'lobi': if (!S) rolKartlari(m.dolu, m.grup); break;
@@ -1145,7 +1227,7 @@ function oyuncuIsle(m){
       goster('map'); haritaKur(); guncelle(); scrollTo(0,0);
       $('b-menu').classList.add('hide');
       break;
-    case 'harita': if (S){ Object.assign(S, m.S); guncelle(); } break;
+    case 'harita': if (S){ Object.assign(S, m.S); if (!haritaBekliyor){ haritaBekliyor = true; requestAnimationFrame(() => { haritaBekliyor = false; S && guncelle(); }); } } break;
     case 'yerles': if (S) yerles(m.p, m.id, m.deger, m.src); break;
     case 'hasar': if (S) hasar(m.id, m.p); break;
     case 'koru': if (S) koru(m.id, m.p); break;
@@ -1213,6 +1295,147 @@ function oyuncuSonuc(m){
   $('sonuc').innerHTML = `<div class="res">${m.html}<p class="bekleyazi">Öğretmen ekranında “Haritada gör” denince harita açılacak.</p></div>`;
   $('sonuc').scrollIntoView({behavior:'smooth', block:'start'});
 }
+
+/* ---------- Yapay zekâ ile soru (Gemini): anahtarı öğretmen girer, yalnızca bu cihazda saklanır ---------- */
+const YZ_API = 'https://generativelanguage.googleapis.com/v1beta';
+const YZ_BOLGE = {hucre:'hücre, hücre bölünmesi, kalıtım, DNA, sinir sistemi, homeostazi', kas:'destek ve hareket, kas, iskelet, bağışıklık', agiz:'ağızda sindirim, dişler, tükürük', besin:'besinler, enzimler, fotosentez, solunum ve enerji, ATP', akciger:'solunum sistemi, gaz değişimi', kan:'kan, dolaşım sistemi, kalp, damarlar', karaciger:'karaciğer, safra', mide:'mide, midede sindirim', pankreas:'pankreas, hormonlar, endokrin sistem', incebagirsak:'ince bağırsak, emilim', kalinbagirsak:'kalın bağırsak, boşaltım sistemi, böbrek', cevre:'ekosistem, ekoloji, canlıların sınıflandırılması, biyoçeşitlilik, çevre'};
+let yzGeri = 'start', yzTaslak = [], yzModel = '';
+const yzAnahtar = () => { try { return localStorage.getItem('vs-gemini') || ''; } catch { return ''; } };
+const yzAyar = {sinif:10, zorluk:'orta', adet:10};
+function yzEkrani(geri){
+  yzGeri = geri; $('yz-anahtar').value = yzAnahtar();
+  const seg = (kap, k, liste, etiket) => { $(kap).innerHTML = liste.map(v => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${yzAyar[k] === v}">${etiket(v)}</button>`).join(''); };
+  seg('yz-sinif', 'sinif', [9,10,11], v => v + '.');
+  seg('yz-zorluk', 'zorluk', ['kolay','orta','zor'], v => ({kolay:'Kolay', orta:'Orta', zor:'Zor'})[v]);
+  seg('yz-adet', 'adet', [5,10,15,20], v => v);
+  $('yz-adurum').textContent = yzAnahtar() ? 'Anahtar kayıtlı.' : ''; $('yz-adurum').className = 'durum ok';
+  yzOzet(); goster('yz'); scrollTo(0,0);
+}
+$('s-yz').addEventListener('click', e => { const b = e.target.closest('.seg button'); if (!b) return;
+  yzAyar[b.dataset.k] = b.dataset.k === 'zorluk' ? b.dataset.v : +b.dataset.v;
+  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('b-yz').onclick = () => { Ses.baslat(); yzEkrani('start'); };
+$('b-yz2').onclick = () => yzEkrani('setup');
+function yzOzet(){
+  const l = yzOku(), acik = yzAcik();
+  const say = [9,10,11].map(s => `${s}. sınıf: ${l.filter(q => q.sinif === s).length}`).join(' · ');
+  $('yz-ozet').textContent = l.length ? `${l.length} soru kayıtlı (${say}). ${acik ? 'Oyunda kullanılıyor.' : 'Şu an oyunda kullanılmıyor.'}` : 'Henüz yapay zekâ sorusu yok.';
+  $('yz-ac').textContent = acik ? 'Oyunda kullanma' : 'Oyunda kullan';
+  $('yz-ac').disabled = $('yz-temizle').disabled = !l.length;
+}
+$('yz-ac').onclick = () => { try { localStorage.setItem('vs-ykullan', yzAcik() ? '0' : '1'); } catch {} havuzYenile(); yzOzet(); };
+$('yz-temizle').onclick = () => {
+  if (!$('yz-temizle').dataset.onay){ $('yz-temizle').dataset.onay = '1'; $('yz-temizle').textContent = 'Emin misin? Tekrar bas'; return; }
+  $('yz-temizle').dataset.onay = ''; $('yz-temizle').textContent = 'Hepsini sil';
+  try { localStorage.removeItem('vs-ysorular'); } catch {} havuzYenile(); yzOzet();
+};
+const yzHata = (d, m) => { $(d).textContent = m; $(d).className = 'durum hata'; };
+const yzBilgi = (d, m) => { $(d).textContent = m; $(d).className = 'durum ok'; };
+// Gemini hata kodlarını anlaşılır Türkçeye çevir
+function yzHataMetni(durum, govde){
+  const m = govde?.error?.message || '';
+  if (durum === 400 && /API key/i.test(m)) return 'Anahtar geçersiz. AI Studio\'dan kopyaladığın anahtarı kontrol et.';
+  if (durum === 403) return 'Bu anahtarın Gemini kullanma izni yok. AI Studio\'da yeni bir anahtar oluştur.';
+  if (durum === 429) return 'Anahtarın kullanım sınırı doldu. Bir süre sonra tekrar dene.';
+  if (durum >= 500) return 'Gemini şu an cevap veremiyor. Biraz sonra tekrar dene.';
+  return 'Gemini bir hata verdi' + (m ? `: ${m}` : '.');
+}
+// Anahtarla açık modelleri sor, en güncel "flash" modelini seç
+async function yzModelBul(anahtar){
+  const r = await fetch(`${YZ_API}/models?pageSize=200&key=${encodeURIComponent(anahtar)}`);
+  const g = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(yzHataMetni(r.status, g));
+  const ad = m => m.name.replace(/^models\//, '');
+  const uygun = (g.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /^gemini-[\d.]+-flash/.test(ad(m)) && !/lite|image|tts|audio|live|embed|thinking|exp|robotics|computer/.test(ad(m)));
+  const surum = m => (ad(m).match(/^gemini-([\d.]+)/)[1]).split('.').map(Number);
+  const kararli = m => /^gemini-[\d.]+-flash$/.test(ad(m)) ? 1 : 0;
+  uygun.sort((a, b) => { const x = surum(a), y = surum(b); for (let i = 0; i < 3; i++){ if ((y[i]||0) !== (x[i]||0)) return (y[i]||0) - (x[i]||0); } return kararli(b) - kararli(a); });
+  return uygun.length ? ad(uygun[0]) : 'gemini-flash-latest';
+}
+$('yz-kaydet').onclick = async () => {
+  const a = $('yz-anahtar').value.trim();
+  if (!a) return yzHata('yz-adurum', 'Önce anahtarı yapıştır.');
+  yzBilgi('yz-adurum', 'Deneniyor…');
+  try { yzModel = await yzModelBul(a); try { localStorage.setItem('vs-gemini', a); } catch {} yzBilgi('yz-adurum', `Anahtar çalışıyor ve kaydedildi. Kullanılacak model: ${yzModel}`); }
+  catch (h) { yzHata('yz-adurum', navigator.onLine === false ? 'İnternet bağlantısı yok.' : h.message || 'Gemini\'ye ulaşılamadı.'); }
+};
+$('yz-unut').onclick = () => { try { localStorage.removeItem('vs-gemini'); } catch {} $('yz-anahtar').value = ''; yzModel = ''; yzBilgi('yz-adurum', 'Anahtar bu cihazdan silindi.'); };
+
+// Oyunun soru tarzı: Gemini'ye verilen talimat
+function yzTalimat(sinif, zorluk){
+  const ornek = shuffle(HAZIR.filter(q => q.sinif === sinif).concat(HAZIR.filter(q => q.sinif !== sinif))).slice(0, 5)
+    .map(q => `- Soru: ${q.soru} | Doğru: ${q.secenekler[0]} | Yanlışlar: ${q.secenekler.slice(1).join(', ')} | Açıklama: ${q.aciklama}`).join('\n');
+  return `Sen Türkiye'de lise biyoloji öğretmenisin. "Vücut Yarışı" adlı hızlı bir sınıf bilgi yarışması oyunu için soru yazıyorsun. Öğrenciler soruyu birkaç saniyede okuyup en hızlı doğru cevabı vermeye çalışır.
+
+Kurallar:
+- MEB ortaöğretim biyoloji dersi öğretim programına ve ${sinif}. sınıf ders kitabının kapsamına uy. Programın dışına çıkma.
+- Soru kökü kısa olsun: tek cümle, en fazla 15 kelime, soru işaretiyle bitsin.
+- 1 doğru cevap ve 3 yanlış seçenek yaz. Seçenekler 1-4 kelime, aynı türden ve yaklaşık aynı uzunlukta olsun.
+- Doğru cevap kesin ve tek olsun; tartışmalı ya da kitaptan kitaba değişen bilgi sorma.
+- Yanlış seçenekler mantıklı çeldiriciler olsun ama kesinlikle yanlış olsun.
+- "Hepsi", "Hiçbiri", "I ve II", "Yalnız I" gibi seçenekler, olumsuz kökler (değildir, yanlıştır) ve görsel, tablo, grafik gerektiren sorular kullanma.
+- Açıklama 1-2 kısa cümle olsun: doğru cevabın nedenini ve gerekiyorsa sık yapılan yanılgıyı söylesin.
+- Zorluk: kolay = temel kavramı hatırlama; orta = iki kavramı ilişkilendirme; zor = süreç ayrıntısı ve güçlü çeldirici. Bu sorular "${zorluk}" düzeyinde olmalı.
+- Türkçe yazım kurallarına uy; terimleri ders kitabındaki gibi yaz.
+- Her sorunun konusunu "konu" alanına kısaca yaz ve "bolge" alanına konuya en uygun bölgeyi seç: ${Object.entries(YZ_BOLGE).map(([k, v]) => `${k} (${v})`).join('; ')}.
+- Sorular birbirini ve aşağıdaki örnekleri tekrar etmesin.
+
+Oyundaki mevcut sorulardan örnekler (bu tarzda yaz):
+${ornek}`;
+}
+const YZ_SEMA = {type:'OBJECT', properties:{sorular:{type:'ARRAY', items:{type:'OBJECT', properties:{
+  konu:{type:'STRING'}, bolge:{type:'STRING', enum:Object.keys(YZ_BOLGE)}, soru:{type:'STRING'}, dogru_cevap:{type:'STRING'},
+  yanlis_secenekler:{type:'ARRAY', items:{type:'STRING'}}, aciklama:{type:'STRING'}},
+  required:['konu','bolge','soru','dogru_cevap','yanlis_secenekler','aciklama'], propertyOrdering:['konu','bolge','soru','dogru_cevap','yanlis_secenekler','aciklama']}}}, required:['sorular']};
+
+$('yz-uret').onclick = async () => {
+  const anahtar = yzAnahtar() || $('yz-anahtar').value.trim();
+  if (!anahtar) return yzHata('yz-durum', 'Önce 1. adımda Gemini anahtarını kaydet.');
+  const {sinif, zorluk, adet} = yzAyar, konu = $('yz-konu').value.trim(), ek = $('yz-ek').value.trim();
+  $('yz-uret').disabled = true; $('yz-ekle').classList.add('hide'); $('yz-onizle').innerHTML = '';
+  yzBilgi('yz-durum', `${adet} soru yazılıyor… (20-40 saniye sürebilir)`);
+  try {
+    if (!yzModel) yzModel = await yzModelBul(anahtar);
+    const varOlan = SORULAR.filter(q => q.sinif === sinif).map(q => q.soru).slice(0, 80).join(' | ');
+    const istek = `${adet} soru yaz. Sınıf: ${sinif}. Zorluk: ${zorluk}. Konu: ${konu || 'bu sınıfın programından çeşitli konular'}.${ek ? ` Öğretmenin ek talimatı: ${ek}` : ''}\nOyunda zaten olan bu soruları tekrar etme: ${varOlan}`;
+    const r = await fetch(`${YZ_API}/models/${yzModel}:generateContent?key=${encodeURIComponent(anahtar)}`, {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({systemInstruction:{parts:[{text:yzTalimat(sinif, zorluk)}]}, contents:[{role:'user', parts:[{text:istek}]}],
+        generationConfig:{responseMimeType:'application/json', responseSchema:YZ_SEMA, temperature:.8}})});
+    const g = await r.json().catch(() => null);
+    if (!r.ok) throw new Error(yzHataMetni(r.status, g));
+    const metin = (g?.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('');
+    let veri; try { veri = JSON.parse(metin); } catch { throw new Error('Gemini beklenen biçimde cevap vermedi. Tekrar dene.'); }
+    const temiz = s => String(s || '').replace(/\s+/g, ' ').trim();
+    const gorulen = new Set(SORULAR.map(q => q.soru.toLocaleLowerCase('tr')));
+    yzTaslak = (veri.sorular || []).map((s, i) => {
+      const dogru = temiz(s.dogru_cevap), yanlis = (s.yanlis_secenekler || []).map(temiz).filter(x => x && x.toLocaleLowerCase('tr') !== dogru.toLocaleLowerCase('tr'));
+      const secenekler = [dogru, ...[...new Set(yanlis)].slice(0, 3)], soru = temiz(s.soru);
+      if (!soru || !dogru || secenekler.length !== 4 || gorulen.has(soru.toLocaleLowerCase('tr'))) return null;
+      gorulen.add(soru.toLocaleLowerCase('tr'));
+      return {id:`yz-${Date.now().toString(36)}-${i}`, sinif, zorluk, bolge:YZ_BOLGE[s.bolge] ? s.bolge : 'hucre', konu:temiz(s.konu) || 'Biyoloji',
+        soru, secenekler, dogru:0, aciklama:temiz(s.aciklama), kaynak:'Yapay zekâ (Gemini) ile yazıldı, öğretmen kontrol etti', yz:true, sec:true};
+    }).filter(Boolean);
+    if (!yzTaslak.length) throw new Error('Kullanılabilir soru gelmedi. Tekrar dene.');
+    yzBilgi('yz-durum', `${yzTaslak.length} soru hazır. Her soruyu oku; hatalı olanları “Çıkar” ile işaretle.`);
+    yzOnizle();
+  } catch (h) { yzHata('yz-durum', navigator.onLine === false ? 'İnternet bağlantısı yok.' : h.message || 'Gemini\'ye ulaşılamadı.'); }
+  finally { $('yz-uret').disabled = false; }
+};
+function yzOnizle(){
+  $('yz-onizle').innerHTML = yzTaslak.map((q, i) => `<div class="ysoru ${q.sec ? '' : 'sil'}"><div class="ust"><small>${esc(q.konu)} · ${q.sinif}. sınıf · ${q.zorluk}</small><button type="button" data-i="${i}">${q.sec ? 'Çıkar' : 'Geri al'}</button></div>
+    <b>${esc(q.soru)}</b><ul>${q.secenekler.map((s, k) => `<li class="${k === 0 ? 'd' : ''}">${k === 0 ? '✓ ' : ''}${esc(s)}</li>`).join('')}</ul><small>${esc(q.aciklama)}</small></div>`).join('');
+  const n = yzTaslak.filter(q => q.sec).length;
+  $('yz-ekle').textContent = `Seçili ${n} soruyu oyuna ekle`; $('yz-ekle').classList.toggle('hide', !yzTaslak.length); $('yz-ekle').disabled = !n;
+}
+$('yz-onizle').onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return; const q = yzTaslak[+b.dataset.i]; q.sec = !q.sec; yzOnizle(); };
+$('yz-ekle').onclick = () => {
+  const yeni = yzTaslak.filter(q => q.sec).map(({sec, ...q}) => q);
+  const hepsi = [...yzOku(), ...yeni];
+  try { localStorage.setItem('vs-ysorular', JSON.stringify(hepsi)); localStorage.setItem('vs-ykullan', '1'); }
+  catch { return yzHata('yz-durum', 'Kaydedilemedi: cihazın depolama alanı dolmuş olabilir.'); }
+  havuzYenile(); yzTaslak = []; yzOnizle(); yzOzet();
+  yzBilgi('yz-durum', `${yeni.length} soru oyuna eklendi. Toplam ${hepsi.length} yapay zekâ sorusu var.`);
+};
 
 /* ---------- Rekorlar (bu cihazda saklanır) ---------- */
 const rekorOku = () => { try { return JSON.parse(localStorage.getItem('vs-rekor')) || {}; } catch { return {}; } };
