@@ -1,0 +1,8 @@
+{
+  "appId": "com.biologist966.vucutyarisi",
+  "appName": "Vücut Yarışı",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#fff4e6"
+  }
+}

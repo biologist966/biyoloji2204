@@ -1,0 +1,23 @@
+# npm paketleri
+node_modules/
+
+# Oluşturulan oyun kopyası (npm run hazirla üretir)
+www/
+
+# Android derleme çıktıları
+android/app/build/
+android/build/
+android/.gradle/
+android/.idea/
+android/local.properties
+*.apk
+*.aab
+
+# İmza anahtarı: ASLA depoya koymayın, güvenli bir yerde yedekleyin
+*.jks
+*.keystore
+keystore.properties
+
+# Windows
+Thumbs.db
+desktop.ini

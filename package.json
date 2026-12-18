@@ -1,0 +1,20 @@
+{
+  "name": "vucut-yarisi",
+  "version": "0.8.0",
+  "private": true,
+  "description": "Vücut Yarışı: lise biyoloji bilgi yarışması oyunu (Android ve tarayıcı)",
+  "scripts": {
+    "yazitipi": "node araclar/yazi_tipini_indir.js",
+    "hazirla": "node araclar/oyunu_olustur.js",
+    "android-ekle": "npm run hazirla && npx cap add android",
+    "android": "npm run hazirla && npx cap sync android",
+    "ac": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest"
+  }
+}

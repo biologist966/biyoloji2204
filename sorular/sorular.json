@@ -1,0 +1,869 @@
+[
+ {
+  "id": "s10-001",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Işığa bağlı evre kloroplastın neresinde olur?",
+  "secenekler": [
+   "Granum",
+   "Stroma",
+   "Krista",
+   "Matriks"
+  ],
+  "dogru": 0,
+  "aciklama": "Işığa bağlı evre granumlarda, ışıktan bağımsız evre stromada gerçekleşir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 25",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-002",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Calvin döngüsünde hangi gaz tüketilir?",
+  "secenekler": [
+   "CO₂",
+   "O₂",
+   "N₂",
+   "H₂S"
+  ],
+  "dogru": 0,
+  "aciklama": "Calvin döngüsünde stromada CO₂ tüketilerek başta glikoz olmak üzere organik maddeler sentezlenir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 26",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-003",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Fotosentez en yavaş hangi ışıkta olur?",
+  "secenekler": [
+   "Yeşil",
+   "Kırmızı",
+   "Mavi",
+   "Mor"
+  ],
+  "dogru": 0,
+  "aciklama": "Klorofil mor, mavi ve kırmızı ışığı çok, yeşil ışığı çok az soğurur.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 28",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-004",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Suyun ışıkla parçalanmasına ne denir?",
+  "secenekler": [
+   "Fotoliz",
+   "Hidroliz",
+   "Fosforilasyon",
+   "Glikoliz"
+  ],
+  "dogru": 0,
+  "aciklama": "Fotoliz, ışığa bağlı evrede suyun ışık enerjisiyle parçalanmasıdır; açığa çıkan O₂ atmosfere verilir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 25",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-005",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Klorofilin yapısındaki mineral hangisi?",
+  "secenekler": [
+   "Magnezyum",
+   "Kalsiyum",
+   "Sodyum",
+   "Potasyum"
+  ],
+  "dogru": 0,
+  "aciklama": "Magnezyum klorofilin yapısında bulunur. Demir ise klorofil sentezinde rol oynar ve ETS elemanlarının yapısına katılır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 30",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-006",
+  "bolge": "besin",
+  "konu": "Kemosentez",
+  "soru": "Kemosentezde enerji nereden gelir?",
+  "secenekler": [
+   "İnorganik madde oksidasyonu",
+   "Güneş ışığı",
+   "Hazır organik besin",
+   "Fermantasyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Kemoototroflar H₂S, NH₃, Fe²⁺ gibi inorganik maddeleri oksitleyerek açığa çıkan enerjiyle ATP üretir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 39",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-007",
+  "bolge": "besin",
+  "konu": "Kemosentez",
+  "soru": "Kemosentezi fotosentezden ayıran özellik?",
+  "secenekler": [
+   "Gece de gerçekleşir",
+   "Yalnız bitkilerde olur",
+   "Klorofil kullanır",
+   "Organik madde üretmez"
+  ],
+  "dogru": 0,
+  "aciklama": "Kemoototroflar ışık enerjisi kullanmadığı için besin üretimi her zaman gerçekleşebilir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 39",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-008",
+  "bolge": "besin",
+  "konu": "Fermantasyon",
+  "soru": "Hamuru kabartan CO₂ hangi olayla oluşur?",
+  "secenekler": [
+   "Etil alkol fermantasyonu",
+   "Laktik asit fermantasyonu",
+   "Fotoliz",
+   "Kemosentez"
+  ],
+  "dogru": 0,
+  "aciklama": "Maya mantarları etil alkol fermantasyonu yapar; açığa çıkan CO₂ hamuru kabartır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 69",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-009",
+  "bolge": "cevre",
+  "konu": "Ekosistem",
+  "soru": "Hangisi ekosistemin cansız bileşenidir?",
+  "secenekler": [
+   "Toprak",
+   "Üreticiler",
+   "Tüketiciler",
+   "Ayrıştırıcılar"
+  ],
+  "dogru": 0,
+  "aciklama": "Cansız bileşenler ışık, sıcaklık gibi iklim elemanları ile su, pH ve topraktır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 102",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-010",
+  "bolge": "cevre",
+  "konu": "Simbiyoz",
+  "soru": "Baklagil ile azot bakterisinin ilişkisi?",
+  "secenekler": [
+   "Mutualizm",
+   "Kommensalizm",
+   "Parazitizm",
+   "Amensalizm"
+  ],
+  "dogru": 0,
+  "aciklama": "Bitki azot ihtiyacını karşılar, bakteri de organik besin alır: iki taraf da fayda görür.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 114",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-011",
+  "bolge": "cevre",
+  "konu": "Simbiyoz",
+  "soru": "Remora ile köpek balığının ilişkisi?",
+  "secenekler": [
+   "Kommensalizm",
+   "Mutualizm",
+   "Parazitizm",
+   "Rekabet"
+  ],
+  "dogru": 0,
+  "aciklama": "Remora fayda görür, köpek balığı ne fayda ne zarar görür.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 115",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-012",
+  "bolge": "cevre",
+  "konu": "Besin zinciri",
+  "soru": "Otçulla beslenen etçil hangi basamakta?",
+  "secenekler": [
+   "İkincil tüketici",
+   "Birincil tüketici",
+   "Üretici",
+   "Ayrıştırıcı"
+  ],
+  "dogru": 0,
+  "aciklama": "Otçullar birincil, otçullarla beslenen etçiller ikincil tüketicidir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 129",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-013",
+  "bolge": "cevre",
+  "konu": "Rekabet",
+  "soru": "Gause deneyi hangi etkileşimi gösterir?",
+  "secenekler": [
+   "Türler arası rekabet",
+   "Tür içi rekabet",
+   "Mutualizm",
+   "Kommensalizm"
+  ],
+  "dogru": 0,
+  "aciklama": "Ekolojik nişleri örtüşen iki tür sınırlı besin için rekabet etmiş, daha hızlı üreyen P. aurelia kalmıştır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 113",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-014",
+  "bolge": "agiz",
+  "konu": "İnsanda sindirim",
+  "soru": "Karbohidrat sindirimi nerede başlar?",
+  "secenekler": [
+   "Ağız",
+   "Mide",
+   "İnce bağırsak",
+   "Kalın bağırsak"
+  ],
+  "dogru": 0,
+  "aciklama": "Karbohidrat sindirimi ağızda tükürükle başlar, ince bağırsakta tamamlanır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 51",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-015",
+  "bolge": "agiz",
+  "konu": "İnsanda sindirim",
+  "soru": "Tükürük nişastayı neye parçalar?",
+  "secenekler": [
+   "Maltoz",
+   "Amino asit",
+   "Gliserol",
+   "Yağ asidi"
+  ],
+  "dogru": 0,
+  "aciklama": "Tükürük enzimi nişasta ve glikojeni küçük polisakkaritlere ve maltoza parçalar.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 51",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-016",
+  "bolge": "agiz",
+  "konu": "Sindirim",
+  "soru": "Besinin fiziksel olarak parçalanması?",
+  "secenekler": [
+   "Mekanik sindirim",
+   "Kimyasal sindirim",
+   "Emilim",
+   "Fermantasyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Mekanik sindirim fiziksel parçalamadır; kimyasal sindirim ise enzimlerle yapı taşlarına ayırmadır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 55",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-017",
+  "bolge": "mide",
+  "konu": "İnsanda sindirim",
+  "soru": "Protein sindirimi nerede başlar?",
+  "secenekler": [
+   "Mide",
+   "Ağız",
+   "İnce bağırsak",
+   "Kalın bağırsak"
+  ],
+  "dogru": 0,
+  "aciklama": "Protein sindirimi midede başlar, ince bağırsakta amino asitlere kadar tamamlanır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 51",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-018",
+  "bolge": "mide",
+  "konu": "İnsanda sindirim",
+  "soru": "Proteini denatüre eden mide asidi?",
+  "secenekler": [
+   "HCl",
+   "Laktik asit",
+   "Pirüvik asit",
+   "Nitrik asit"
+  ],
+  "dogru": 0,
+  "aciklama": "HCl ortamın pH değerini düşürür, proteinlerin üç boyutlu yapısını bozar ve protein sindiren enzimi aktifleştirir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 51",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-019",
+  "bolge": "mide",
+  "konu": "İnsanda sindirim",
+  "soru": "Mide duvarını sindirilmekten ne korur?",
+  "secenekler": [
+   "Mukus",
+   "Safra",
+   "Bikarbonat",
+   "Mikrovillus"
+  ],
+  "dogru": 0,
+  "aciklama": "Midenin iç duvarını kaplayan hücrelerin salgıladığı mukus duvarı korur.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 52",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-020",
+  "bolge": "mide",
+  "konu": "İnsanda sindirim",
+  "soru": "Karbohidrat midede neden sindirilmez?",
+  "secenekler": [
+   "Asit enzimi durdurur",
+   "Midede su yoktur",
+   "Midede hemen emilir",
+   "Mukus onu parçalar"
+  ],
+  "dogru": 0,
+  "aciklama": "Asidik ortam, besinlerle mideye gelen karbohidrat enziminin aktivitesini durdurur.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 51",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-021",
+  "bolge": "karaciger",
+  "konu": "İnsanda sindirim",
+  "soru": "Safra nerede üretilir?",
+  "secenekler": [
+   "Karaciğer",
+   "Safra kesesi",
+   "Pankreas",
+   "Mide"
+  ],
+  "dogru": 0,
+  "aciklama": "Safra karaciğerde üretilir, safra kesesinde depolanır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 51",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-022",
+  "bolge": "karaciger",
+  "konu": "İnsanda sindirim",
+  "soru": "Safra yağlara ne yapar?",
+  "secenekler": [
+   "Küçük damlacıklara ayırır",
+   "Gliserole parçalar",
+   "Kana taşır",
+   "Glikoza çevirir"
+  ],
+  "dogru": 0,
+  "aciklama": "Safrada sindirim enzimi bulunmaz; safra tuzları yağ damlacıklarını küçültür.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 51",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-023",
+  "bolge": "karaciger",
+  "konu": "Emilim",
+  "soru": "Emilen besinler önce hangi organa gider?",
+  "secenekler": [
+   "Karaciğer",
+   "Kalp",
+   "Akciğer",
+   "Böbrek"
+  ],
+  "dogru": 0,
+  "aciklama": "Besinler önce karaciğere gider, burada değişikliğe uğrar; bazı zehirli maddeler dönüştürülür.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 54",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-024",
+  "bolge": "pankreas",
+  "konu": "İnsanda sindirim",
+  "soru": "Pankreas suyunda asidi nötrleyen iyon?",
+  "secenekler": [
+   "Bikarbonat",
+   "Hidrojen",
+   "Klor",
+   "Demir"
+  ],
+  "dogru": 0,
+  "aciklama": "Pankreas salgısı bikarbonatça zengindir ve asitli mide içeriğini nötralize eder.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 51",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-025",
+  "bolge": "pankreas",
+  "konu": "İnsanda sindirim",
+  "soru": "Yağı sindiren enzim hangi organdan gelir?",
+  "secenekler": [
+   "Pankreas",
+   "Karaciğer",
+   "Safra kesesi",
+   "Mide"
+  ],
+  "dogru": 0,
+  "aciklama": "Pankreas öz suyundaki enzim yağları hidroliz eder; safra yalnızca damlacıkları küçültür.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 52",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-026",
+  "bolge": "pankreas",
+  "konu": "İnsanda sindirim",
+  "soru": "Pankreas salgısı nereye dökülür?",
+  "secenekler": [
+   "İnce bağırsağın başı",
+   "Mide",
+   "Kalın bağırsak",
+   "Yemek borusu"
+  ],
+  "dogru": 0,
+  "aciklama": "Pankreas salgıları bir kanalla ince bağırsağın başlangıç kısmına dökülür.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 51",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-027",
+  "bolge": "incebagirsak",
+  "konu": "Emilim",
+  "soru": "Bağırsak yüzeyini artıran çıkıntı?",
+  "secenekler": [
+   "Villus",
+   "Krista",
+   "Granum",
+   "Nodül"
+  ],
+  "dogru": 0,
+  "aciklama": "Villus ve mikrovilluslar sayesinde ince bağırsağın yüzey alanı yaklaşık 200-300 m²ye ulaşır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 53",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-028",
+  "bolge": "incebagirsak",
+  "konu": "Emilim",
+  "soru": "Proteinle kaplı trigliserit ne oluşturur?",
+  "secenekler": [
+   "Şilomikron",
+   "Mikrovillus",
+   "Asetil-CoA",
+   "PGAL"
+  ],
+  "dogru": 0,
+  "aciklama": "Yağ asidi ve gliserol epitel hücrelerinde yeniden trigliseride dönüşür ve şilomikron oluşur.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 54",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-029",
+  "bolge": "incebagirsak",
+  "konu": "Emilim",
+  "soru": "Şilomikron önce nereye geçer?",
+  "secenekler": [
+   "Lenf kılcalı",
+   "Kan kılcalı",
+   "Safra kanalı",
+   "Kalın bağırsak"
+  ],
+  "dogru": 0,
+  "aciklama": "Şilomikronlar önce lenf kılcallarına, sonra kan dolaşımına katılır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 54",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-030",
+  "bolge": "incebagirsak",
+  "konu": "İnsanda sindirim",
+  "soru": "Protein sindirimi nerede tamamlanır?",
+  "secenekler": [
+   "İnce bağırsak",
+   "Mide",
+   "Ağız",
+   "Kalın bağırsak"
+  ],
+  "dogru": 0,
+  "aciklama": "Polipeptitler ince bağırsak epitel hücrelerinin enzimleriyle amino asitlere ayrılır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 52",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-031",
+  "bolge": "kalinbagirsak",
+  "konu": "Emilim",
+  "soru": "Bağırsak bakterileri hangi vitaminleri yapar?",
+  "secenekler": [
+   "K ve B",
+   "A ve D",
+   "C ve E",
+   "A ve C"
+  ],
+  "dogru": 0,
+  "aciklama": "Kalın bağırsak bakterilerinin ürettiği K ve B vitaminleri kalın bağırsaktan emilir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 54",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-032",
+  "bolge": "kalinbagirsak",
+  "konu": "Emilim",
+  "soru": "Kalın bağırsakta su nasıl emilir?",
+  "secenekler": [
+   "Ozmoz",
+   "Fotoliz",
+   "Fosforilasyon",
+   "Fermantasyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Suyun emilimi ozmozla, minerallerin emilimi pasif veya aktif taşımayla gerçekleşir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 54",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-033",
+  "bolge": "kalinbagirsak",
+  "konu": "Simbiyoz",
+  "soru": "İnsan ile bağırsak bakterisinin ilişkisi?",
+  "secenekler": [
+   "Mutualizm",
+   "Parazitizm",
+   "Kommensalizm",
+   "Amensalizm"
+  ],
+  "dogru": 0,
+  "aciklama": "Bakteri barınak ve besin bulur, insan K ve B vitaminlerinden yararlanır: karşılıklı fayda.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 114",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-034",
+  "bolge": "akciger",
+  "konu": "Hücresel solunum",
+  "soru": "Oksijenli solunumda son elektron alıcısı?",
+  "secenekler": [
+   "Oksijen",
+   "NAD⁺",
+   "CO₂",
+   "Piruvat"
+  ],
+  "dogru": 0,
+  "aciklama": "Oksijen, enerji seviyesi düşmüş elektronları ETS'nin son molekülünden alır ve su oluşur.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 58",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-035",
+  "bolge": "akciger",
+  "konu": "Hücresel solunum",
+  "soru": "Hücrede besinden enerji eldesine ne denir?",
+  "secenekler": [
+   "Hücresel solunum",
+   "Nefes alıp verme",
+   "Fotosentez",
+   "Emilim"
+  ],
+  "dogru": 0,
+  "aciklama": "Nefes alıp verme solunum organlarındaki gaz değişimidir; hücresel solunum ise hücre içinde enerji eldesidir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 58",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-036",
+  "bolge": "akciger",
+  "konu": "Hücresel solunum",
+  "soru": "Oksijenli solunumda ATP en çok nerede?",
+  "secenekler": [
+   "ETS",
+   "Glikoliz",
+   "Krebs döngüsü",
+   "Fermantasyon"
+  ],
+  "dogru": 0,
+  "aciklama": "ATP'lerin büyük bir kısmı ökaryotlarda mitokondri kristasındaki ETS evresinde üretilir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 61",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-037",
+  "bolge": "hucre",
+  "konu": "Hücresel solunum",
+  "soru": "Glikoliz hücrenin neresinde olur?",
+  "secenekler": [
+   "Sitoplazma",
+   "Matriks",
+   "Krista",
+   "Stroma"
+  ],
+  "dogru": 0,
+  "aciklama": "Glikoliz, glikozun sitoplazmada 2 piruvata parçalanmasıdır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 59",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-038",
+  "bolge": "hucre",
+  "konu": "Hücresel solunum",
+  "soru": "Glikolizde net ATP kazancı kaç?",
+  "secenekler": [
+   "2",
+   "4",
+   "0",
+   "6"
+  ],
+  "dogru": 0,
+  "aciklama": "4 ATP sentezlenir ama başlangıçta 2 ATP harcandığı için net kazanç 2 ATP'dir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 60",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-039",
+  "bolge": "hucre",
+  "konu": "Hücresel solunum",
+  "soru": "Krebs döngüsü mitokondride nerede olur?",
+  "secenekler": [
+   "Matriks",
+   "Krista",
+   "Granum",
+   "Stroma"
+  ],
+  "dogru": 0,
+  "aciklama": "Krebs döngüsü matrikste, ETS ise kristalarda gerçekleşir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 60",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-040",
+  "bolge": "hucre",
+  "konu": "ATP",
+  "soru": "ATP'nin yapısında neler var?",
+  "secenekler": [
+   "Adenin, riboz, 3 fosfat",
+   "Adenin, deoksiriboz, 3 fosfat",
+   "Adenin, riboz, 1 fosfat",
+   "Guanin, riboz, 3 fosfat"
+  ],
+  "dogru": 0,
+  "aciklama": "ATP; adenin bazı, riboz şekeri ve üç fosfat grubundan oluşur.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 18",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-041",
+  "bolge": "hucre",
+  "konu": "ATP",
+  "soru": "ADP'den ATP üretilmesine ne denir?",
+  "secenekler": [
+   "Fosforilasyon",
+   "Defosforilasyon",
+   "Fotoliz",
+   "Hidroliz"
+  ],
+  "dogru": 0,
+  "aciklama": "Fosforilasyonda su açığa çıkar; ATP'nin hidrolizle fosfat kaybetmesi ise defosforilasyondur.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 19",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-042",
+  "bolge": "kas",
+  "konu": "Fermantasyon",
+  "soru": "Oksijen yetmeyince kas ATP'yi nasıl üretir?",
+  "secenekler": [
+   "Laktik asit fermantasyonu",
+   "Etil alkol fermantasyonu",
+   "Kemosentez",
+   "Fotosentez"
+  ],
+  "dogru": 0,
+  "aciklama": "Çizgili kas hücrelerine yeterli oksijen gelmediğinde laktik asit fermantasyonu ile ATP üretilir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 70",
+  "sinif": 10,
+  "zorluk": "kolay"
+ },
+ {
+  "id": "s10-043",
+  "bolge": "kas",
+  "konu": "Fermantasyon",
+  "soru": "Laktik asit fermantasyonunda hangisi doğru?",
+  "secenekler": [
+   "CO₂ çıkmaz",
+   "ETS kullanılır",
+   "Mitokondride olur",
+   "Ürün etil alkoldür"
+  ],
+  "dogru": 0,
+  "aciklama": "Piruvat NADH'nin hidrojenlerini alarak doğrudan laktik aside dönüşür; CO₂ çıkmaz.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 70",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-044",
+  "bolge": "kas",
+  "konu": "ATP",
+  "soru": "ATP neden hücreler arasında taşınamaz?",
+  "secenekler": [
+   "Hücre zarından geçemez",
+   "Yalnız karaciğerde üretilir",
+   "Kanda glikoza döner",
+   "Uzun süre depolanır"
+  ],
+  "dogru": 0,
+  "aciklama": "ATP hücre zarından geçemez; her hücre ATP'sini kendi içinde anlık üretir ve tüketir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 18",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s10-045",
+  "bolge": "kan",
+  "konu": "Fermantasyon",
+  "soru": "Olgun alyuvar ATP'yi nasıl üretir?",
+  "secenekler": [
+   "Laktik asit fermantasyonu",
+   "Oksijenli solunum",
+   "Etil alkol fermantasyonu",
+   "Kemosentez"
+  ],
+  "dogru": 0,
+  "aciklama": "Laktik asit fermantasyonu memelilerin olgun alyuvar hücrelerinde de görülür.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 70",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-046",
+  "bolge": "kan",
+  "konu": "Emilim",
+  "soru": "Karaciğerden çıkan besinli kan nereye gider?",
+  "secenekler": [
+   "Kalbe",
+   "İnce bağırsağa",
+   "Mideye",
+   "Pankreasa"
+  ],
+  "dogru": 0,
+  "aciklama": "Kan karaciğerden sonra kalbe gider ve oradan tüm vücuda dağıtılır.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 54",
+  "sinif": 10,
+  "zorluk": "orta"
+ },
+ {
+  "id": "s10-047",
+  "bolge": "kan",
+  "konu": "Metabolizma",
+  "soru": "Yağ, karbohidrata göre kaç kat enerji verir?",
+  "secenekler": [
+   "Yaklaşık 2 kat",
+   "Yarısı kadar",
+   "Eşit",
+   "Yaklaşık 10 kat"
+  ],
+  "dogru": 0,
+  "aciklama": "Yağlar bol C-H bağı içerdiği için karbohidratlara göre yaklaşık 2 kat fazla ATP üretir.",
+  "kaynak": "Biyoloji 10 ders kitabı, s. 74",
+  "sinif": 10,
+  "zorluk": "zor"
+ },
+ {
+  "id": "s9-001",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Canlıların ortak özellikleri",
+  "soru": "İç dengenin korunmasına ne denir?",
+  "secenekler": [
+   "Homeostazi",
+   "Adaptasyon",
+   "Varyasyon",
+   "Metabolizma"
+  ],
+  "dogru": 0,
+  "aciklama": "Homeostazi, organizmanın iç ortamının sabit kalmasını sağlayan kontrol mekanizmalarıdır; terleme ile vücut sıcaklığının korunması bir örnektir.",
+  "kaynak": "Biyoloji 9 ders kitabı, s. 39"
+ },
+ {
+  "id": "s9-002",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "akciger",
+  "konu": "Virüsler",
+  "soru": "Virüsler neden tam canlı sayılmaz?",
+  "secenekler": [
+   "Hücre tanımına uymaz",
+   "Protein içermez",
+   "Çok büyüktür",
+   "Yalnız suda yaşar"
+  ],
+  "dogru": 0,
+  "aciklama": "Virüsler canlı hücre tanımına tam uymaz; cansız ile canlı arasında kalan, hücrelerden çok daha küçük ve basit yapılardır.",
+  "kaynak": "Biyoloji 9 ders kitabı, s. 41"
+ },
+ {
+  "id": "s11-001",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kan",
+  "konu": "Bağışıklık",
+  "soru": "Antikor oluşumuna yol açan yabancı madde?",
+  "secenekler": [
+   "Antijen",
+   "Antikor",
+   "Hormon",
+   "Enzim"
+  ],
+  "dogru": 0,
+  "aciklama": "Vücuda girince antikor oluşumuna neden olan yabancı maddeye antijen, ona karşı üretilen özgül savunma proteinine antikor denir.",
+  "kaynak": "Biyoloji 11 ders kitabı, s. 110"
+ },
+ {
+  "id": "s11-002",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kas",
+  "konu": "Bağışıklık",
+  "soru": "Aşılama hangi bağışıklık türüdür?",
+  "secenekler": [
+   "Aktif bağışıklık",
+   "Pasif bağışıklık",
+   "Doğal bağışıklık",
+   "Serum bağışıklığı"
+  ],
+  "dogru": 0,
+  "aciklama": "Aşılama ve hastalığın geçirilmesi kazanılmış aktif bağışıklıktır; serum, plasenta ve anne sütü ise pasif bağışıklık sağlar.",
+  "kaynak": "Biyoloji 11 ders kitabı, s. 110"
+ }
+]
