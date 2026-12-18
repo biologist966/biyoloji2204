@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** Demo 14 (prototip). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
+**Durum:** Demo 15 (prototip). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
 
 ## Birlikte oynamak (farklı yerlerden, internet üzerinden)
 
@@ -41,11 +41,20 @@ Ana ekranda **Yapay zekâ ile soru üret** (ya da oyun kurma ekranındaki aynı 
 1. Google AI Studio'dan (aistudio.google.com) bir Gemini API anahtarı alın: **Get API key → Create API key**.
 2. Anahtarı yapıştırıp **Kaydet ve dene** deyin. Uygulama, anahtarın açtığı en güncel Gemini Flash modelini kendisi seçer.
 3. Sınıf, zorluk, soru sayısı ve isterseniz konu ile ek talimat seçip **Soruları yazdır** deyin.
-4. Gelen soruları okuyun; hatalı olanları **Çıkar** ile işaretleyin, sonra **oyuna ekle** deyin.
+4. Gemini yazdığı soruları bir kez de kontrol eder: soruları cevabı söylenmeden, seçenekleri karışık olarak çözer; tek ve kesin doğru cevap, program kapsamı ve soru kurallarına bakar. Cevabı tutmayan ya da sorunlu bulunan soru, sebebiyle birlikte "çıkarıldı" olarak gelir.
+5. Gelen soruları okuyun; hatalı olanları **Çıkar** ile işaretleyin, sonra **oyuna ekle** deyin.
 
 Gemini'ye oyunun tarzı anlatılır: kısa soru kökü, 4 kısa seçenek, tek kesin doğru cevap, 1-2 cümlelik açıklama, MEB programı kapsamı ve oyundaki örnek sorular.
 Anahtar ve sorular yalnızca o cihazda saklanır. Birlikte oyunda sorular öğretmenin cihazından gelir; öğrenci telefonlarına anahtar gerekmez.
 Yapay zekâ hata yapabilir: soruları oyuna eklemeden önce mutlaka okuyun.
+
+## Öğretmen için
+
+- **Konu seçimi:** Oyunu kurarken bir ya da birkaç konu seçilirse yalnızca o konulardan soru gelir.
+- **QR kodla katılma:** Bekleme odasında oda kodunun yanında QR kod çıkar; telefon kamerasıyla okutan öğrenci kod yazmadan katılır.
+- **Kopan grubun geri dönmesi:** Bağlantısı kopan ya da uygulamayı kapatan grup, telefonunda **Oyuna geri dön** deyince kendi rolüne döner (4 saat içinde). O arada grubu bilgisayar oynar.
+- **Öğretmen raporu:** Oyun sonunda grupların doğru oranları, konu konu başarı, tekrar edilmesi önerilen konular ve en çok yanlış yapılan sorular. **Raporu kopyala** ile metin olarak alınır.
+- **Yanlışlarım:** Oyun sonunda her öğrenci kendi yanlışlarını doğru cevap ve açıklamasıyla görür.
 
 ## Rekorlar
 

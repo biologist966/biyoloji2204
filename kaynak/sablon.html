@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vücut Yarışı demo 14</title>
+<title>Vücut Yarışı demo 15</title>
 <meta name="claude:search" content="Lise biyoloji bilgi yarışması oyununun onuncu demosu. Gruplar aynı Wi-Fi'daki farklı cihazlardan bir oda koduyla birlikte oynayabilir. Organları görünen anatomik bir insan vücudu haritasında Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları birer uçtan başlar; doğru cevap verdikçe renk dalgası ve uçan mikrop efektleriyle komşu organlara yerleşir, sonra yayılmaya çalışır. Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını ve soru süresini seçer. Krem tonlarında sıcak bir tema, el yazısı tarzı yazı tipi ve arka plan müziği vardır.">
 <style>@font-face{font-family:'Patrick Hand';src:url(fonts/PatrickHand.woff2) format('woff2');font-display:swap}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&subset=latin-ext&display=swap">
@@ -60,7 +60,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <button class="big ikinci" id="b-rekor">Rekorlar <small>En iyi skorların</small></button>
   </div>
   <button class="big ikinci" id="b-yz">Yapay zekâ ile soru üret <small>Öğretmen için · Gemini anahtarı gerekir</small></button>
-  <span class="tag">Demo 14 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
+  <span class="tag">Demo 15 · 9, 10 ve 11. sınıf · diğer grupları bilgisayar oynar</span>
 </section>
 
 <style>
@@ -77,6 +77,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .seg button small{display:block;font-size:15px;color:var(--soft)}
 .seg button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 2px 0 #d95a28}
 .seg button[aria-pressed=true] small{color:#fff}
+.seg.konu{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.seg.konu button{font-size:17px;padding:7px 6px}
 .ozet{background:var(--bg2);border-radius:16px;padding:12px 14px;font-size:17px}
 .uyar{color:#a4461c;display:block;margin-top:4px}
 </style>
@@ -85,6 +87,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <h2>Oyunu kur</h2>
   <p>Kuralları oyunu kuran kişi belirler.</p>
   <div class="grp"><h3>Sınıf seviyesi <small>birden fazla seçilebilir</small></h3><div class="seg" id="a-sinif"></div></div>
+  <div class="grp"><h3>Konular <small>hiçbiri seçilmezse hepsinden sorulur</small></h3><div class="seg konu" id="a-konu"></div></div>
   <div class="grp"><h3>Zorluk</h3><div class="seg" id="a-zorluk"></div></div>
   <div class="grp"><h3>Grup sayısı</h3><div class="seg" id="a-grup"></div></div>
   <div class="grp"><h3>Soru süresi <small>soruyu okuma süresi ayrıca eklenir</small></h3><div class="seg" id="a-sure"></div></div>
@@ -110,6 +113,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .adres{font-size:20px;background:var(--bg2);border-radius:14px;padding:8px 14px;display:grid;gap:2px}
 .adres b{font-size:24px;word-break:break-all}
 .katilan{width:100%;display:grid;gap:8px}
+.qr{display:grid;justify-items:center;gap:4px;font-size:16px;color:var(--soft)}
+.qr svg{width:190px;height:190px;border-radius:14px;box-shadow:0 3px 0 var(--line)}
 .ky{background:var(--card);border-radius:16px;padding:8px 12px;display:flex;gap:10px;align-items:center;text-align:left;box-shadow:0 3px 0 var(--line);font-size:20px}
 .ky svg{width:40px;height:40px;flex:none}
 .ky small{color:var(--soft);font-size:16px;display:block}
@@ -128,6 +133,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <h2>Bekleme odası</h2>
   <p style="margin:0;color:var(--soft)">Gruplar nerede olursa olsun bu kodla katılabilir.</p>
   <div class="kod" id="l-kod">····</div>
+  <div class="qr" id="l-qr"></div>
   <div class="adres" id="l-adres"></div>
   <div class="katilan" id="l-liste"></div>
   <button class="big" id="b-baslat">Oyunu başlat</button>
@@ -322,6 +328,29 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
     <div class="satir"><button id="yz-ac" type="button"></button><button id="yz-temizle" type="button" style="background:var(--bg2)">Hepsini sil</button></div>
   </div>
 </section>
+<style>
+.rapor h3{font-size:24px;margin-top:6px}
+.cubuk{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px 10px;align-items:center;font-size:17px}
+.cubuk .bar{grid-column:1/-1;height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.cubuk .bar i{display:block;height:100%;border-radius:99px}
+.cubuk b{font-weight:400;text-align:right}
+.ycevap{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 var(--line);display:grid;gap:6px}
+.ycevap b{font-weight:400;font-size:20px}
+.ycevap .s{color:#c2410c}.ycevap .d{color:#2f7d4a}
+.ycevap small{color:var(--soft);font-size:15px}
+</style>
+<section class="rekor rapor hide" id="s-rapor">
+  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
+  <h2>Öğretmen raporu</h2>
+  <div id="rapor-ic" style="display:grid;gap:10px"></div>
+  <button class="big" id="b-rkopya" type="button">Raporu kopyala</button>
+</section>
+<section class="rekor hide" id="s-yanlis">
+  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
+  <h2>Yanlışlarım</h2>
+  <p>Bu oyunda yanlış cevapladığın ya da süresi dolan sorular.</p>
+  <div id="yanlis-ic" style="display:grid;gap:10px"></div>
+</section>
 <section class="rekor hide" id="s-rekor">
   <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
   <h2>Rekorlar</h2>
@@ -510,7 +539,9 @@ let A = {sinif:[10], zorluk:'karisik', grup:3, sure:15, ...SABIT};
 try { const k = JSON.parse(localStorage.getItem('vs-ayar8') || 'null'); if (k && Array.isArray(k.sinif)) { A = {...A, ...k, ...SABIT}; A.sinif.sort((x,y) => x-y); } } catch {}
 const PUAN = {odak:1000, yerlesme:200, yayilma:400, koruma:100};
 const BOT_DOGRU = {kolay:.75, orta:.6, zor:.45};
-const havuzAyar = () => SORULAR.filter(q => A.sinif.includes(q.sinif) && (A.zorluk === 'karisik' || q.zorluk === A.zorluk));
+const konuUygun = q => !A.konu?.length || A.konu.includes(q.konu);
+const havuzAyar = () => SORULAR.filter(q => A.sinif.includes(q.sinif) && konuUygun(q) && (A.zorluk === 'karisik' || q.zorluk === A.zorluk));
+const konuListesi = () => { const say = {}; SORULAR.filter(q => A.sinif.includes(q.sinif)).forEach(q => say[q.konu] = (say[q.konu] || 0) + 1); return Object.entries(say).sort((a, b) => a[0].localeCompare(b[0], 'tr')); };
 function kurulumCiz(){
   for (const k of Object.keys(SECENEK)){
     $('a-'+k).innerHTML = SECENEK[k].map(([v, ad]) => {
@@ -519,23 +550,28 @@ function kurulumCiz(){
       return `<button data-k="${k}" data-v="${v}" aria-pressed="${sec}">${ad}${alt ? `<small>${alt}</small>` : ''}</button>`;
     }).join('');
   }
+  const konular = konuListesi();
+  A.konu = (A.konu || []).filter(k => konular.some(([x]) => x === k));
+  $('a-konu').innerHTML = `<button data-k="konu" data-v="" aria-pressed="${!A.konu.length}">Hepsi<small>${konular.reduce((t, [, n]) => t + n, 0)} soru</small></button>`
+    + konular.map(([k, n]) => `<button data-k="konu" data-v="${esc(k)}" aria-pressed="${A.konu.includes(k)}">${esc(k)}<small>${n} soru</small></button>`).join('');
   const n = havuzAyar().length, ihtiyac = 8 + A.grup * A.saldiri;
-  $('ozet').innerHTML = `<b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>, zorluk: <b>${SECENEK.zorluk.find(z => z[0] === A.zorluk)[1]}</b>, <b>${A.grup} grup</b>, soru başına <b>${A.sure} sn</b>. Bu seçimde ${n} soru var${havuzAyar().filter(q => q.yz).length ? ` (${havuzAyar().filter(q => q.yz).length} tanesi yapay zekâ sorusu)` : ''}.`
+  $('ozet').innerHTML = `<b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>${A.konu.length ? `, konu: <b>${A.konu.map(esc).join(', ')}</b>` : ''}, zorluk: <b>${SECENEK.zorluk.find(z => z[0] === A.zorluk)[1]}</b>, <b>${A.grup} grup</b>, soru başına <b>${A.sure} sn</b>. Bu seçimde ${n} soru var${havuzAyar().filter(q => q.yz).length ? ` (${havuzAyar().filter(q => q.yz).length} tanesi yapay zekâ sorusu)` : ''}.`
     + (n < ihtiyac ? `<span class="uyar">Bir oyun yaklaşık ${ihtiyac} soru kullanır. Soru az olduğu için tekrar edebilir ya da başka zorluktan soru gelebilir (demo).</span>` : '');
   try { localStorage.setItem('vs-ayar8', JSON.stringify(A)); } catch {}
 }
 function kurulumEkrani(){ kurulumCiz(); goster('setup'); scrollTo(0,0); }
 $('s-setup').addEventListener('click', e => {
   const b = e.target.closest('.seg button'); if (!b) return;
-  const k = b.dataset.k, v = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v;
-  if (k === 'sinif') A.sinif = A.sinif.includes(v) ? (A.sinif.length > 1 ? A.sinif.filter(x => x !== v) : A.sinif) : [...A.sinif, v].sort((x,y) => x-y);
+  const k = b.dataset.k, v = k === 'konu' || isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v;
+  if (k === 'konu') A.konu = !v ? [] : A.konu.includes(v) ? A.konu.filter(x => x !== v) : [...A.konu, v];
+  else if (k === 'sinif') A.sinif = A.sinif.includes(v) ? (A.sinif.length > 1 ? A.sinif.filter(x => x !== v) : A.sinif) : [...A.sinif, v].sort((x,y) => x-y);
   else A[k] = v;
   kurulumCiz();
 });
 
 /* ---------- Durum ---------- */
 let S = null;
-const yeni = () => ({faz:'basla', ben:null, oyuncular:[], sahip:{}, deger:{}, odak:{}, elendi:{}, hamle:0, tur:0, kullanilan:[], ayar:{...A}});
+const yeni = () => ({kayit:[], yanlis:[], faz:'basla', ben:null, oyuncular:[], sahip:{}, deger:{}, odak:{}, elendi:{}, hamle:0, tur:0, kullanilan:[], ayar:{...A}});
 const canli = () => S.oyuncular.filter(p => !S.elendi[p]);
 const bolgeleri = p => IDS.filter(id => S.sahip[id] === p);
 const bos = () => IDS.filter(id => !S.sahip[id]);
@@ -549,7 +585,7 @@ function enYakinBos(p){
 }
 const kaynak = (p, id) => { const k = KOMSU[id].filter(x => S.sahip[x] === p); return k.length ? M[rnd(k)] : M[id]; };
 
-function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz']) $(id).classList.toggle('hide', id !== 's-'+ekran); }
+function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz','s-rapor','s-yanlis']) $(id).classList.toggle('hide', id !== 's-'+ekran); }
 $('crew').innerHTML = ROLLER.map(r => ICON[r.id]()).join('');
 $('b-menu').onclick = () => {
   $('banner').innerHTML = `<div><small>Menü</small><h2>Ne yapmak istersin?</h2><p>Ana menüye dönersen bu oyun biter.</p><button class="go" id="b-devam">Oyuna devam et</button><button id="b-cik" style="background:var(--bg2)">Ana menüye dön</button></div>`;
@@ -566,6 +602,7 @@ document.addEventListener('click', e => {
   if (ekran === 's-setup'){ if (Ag.mod === 'tahta-kur') odadanCik(); goster('start'); }
   else if (ekran === 's-roles') kurulumEkrani();
   else if (ekran === 's-lobi'){ odadanCik(); Ag.mod = 'tahta-kur'; $('b-kur').textContent = 'Oda aç'; kurulumEkrani(); }
+  else if (ekran === 's-rapor' || ekran === 's-yanlis') goster('end');
   else if (ekran === 's-yz'){ if (yzGeri === 'setup') kurulumEkrani(); else goster('start'); }
   else if (ekran === 's-katil'){ odadanCik(); $('kod').value = ''; $('k-hata').textContent = ''; goster('start'); }
   else goster('start');
@@ -909,6 +946,7 @@ function soruSec(bid){
   const kul = q => !S.kullanilan.includes(q.id);
   let havuz = ayarda.filter(q => (!konu || konu.includes(q.bolge)) && kul(q));
   if (!havuz.length) havuz = ayarda.filter(kul);
+  if (!havuz.length && A.konu?.length){ const konuda = SORULAR.filter(q => A.sinif.includes(q.sinif) && konuUygun(q)); havuz = konuda.filter(kul); if (!havuz.length){ S.kullanilan = S.kullanilan.filter(id => !konuda.some(q => q.id === id)); havuz = konuda; } }
   if (!havuz.length) havuz = sinifta.filter(kul);
   if (!havuz.length){ S.kullanilan = []; havuz = ayarda.length ? ayarda : sinifta; }
   const q = rnd(havuz); S.kullanilan.push(q.id); return q;
@@ -1042,6 +1080,10 @@ function cevapla(k){
     }
   }
   Q.sonuc = sonuc;
+  // Öğretmen raporu ve "Yanlışlarım" için kayıt
+  S.kayit = S.kayit || []; S.yanlis = S.yanlis || [];
+  S.kayit.push({soru:Q.q.soru, konu:Q.q.konu, dogru:Q.q.secenekler[Q.q.dogru], cevaplar:hepsi.map(x => ({rol:x.rol, ok:x.dogru && x.sure !== null, sure:x.sure, insan:x.rol === S.ben || !!S.uzak?.[x.rol]}))});
+  if (Q.benVar && !(k === Q.q.dogru)) S.yanlis.push({soru:Q.q.soru, konu:Q.q.konu, secti:k === null ? null : Q.q.secenekler[k], dogru:Q.q.secenekler[Q.q.dogru], aciklama:Q.q.aciklama});
   const satir = (x, i) => {
     const v = x.sure === null ? '<span class="v x">Süre doldu</span>' : x.dogru ? '<span class="v y">Doğru</span>' : '<span class="v n">Yanlış</span>';
     const oran = x.sure === null ? 100 : Math.min(100, x.sure / A.sure * 100), renk = x.sure === null ? '#c9b8ac' : x.dogru ? '#3a9d5d' : '#d9534f';
@@ -1055,7 +1097,58 @@ function cevapla(k){
   skorlar();
   $('sonuc').scrollIntoView({behavior:'smooth', block:'start'});
   $('devam').focus({preventScroll:true});
-  yayin({tip:'sonuc', html:$('sonuc').querySelector('.res').innerHTML.replace(/<button[\s\S]*?<\/button>/, ''), dogru:Q.q.dogru});
+  yayin({tip:'sonuc', html:$('sonuc').querySelector('.res').innerHTML.replace(/<button[\s\S]*?<\/button>/, ''), dogru:Q.q.dogru, aciklama:Q.q.aciklama});
+}
+
+// Küçük QR kod üretici (bayt kipi, hata düzeltme M, sürüm 1-10)
+const QR = (() => {
+  const ECC = [-1,10,16,26,18,24,16,18,22,22,26], BLOK = [-1,1,1,1,2,2,4,4,4,5,5];
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--){ z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+  const ham = v => { let r = (16*v + 128)*v + 64; if (v >= 2){ const n = Math.floor(v/7) + 2; r -= (25*n - 10)*n - 55; if (v >= 7) r -= 36; } return r; };
+  const veriCw = v => Math.floor(ham(v)/8) - ECC[v]*BLOK[v];
+  function bolen(d){ const r = new Array(d).fill(0); r[d-1] = 1; let k = 1; for (let i = 0; i < d; i++){ for (let j = 0; j < d; j++){ r[j] = mul(r[j], k); if (j+1 < d) r[j] ^= r[j+1]; } k = mul(k, 2); } return r; }
+  function kalan(veri, b){ const r = b.map(() => 0); for (const x of veri){ const f = x ^ r.shift(); r.push(0); b.forEach((c, i) => r[i] ^= mul(c, f)); } return r; }
+  return function(metin){
+    const bayt = [...new TextEncoder().encode(metin)];
+    let v = 1; while (v <= 10 && 4 + (v < 10 ? 8 : 16) + 8*bayt.length > veriCw(v)*8) v++;
+    if (v > 10) throw new Error('Metin QR için çok uzun');
+    const bit = []; const ekle = (x, n) => { for (let i = n-1; i >= 0; i--) bit.push((x >>> i) & 1); };
+    ekle(4, 4); ekle(bayt.length, v < 10 ? 8 : 16); bayt.forEach(b => ekle(b, 8));
+    const kap = veriCw(v)*8; ekle(0, Math.min(4, kap - bit.length)); ekle(0, (8 - bit.length % 8) % 8);
+    for (let p = 0xEC; bit.length < kap; p ^= 0xEC ^ 0x11) ekle(p, 8);
+    const veri = []; for (let i = 0; i < bit.length; i += 8) veri.push(parseInt(bit.slice(i, i+8).join(''), 2));
+    // bloklara böl, hata düzeltme ekle, iç içe diz
+    const nb = BLOK[v], e = ECC[v], top = Math.floor(ham(v)/8), kisa = nb - top % nb, kisaUz = Math.floor(top/nb), b = bolen(e), bloklar = [];
+    for (let i = 0, k = 0; i < nb; i++){ const d = veri.slice(k, k + kisaUz - e + (i < kisa ? 0 : 1)); k += d.length; const ec = kalan(d, b); if (i < kisa) d.push(0); bloklar.push(d.concat(ec)); }
+    const son = []; for (let i = 0; i < bloklar[0].length; i++) bloklar.forEach((bl, j) => { if (i !== kisaUz - e || j >= kisa) son.push(bl[i]); });
+    // matris
+    const n = v*4 + 17, m = Array.from({length:n}, () => new Array(n).fill(false)), f = Array.from({length:n}, () => new Array(n).fill(false));
+    const koy = (x, y, d) => { m[y][x] = d; f[y][x] = true; };
+    for (let i = 0; i < n; i++){ koy(6, i, i % 2 === 0); koy(i, 6, i % 2 === 0); }
+    for (const [x, y] of [[3,3],[n-4,3],[3,n-4]]) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++){ const d = Math.max(Math.abs(dx), Math.abs(dy)), xx = x+dx, yy = y+dy; if (xx >= 0 && xx < n && yy >= 0 && yy < n) koy(xx, yy, d !== 2 && d !== 4); }
+    if (v > 1){ const na = Math.floor(v/7) + 2, adim = Math.ceil((v*4 + 4)/(na*2 - 2))*2, pos = [6]; for (let p = n - 7; pos.length < na; p -= adim) pos.splice(1, 0, p);
+      pos.forEach((a, i) => pos.forEach((c, j) => { if ((i === 0 && j === 0) || (i === 0 && j === na-1) || (i === na-1 && j === 0)) return;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) koy(a+dx, c+dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); })); }
+    const bicim = mask => { const d = mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const bits = ((d << 10) | r) ^ 0x5412, B = i => ((bits >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) koy(8, i, B(i)); koy(8, 7, B(6)); koy(8, 8, B(7)); koy(7, 8, B(8)); for (let i = 9; i < 15; i++) koy(14-i, 8, B(i));
+      for (let i = 0; i < 8; i++) koy(n-1-i, 8, B(i)); for (let i = 8; i < 15; i++) koy(8, n-15+i, B(i)); koy(8, n-8, true); };
+    bicim(0);
+    if (v >= 7){ let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const bits = (v << 12) | r;
+      for (let i = 0; i < 18; i++){ const d = ((bits >>> i) & 1) === 1, a = n - 11 + i % 3, c = Math.floor(i/3); koy(a, c, d); koy(c, a, d); } }
+    let i = 0;
+    for (let sag = n - 1; sag >= 1; sag -= 2){ if (sag === 6) sag = 5;
+      for (let dik = 0; dik < n; dik++) for (let j = 0; j < 2; j++){ const x = sag - j, yukari = ((sag + 1) & 2) === 0, y = yukari ? n - 1 - dik : dik;
+        if (!f[y][x] && i < son.length*8){ m[y][x] = ((son[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; } } }
+    const MASK = 2; // sütun maskesi
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!f[y][x] && x % 3 === 0) m[y][x] = !m[y][x];
+    bicim(MASK);
+    return m;
+  };
+})();
+function qrSvg(metin, renk = '#4a2c1f'){
+  const m = QR(metin), n = m.length, s = n + 8; let d = '';
+  m.forEach((sat, y) => sat.forEach((k, x) => { if (k) d += `M${x+4} ${y+4}h1v1h-1z`; }));
+  return `<svg viewBox="0 0 ${s} ${s}" role="img" aria-label="Odaya katılma QR kodu" shape-rendering="crispEdges"><rect width="${s}" height="${s}" fill="#fff"/><path d="${d}" fill="${renk}"/></svg>`;
 }
 
 /* ---------- Birlikte oyun: tahta ve grup telefonları ----------
@@ -1140,6 +1233,8 @@ function lobiCiz(){
     const ana = Ag.adresler.find(a => /\/\/(192\.168|10\.|172\.)/.test(a)) || Ag.adresler[0] || location.origin;
     $('l-adres').innerHTML = `Telefonda açılacak adres:<b>${esc(ana)}</b>${Ag.adresler.length > 1 ? `<small style="color:var(--soft)">Diğer: ${Ag.adresler.filter(a => a !== ana).map(esc).join(', ')}</small>` : ''}`;
   }
+  const katilAdresi = (Ag.bulut ? (Ag.api || location.origin) : (Ag.adresler.find(a => /\/\/(192\.168|10\.|172\.)/.test(a)) || Ag.adresler[0] || location.origin)) + '/?oda=' + Ag.kod;
+  try { $('l-qr').innerHTML = qrSvg(katilAdresi) + '<span>Telefon kamerasıyla okut, doğrudan katıl</span>'; } catch { $('l-qr').innerHTML = ''; }
   const insanlar = Object.values(Ag.oyuncular);
   const satirlar = insanlar.map(o => `<div class="ky">${ICON[o.rol]()}<div>${R[o.rol].ad}<small>${esc(o.ad || 'Grup')} · telefondan</small></div></div>`);
   for (let i = insanlar.length; i < A.grup; i++) satirlar.push(`<div class="ky bos"><div>Boş yer<small>Kimse katılmazsa bilgisayar oynar</small></div></div>`);
@@ -1168,11 +1263,22 @@ function uzakSec(p, secenekler){
 }
 function tahtaIsle(m){
   const kimRol = Object.entries(S?.uzak || {}).find(([, k]) => k === m.kim)?.[0];
-  if (m.tip === 'katildi') return lobiYay(m.kim);
+  if (m.tip === 'katildi'){
+    // Daha önce bu odada olan grup geri döndüyse rolünü geri ver
+    const o = Ag.eski?.[m.kim];
+    if (o && !Object.values(Ag.oyuncular).some(x => x.rol === o.rol)){
+      Ag.oyuncular[m.kim] = o; delete Ag.eski[m.kim];
+      yayin({tip:'kabul', rol:o.rol}, m.kim);
+      if (S && S.faz !== 'basla'){ S.uzak = S.uzak || {}; S.uzak[o.rol] = m.kim; yayin({tip:'basla', S:haritaVeri(), A, uzak:S.uzak, ben:o.rol}, m.kim); durum(o.rol, `${R[o.rol].ad} grubu geri döndü`, 'Grup yeniden telefonundan oynuyor.'); }
+      else { lobiCiz(); lobiYay(); }
+      return;
+    }
+    return lobiYay(m.kim);
+  }
   if (m.tip === 'ayrildi'){
     const o = Ag.oyuncular[m.kim]; if (!o) return;
-    delete Ag.oyuncular[m.kim];
-    if (S?.uzak && S.uzak[o.rol] === m.kim){ delete S.uzak[o.rol]; durum(o.rol, `${R[o.rol].ad} grubunun bağlantısı koptu`, 'Bu grubu artık bilgisayar oynuyor.'); }
+    delete Ag.oyuncular[m.kim]; Ag.eski = Ag.eski || {}; Ag.eski[m.kim] = o;
+    if (S?.uzak && S.uzak[o.rol] === m.kim){ delete S.uzak[o.rol]; durum(o.rol, `${R[o.rol].ad} grubunun bağlantısı koptu`, 'Grup geri dönene kadar bilgisayar oynuyor.'); }
     else { lobiCiz(); lobiYay(); }
     return;
   }
@@ -1194,6 +1300,26 @@ function tahtaIsle(m){
 }
 
 /* --- Grup telefonu --- */
+// Telefon odadaki kimliğini hatırlar: uygulama kapanıp açılsa da aynı role geri dönebilir
+const oturumOku = () => { try { const o = JSON.parse(localStorage.getItem('vs-oturum')); return o && Date.now() - o.t < 4*60*60*1000 ? o : null; } catch { return null; } };
+const oturumYaz = rol => { try { localStorage.setItem('vs-oturum', JSON.stringify({kod:Ag.kod, id:Ag.id, rol, t:Date.now()})); } catch {} };
+const oturumSil = () => { try { localStorage.removeItem('vs-oturum'); } catch {} };
+function geriDonDugmesi(){
+  const o = oturumOku(); $('b-don')?.remove(); if (!o || !R[o.rol]) return;
+  $('agbtn').insertAdjacentHTML('beforebegin', `<button class="big" id="b-don" style="background:${R[o.rol].hex}">Oyuna geri dön <small>Oda ${esc(o.kod)} · ${R[o.rol].ad}</small></button>`);
+  $('b-don').onclick = async () => {
+    Ses.baslat();
+    const h = await sunucuHazir(); if (h !== true) return baglantiHatasi(h, () => $('b-don').click());
+    try {
+      const r = await agPost('/api/katil', {kod:o.kod});
+      if (r.hata){ oturumSil(); $('b-don').remove(); return alertYok('Bu oda kapanmış. Öğretmenden yeni oda kodunu iste.'); }
+      Object.assign(Ag, {mod:'oyuncu', kod:o.kod, id:o.id, benim:o.rol});
+      $('f-katil').classList.add('hide'); $('k-rol').classList.add('hide'); $('k-bekle').classList.remove('hide'); $('k-ikon').innerHTML = ICON[o.rol]();
+      goster('katil'); dinle(oyuncuIsle);
+    } catch { baglantiHatasi('oda', () => $('b-don').click()); }
+  };
+}
+geriDonDugmesi();
 $('b-katil').onclick = () => { Ses.baslat(); Ag.mod = 'oyuncu'; ['f-katil'].forEach(i => $(i).classList.remove('hide')); $('k-rol').classList.add('hide'); $('k-bekle').classList.add('hide'); goster('katil'); scrollTo(0,0); $('kod').focus(); };
 $('f-katil').addEventListener('submit', async e => {
   e.preventDefault(); $('k-hata').textContent = '';
@@ -1216,13 +1342,14 @@ function rolKartlari(dolu, grup){
   if (tam) $('k-hata').textContent = 'Oda dolu.';
 }
 let oSoru = null;
-let haritaBekliyor = false;
+let haritaBekliyor = false, oYanlis = [];
 function oyuncuIsle(m){
   switch (m.tip){
     case 'lobi': if (!S) rolKartlari(m.dolu, m.grup); break;
-    case 'kabul': Ag.benim = m.rol; $('k-rol').classList.add('hide'); $('k-ikon').innerHTML = ICON[m.rol](); $('k-bekle').classList.remove('hide'); Ses.efekt('dogru'); break;
+    case 'kabul': oturumYaz(m.rol); Ag.benim = m.rol; $('k-rol').classList.add('hide'); $('k-ikon').innerHTML = ICON[m.rol](); $('k-bekle').classList.remove('hide'); Ses.efekt('dogru'); break;
     case 'red': $('k-hata').textContent = m.neden; break;
     case 'basla':
+      if (m.ben) Ag.benim = m.ben;
       A = {...A, ...m.A}; S = {...yeni(), ...m.S, ben:Ag.benim, uzak:m.uzak};
       goster('map'); haritaKur(); guncelle(); scrollTo(0,0);
       $('b-menu').classList.add('hide');
@@ -1241,8 +1368,8 @@ function oyuncuIsle(m){
     case 'sonuc': oyuncuSonuc(m); break;
     case 'kapat': $('s-q').classList.add('hide'); break;
     case 'sec': $('s-q').classList.add('hide'); $('banner').classList.add('hide'); bolgeSectir(m.secenekler).then(id => { tahtaya({tip:'secim', id}); durum(S.ben, 'Seçimin gönderildi', AD[id]); }); break;
-    case 'son': if (S){ Object.assign(S, m.S); $('s-q').classList.add('hide'); son(); $('b-again').textContent = 'Ana menü'; $('b-again').onclick = () => location.reload(); } break;
-    case 'kapandi': Ag.es?.close(); alertYok('Oda kapandı. Öğretmen ekranı kapatılmış olabilir.'); break;
+    case 'son': oturumSil(); if (S){ Object.assign(S, m.S); $('s-q').classList.add('hide'); son(); $('b-again').textContent = 'Ana menü'; $('b-again').onclick = () => location.reload(); } break;
+    case 'kapandi': oturumSil(); Ag.es?.close(); alertYok('Oda kapandı. Öğretmen ekranı kapatılmış olabilir.'); break;
   }
 }
 function oyuncuSoru(m){
@@ -1291,6 +1418,7 @@ function oyuncuSonuc(m){
   document.querySelectorAll('.opt').forEach(b => { b.disabled = true; b.style.outline = ''; const k = +b.dataset.ok;
     if (k === m.dogru) b.classList.add('right'); else if (k === oSoru.secti) b.classList.add('wrong'); });
   if (oSoru.katil) Ses.efekt(oSoru.secti === m.dogru ? 'dogru' : 'yanlis');
+  if (oSoru.katil && oSoru.secti !== m.dogru) oYanlis.push({soru:oSoru.q.soru, konu:oSoru.q.konu, secti:oSoru.secti === null ? null : oSoru.q.secenekler[oSoru.secti], dogru:oSoru.q.secenekler[m.dogru], aciklama:m.aciklama || ''});
   $('ready').textContent = '';
   $('sonuc').innerHTML = `<div class="res">${m.html}<p class="bekleyazi">Öğretmen ekranında “Haritada gör” denince harita açılacak.</p></div>`;
   $('sonuc').scrollIntoView({behavior:'smooth', block:'start'});
@@ -1416,25 +1544,115 @@ $('yz-uret').onclick = async () => {
         soru, secenekler, dogru:0, aciklama:temiz(s.aciklama), kaynak:'Yapay zekâ (Gemini) ile yazıldı, öğretmen kontrol etti', yz:true, sec:true};
     }).filter(Boolean);
     if (!yzTaslak.length) throw new Error('Kullanılabilir soru gelmedi. Tekrar dene.');
-    yzBilgi('yz-durum', `${yzTaslak.length} soru hazır. Her soruyu oku; hatalı olanları “Çıkar” ile işaretle.`);
+    yzBilgi('yz-durum', `${yzTaslak.length} soru yazıldı. Gemini şimdi soruları cevabı bilmeden çözüp kontrol ediyor…`);
+    await yzKontrol(anahtar, sinif);
+    const sorunlu = yzTaslak.filter(q => q.kontrol === 'sorun').length, yapilmadi = yzTaslak.some(q => !q.kontrol);
+    yzBilgi('yz-durum', yapilmadi ? `${yzTaslak.length} soru hazır ama kontrol yapılamadı. Soruları dikkatle oku.`
+      : `${yzTaslak.length} soru hazır: ${yzTaslak.length - sorunlu} tanesi kontrolden geçti${sorunlu ? `, ${sorunlu} tanesi sorunlu bulunduğu için çıkarıldı (istersen “Geri al” ile ekleyebilirsin)` : ''}. Yine de her soruyu oku.`);
     yzOnizle();
   } catch (h) { yzHata('yz-durum', navigator.onLine === false ? 'İnternet bağlantısı yok.' : h.message || 'Gemini\'ye ulaşılamadı.'); }
   finally { $('yz-uret').disabled = false; }
 };
+// Kontrol: Gemini soruları cevabı söylenmeden, seçenekleri karışık hâlde çözer ve kuralları denetler
+async function yzKontrol(anahtar, sinif){
+  const harf = q => q.kar = shuffle(q.secenekler);
+  yzTaslak.forEach(harf);
+  const liste = yzTaslak.map((q, i) => `${i+1}. ${q.soru}\n   Seçenekler: ${q.kar.join(' | ')}`).join('\n');
+  const talimat = `Sen titiz bir lise biyoloji öğretmeni ve soru editörüsün. Sana ${sinif}. sınıf düzeyinde çoktan seçmeli sorular verilecek. Cevaplar sana söylenmiyor.
+Her soru için:
+- Soruyu kendin çöz ve doğru seçeneğin metnini aynen yaz (cevap).
+- Seçeneklerden tam olarak birinin kesin doğru olup olmadığını değerlendir (tek_kesin_dogru). İki seçenek savunulabiliyorsa ya da hiçbiri doğru değilse false yaz.
+- Soru MEB ortaöğretim biyoloji programı ve ${sinif}. sınıf kapsamında mı (program_uygun)?
+- Kurallara uyuyor mu (kurallara_uygun): kısa tek cümlelik kök, olumsuz kök yok, "hepsi/hiçbiri" yok, görsel gerektirmiyor, bilimsel olarak doğru.
+- Bir sorun varsa "sorun" alanına kısa Türkçe açıklama yaz; yoksa boş bırak.`;
+  const sema = {type:'OBJECT', properties:{kontrol:{type:'ARRAY', items:{type:'OBJECT', properties:{no:{type:'INTEGER'}, cevap:{type:'STRING'}, tek_kesin_dogru:{type:'BOOLEAN'}, program_uygun:{type:'BOOLEAN'}, kurallara_uygun:{type:'BOOLEAN'}, sorun:{type:'STRING'}},
+    required:['no','cevap','tek_kesin_dogru','program_uygun','kurallara_uygun','sorun']}}}, required:['kontrol']};
+  try {
+    const r = await fetch(`${YZ_API}/models/${yzModel}:generateContent?key=${encodeURIComponent(anahtar)}`, {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({systemInstruction:{parts:[{text:talimat}]}, contents:[{role:'user', parts:[{text:liste}]}], generationConfig:{responseMimeType:'application/json', responseSchema:sema, temperature:0}})});
+    if (!r.ok) return;
+    const g = await r.json(), veri = JSON.parse((g?.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join(''));
+    const norm = s => String(s || '').toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    for (const k of veri.kontrol || []){
+      const q = yzTaslak[k.no - 1]; if (!q) continue;
+      const tutuyor = norm(k.cevap) === norm(q.secenekler[0]);
+      const sorunlar = [];
+      if (!tutuyor) sorunlar.push(`Gemini çözünce başka cevap buldu: “${k.cevap}”`);
+      if (!k.tek_kesin_dogru) sorunlar.push('tek ve kesin bir doğru cevabı yok');
+      if (!k.program_uygun) sorunlar.push('sınıf programının dışında olabilir');
+      if (!k.kurallara_uygun) sorunlar.push('oyunun soru kurallarına uymuyor');
+      if (sorunlar.length && k.sorun) sorunlar.push(k.sorun);
+      q.kontrol = sorunlar.length ? 'sorun' : 'ok'; q.sorun = sorunlar.join('; ');
+      if (sorunlar.length) q.sec = false;
+    }
+  } catch {}
+  yzTaslak.forEach(q => delete q.kar);
+}
 function yzOnizle(){
   $('yz-onizle').innerHTML = yzTaslak.map((q, i) => `<div class="ysoru ${q.sec ? '' : 'sil'}"><div class="ust"><small>${esc(q.konu)} · ${q.sinif}. sınıf · ${q.zorluk}</small><button type="button" data-i="${i}">${q.sec ? 'Çıkar' : 'Geri al'}</button></div>
+    ${q.kontrol === 'ok' ? '<small style="color:#2f7d4a">✓ Gemini kontrol etti: cevabı tutuyor</small>' : q.kontrol === 'sorun' ? `<small style="color:#c2410c">⚠ ${esc(q.sorun)}</small>` : ''}
     <b>${esc(q.soru)}</b><ul>${q.secenekler.map((s, k) => `<li class="${k === 0 ? 'd' : ''}">${k === 0 ? '✓ ' : ''}${esc(s)}</li>`).join('')}</ul><small>${esc(q.aciklama)}</small></div>`).join('');
   const n = yzTaslak.filter(q => q.sec).length;
   $('yz-ekle').textContent = `Seçili ${n} soruyu oyuna ekle`; $('yz-ekle').classList.toggle('hide', !yzTaslak.length); $('yz-ekle').disabled = !n;
 }
 $('yz-onizle').onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return; const q = yzTaslak[+b.dataset.i]; q.sec = !q.sec; yzOnizle(); };
 $('yz-ekle').onclick = () => {
-  const yeni = yzTaslak.filter(q => q.sec).map(({sec, ...q}) => q);
+  const yeni = yzTaslak.filter(q => q.sec).map(({sec, kontrol, sorun, ...q}) => q);
   const hepsi = [...yzOku(), ...yeni];
   try { localStorage.setItem('vs-ysorular', JSON.stringify(hepsi)); localStorage.setItem('vs-ykullan', '1'); }
   catch { return yzHata('yz-durum', 'Kaydedilemedi: cihazın depolama alanı dolmuş olabilir.'); }
   havuzYenile(); yzTaslak = []; yzOnizle(); yzOzet();
   yzBilgi('yz-durum', `${yeni.length} soru oyuna eklendi. Toplam ${hepsi.length} yapay zekâ sorusu var.`);
+};
+
+/* ---------- Yanlışlarım ve öğretmen raporu ---------- */
+function yanlisEkrani(liste){
+  $('yanlis-ic').innerHTML = liste.length ? liste.map(y => `<div class="ycevap"><small>${esc(y.konu || '')}</small><b>${esc(y.soru)}</b>
+    <span class="s">Senin cevabın: ${y.secti === null ? 'süre doldu' : esc(y.secti)}</span><span class="d">Doğru cevap: ${esc(y.dogru)}</span>${y.aciklama ? `<small>${esc(y.aciklama)}</small>` : ''}</div>`).join('')
+    : '<p>Hiç yanlışın yok. Harika!</p>';
+  goster('yanlis'); scrollTo(0,0);
+}
+function sonDugmeleri(){
+  const yanlis = Ag.mod === 'oyuncu' ? oYanlis : (S.yanlis || []);
+  let h = '';
+  if (S.ben || Ag.mod === 'oyuncu') h += `<button class="big ikinci" id="b-yanlis">Yanlışlarım <small>${yanlis.length ? yanlis.length + ' soru' : 'hiç yanlış yok'}</small></button>`;
+  if (Ag.mod !== 'oyuncu' && S.kayit?.some(k => k.cevaplar.some(c => c.insan))) h += `<button class="big ikinci" id="b-rapor">Öğretmen raporu <small>konular ve gruplar</small></button>`;
+  if (!h) return;
+  $('s-end').querySelector('#b-again').insertAdjacentHTML('beforebegin', h);
+  if ($('b-yanlis')) $('b-yanlis').onclick = () => yanlisEkrani(yanlis);
+  if ($('b-rapor')) $('b-rapor').onclick = raporEkrani;
+}
+const grupAdi = p => p === S.ben ? `${R[p].ad} (bu cihaz)` : S.uzak?.[p] ? `${R[p].ad} (${Object.values(Ag.oyuncular).find(o => o.rol === p)?.ad || 'telefon'})` : `${R[p].ad} (bilgisayar)`;
+function raporVeri(){
+  const k = S.kayit || [], insanVar = k.some(x => x.cevaplar.some(c => c.insan));
+  const say = c => insanVar ? c.insan : true;
+  const gruplar = S.oyuncular.map(p => { const c = k.flatMap(x => x.cevaplar.filter(y => y.rol === p)); const d = c.filter(y => y.ok);
+    return {p, top:c.length, dogru:d.length, sure:d.length ? d.reduce((t, y) => t + y.sure, 0) / d.length : null}; }).filter(g => g.top);
+  const konular = {}; k.forEach(x => x.cevaplar.filter(say).forEach(c => { const o = konular[x.konu] = konular[x.konu] || {top:0, dogru:0}; o.top++; if (c.ok) o.dogru++; }));
+  const konuSira = Object.entries(konular).map(([ad, o]) => ({ad, ...o, oran:o.dogru / o.top})).sort((a, b) => a.oran - b.oran);
+  const sorular = k.map(x => { const c = x.cevaplar.filter(say); return {...x, top:c.length, yanlis:c.filter(y => !y.ok).length}; }).filter(x => x.top && x.yanlis).sort((a, b) => b.yanlis / b.top - a.yanlis / a.top).slice(0, 6);
+  return {gruplar, konuSira, sorular, soruSay:k.length, insanVar};
+}
+function raporEkrani(){
+  const r = raporVeri(), yuzde = x => Math.round(x * 100), renk = o => o >= .75 ? '#3a9d5d' : o >= .5 ? '#f0a030' : '#d9534f';
+  const zayif = r.konuSira.filter(x => x.oran < .6);
+  $('rapor-ic').innerHTML = `<p style="margin:0;color:var(--soft)">${r.soruSay} soru soruldu.${r.insanVar ? ' Konu ve soru istatistiklerinde yalnızca öğrenci gruplarının cevapları sayıldı.' : ''}</p>
+    <div class="kutu" style="background:var(--card);border-radius:18px;padding:14px;box-shadow:0 3px 0 var(--line)"><h3>Tekrar edilmesi önerilen konular</h3>
+      <p style="margin:4px 0 0">${zayif.length ? zayif.map(x => `<b style="font-weight:400">${esc(x.ad)}</b> (%${yuzde(x.oran)})`).join(', ') : 'Doğru oranı %60\'ın altında kalan konu yok.'}</p></div>
+    <h3>Gruplar</h3>${r.gruplar.map(g => `<div class="cubuk"><span>${ICON[g.p]().replace('<svg', '<svg style="width:28px;height:28px;vertical-align:middle"')} ${esc(grupAdi(g.p))} · ${g.dogru}/${g.top}${g.sure !== null ? ` · ort. ${g.sure.toFixed(1)} sn` : ''}</span><b>%${yuzde(g.dogru / g.top)}</b><div class="bar"><i style="width:${yuzde(g.dogru / g.top)}%;background:${renk(g.dogru / g.top)}"></i></div></div>`).join('')}
+    <h3>Konular</h3>${r.konuSira.map(x => `<div class="cubuk"><span>${esc(x.ad)} · ${x.dogru}/${x.top}</span><b>%${yuzde(x.oran)}</b><div class="bar"><i style="width:${yuzde(x.oran)}%;background:${renk(x.oran)}"></i></div></div>`).join('')}
+    <h3>En çok yanlış yapılan sorular</h3>${r.sorular.length ? r.sorular.map(x => `<div class="ycevap"><small>${esc(x.konu)} · ${x.yanlis}/${x.top} yanlış</small><b>${esc(x.soru)}</b><span class="d">Doğru cevap: ${esc(x.dogru)}</span></div>`).join('') : '<p style="margin:0">Yanlış yapılan soru yok.</p>'}`;
+  goster('rapor'); scrollTo(0,0);
+}
+$('b-rkopya').onclick = async () => {
+  const r = raporVeri(), y = x => '%' + Math.round(x * 100);
+  const metin = [`Vücut Yarışı · Öğretmen raporu · ${bugun()}`, `${r.soruSay} soru soruldu.`, '',
+    'GRUPLAR', ...r.gruplar.map(g => `- ${grupAdi(g.p)}: ${g.dogru}/${g.top} doğru (${y(g.dogru / g.top)})${g.sure !== null ? `, ortalama ${g.sure.toFixed(1)} sn` : ''}`), '',
+    'KONULAR (doğru oranı)', ...r.konuSira.map(x => `- ${x.ad}: ${x.dogru}/${x.top} (${y(x.oran)})`), '',
+    'EN ÇOK YANLIŞ YAPILAN SORULAR', ...r.sorular.map(x => `- ${x.soru} → Doğru: ${x.dogru} (${x.yanlis}/${x.top} yanlış)`)].join('\n');
+  try { await navigator.clipboard.writeText(metin); $('b-rkopya').textContent = 'Kopyalandı'; }
+  catch { const a = document.createElement('textarea'); a.value = metin; document.body.append(a); a.select(); try { document.execCommand('copy'); $('b-rkopya').textContent = 'Kopyalandı'; } catch { $('b-rkopya').textContent = 'Kopyalanamadı'; } a.remove(); }
+  setTimeout(() => $('b-rkopya').textContent = 'Raporu kopyala', 2000);
 };
 
 /* ---------- Rekorlar (bu cihazda saklanır) ---------- */
@@ -1471,7 +1689,7 @@ function oyunRekoru(kazandi){
 const SERI_UCLAR = ['sagayak','solayak','sagkol','solkol'];
 function seriEkrani(){
   $('seri-grid').innerHTML = ROLLER.map(r => `<button class="rcard" data-r="${r.id}" style="border-color:${r.hex}">${ICON[r.id]()}<b>${r.ad}</b><span>${r.id === 'savunma' ? 'Savunan ol: bütün vücut senin, bota karşı organlarını koru.' : 'Saldıran ol: bir uçtan gir, vücudu bota karşı organ organ al.'}</span></button>`).join('');
-  $('seri-ozet').innerHTML = `Sorular: <b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>, ${{kolay:'kolay',orta:'orta',zor:'zor',karisik:'karışık'}[A.zorluk]} · soru başına ${A.sure} sn<span class="uyar" style="color:var(--soft)">Bunları “Tek cihazda oyna” ekranındaki ayarlar belirler.</span>`;
+  $('seri-ozet').innerHTML = `Sorular: <b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>${A.konu?.length ? ` (${A.konu.map(esc).join(', ')})` : ''}, ${{kolay:'kolay',orta:'orta',zor:'zor',karisik:'karışık'}[A.zorluk]} · soru başına ${A.sure} sn<span class="uyar" style="color:var(--soft)">Bunları “Tek cihazda oyna” ekranındaki ayarlar belirler.</span>`;
   goster('seri'); scrollTo(0,0);
 }
 $('b-seri').onclick = () => { Ses.baslat(); seriEkrani(); };
@@ -1531,6 +1749,7 @@ function seriSon(){
     <button class="big" id="b-again">Tekrar oyna</button>
     <button class="big ikinci" id="b-ana">Ana menü</button>`;
   goster('end'); scrollTo(0,0);
+  sonDugmeleri();
   const rol = S.ben;
   $('b-again').onclick = () => { document.querySelector('.konfeti')?.remove(); seriBaslat(rol); };
   $('b-ana').onclick = () => { document.querySelector('.konfeti')?.remove(); S = null; goster('start'); scrollTo(0,0); };
@@ -1560,6 +1779,7 @@ function son(){
     <div class="rank">${sira.map((p,i) => `<div class="rk"><b>${i+1}</b>${ICON[p]()}<span>${R[p].ad}${p===S.ben?' (sen)':''}${S.elendi[p]?' · oyun dışı':''}<br><small>${say(p)} organ</small></span><span class="n">${puan(p)} puan</span></div>`).join('')}</div>
     <button class="big" id="b-again">Yeni oyun kur</button>`;
   goster('end'); scrollTo(0,0);
+  sonDugmeleri();
   if (S.ben && Ag.mod !== 'oyuncu' && Ag.mod !== 'tahta' && oyunRekoru(sira[0] === S.ben)) $('s-end').querySelector('h2').insertAdjacentHTML('afterend', '<span class="yenirekor">Yeni puan rekoru!</span>');
   $('b-again').onclick = () => { document.querySelector('.konfeti')?.remove(); kurulumEkrani(); };
   Ses.efekt('kazan'); konfeti(R[sira[0]].hex);
@@ -1574,6 +1794,9 @@ const baslat = d => {
   if (S.faz === 'son'){ son(); return; }
   goster('map'); haritaKur(); guncelle(); ilerle();
 };
+// QR kodla açıldıysa (adres ?oda=1234) katılma ekranını kod dolu aç
+const urlKod = new URLSearchParams(location.search).get('oda');
+if (/^\d{4}$/.test(urlKod || '') && !oturumOku()) setTimeout(() => { if (S) return; $('b-katil').click(); $('kod').value = urlKod; $('ad').focus(); }, 50);
 window.claude?.hot?.snapshot?.(() => S);
 window.claude?.hot?.ready ? window.claude.hot.ready(baslat) : baslat(window.claude?.hot?.data ?? {});
 }
