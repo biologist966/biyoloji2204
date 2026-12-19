@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** Demo 16 (prototip). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
+**Durum:** sürüm 0.17 (yayın öncesi). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
 
 ## Birlikte oynamak (farklı yerlerden, internet üzerinden)
 
@@ -13,6 +13,7 @@ Gruplar farklı Wi-Fi'larda, hatta farklı şehirlerde olabilir. Hepsi internett
 3. Tahta **Oyunu başlat** der. Katılmayan rolleri bilgisayar oynar.
 
 Sunucu uzun süre kullanılmadıysa uykudadır; ilk bağlantı 1 dakika kadar sürebilir.
+Bunu önlemek için UptimeRobot (uptimerobot.com, ücretsiz) ile sunucu uyanık tutulabilir: **Add New Monitor → HTTP(s)**, adres `https://biyoloji2204.onrender.com/api/bilgi`, aralık 5 dakika.
 
 ### Oyun sunucusunu internete koymak (bir kez)
 
