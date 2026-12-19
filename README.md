@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** sürüm 0.17 (yayın öncesi). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
+**Durum:** sürüm 0.18 (yayın öncesi). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
 
 ## Birlikte oynamak (farklı yerlerden, internet üzerinden)
 
@@ -30,9 +30,20 @@ Depoya her gönderimde Render sunucuyu kendiliğinden günceller. Odalar sunucun
 
 `npm run sunucu` ile bilgisayarda yerel bir sunucu açılır; telefonlar ekranda yazan `http://192.168…:3000` adresini tarayıcıdan açar.
 
+## Arkadaşla oyna
+
+Ana ekranda **Arkadaşla oyna**: oda kurulur, odayı kuran da bekleme odasında rolünü seçip oynar. Arkadaşlar **Odaya katıl** ile kodu girer (2, 3 ya da 4 kişi; boş yerleri bilgisayar oynar).
+Duyurularda ve soru sonuçlarında herkes **Tamam/Devam** deyince oyun ilerler; cevap vermeyen telefon 30 saniye sonra beklenmez.
+
+## Ayarlar (oda kurarken)
+
+- **Savunma:** kapalı (varsayılan) = saldırıda tek soru, hızlı doğru bilen alır; açık = 3 soruluk karşılaşma.
+- **Vücut:** 12 bölge (varsayılan, büyük bölgeler) ya da 24 bölge (ayrıntılı).
+
 ## Vücut haritası
 
-22 bölge: beyin, ağız ve boğaz, sağ ve sol kol, sağ ve sol ön kol ve el, sağ ve sol akciğer, kalp, karaciğer, mide, dalak, pankreas, sağ ve sol böbrek, ince bağırsak, kalın bağırsak, idrar kesesi, sağ ve sol bacak, sağ ve sol ayak.
+12 bölge: beyin, ağız ve boğaz, sağ ve sol kol, akciğerler, kalp, karaciğer, mide-dalak-pankreas, böbrekler ve idrar kesesi, bağırsaklar, sağ ve sol bacak.
+24 bölge: beyin, ağız ve boğaz, sağ ve sol kol, sağ ve sol ön kol ve el, sağ ve sol akciğer, kalp, karaciğer, mide, dalak, pankreas, sağ ve sol böbrek, ince bağırsak, kalın bağırsak, idrar kesesi, sağ ve sol uyluk, sağ ve sol baldır, sağ ve sol ayak.
 Roller: Virüs (kırmızı), Bakteri (sarı), Mantar (yeşil), Savunma Hücreleri (mavi, antikor).
 
 ## Seri modu (tek kişi, bota karşı)
@@ -141,7 +152,7 @@ Uygulama kimliği (`com.biologist966.vucutyarisi`) Play Store'a ilk yüklemeden 
 2. **Yerleşme:** Her turda herkese aynı soru gelir. Doğru bilenler hız sırasıyla yanlarındaki boş organa yerleşir; yanlarında boş organ kalmadıysa vücudun başka bir boş yerine. Vücut dolana kadar sürer.
 3. **Yayılma (6 tur):** Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler, cevap hızına göre sırayla, kendi organlarına komşu bir organ seçer.
    - Bir grup, kendisinden daha hızlı doğru cevap veren grubun organını seçemez.
-   - Rakibin organı seçilince **3 soruluk karşılaşma** olur: iki gruba aynı sorular gelir, daha çok doğru bilen kazanır, eşitlikte toplam süresi az olan. Saldıran kazanırsa organı alır (400 puan); savunan kazanırsa organı korur (+100 puan).
+   - Rakibin organı seçilince saldırana ve organın sahibine aynı soru gelir; hızlı doğru bilen organı alır. Ayarlarda **Savunma** açılırsa bunun yerine 3 soruluk karşılaşma olur (çok doğru bilen kazanır, eşitlikte hızlı olan). Saldıran kazanırsa organı alır (400 puan); savunan kazanırsa organı korur (+100 puan).
    - Başlangıç bölgesi 2 kez kaybedilirse düşer ve o grubun organları karşı gruba geçer.
 4. En çok puanı toplayan grup kazanır.
 

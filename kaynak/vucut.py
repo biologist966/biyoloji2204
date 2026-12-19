@@ -61,7 +61,8 @@ KOLSOL = "M0 90 L146 126 L124 190 L118 268 L0 268 Z"          # üst kol
 ELSOL = "M0 268 L118 268 L116 300 L110 440 L0 440 Z"          # ön kol ve el
 KALP = "M193 212 C186 202 172 206 174 222 C176 236 190 246 198 252 C206 244 218 232 216 220 C214 206 200 202 193 212 Z"
 INCE = "M150 350 H210 Q216 350 216 356 V382 Q216 388 210 388 H150 Q144 388 144 382 V356 Q144 350 150 350 Z"
-ALAN = {
+# 24 bölgeli düzen
+ALAN24 = {
  'beyin': "M120 0 H240 V64 H120 Z",
  'agiz':  "M120 64 H240 V132 L214 128 L146 128 L120 132 Z",
  'sagkol': KOLSOL, 'solkol': ayna_yol(KOLSOL),
@@ -78,16 +79,33 @@ ALAN = {
  'incebagirsak': INCE,
  'kalinbagirsak': "M110 350 H152 V336 H208 V350 H250 V416 H204 V392 H156 V416 H110 Z " + INCE,
  'mesane': "M156 392 H204 V418 H156 Z",
- 'sagbacak': "M100 416 H180 V566 H100 Z",
- 'solbacak': "M180 416 H260 V566 H180 Z",
- 'sagayak': "M90 566 H180 V640 H90 Z",
- 'solayak': "M180 566 H270 V640 H180 Z",
+ 'saguyluk': "M100 416 H180 V512 H100 Z",
+ 'soluyluk': "M180 416 H260 V512 H180 Z",
+ 'sagbaldir': "M100 512 H180 V572 H100 Z",
+ 'solbaldir': "M180 512 H260 V572 H180 Z",
+ 'sagayak': "M90 572 H180 V640 H90 Z",
+ 'solayak': "M180 572 H270 V640 H180 Z",
 }
-MERKEZ = {'beyin':(180,44),'agiz':(180,116),'sagkol':(97,214),'solkol':(263,214),'sagel':(80,332),'solel':(280,332),
+MERKEZ24 = {'beyin':(180,44),'agiz':(180,116),'sagkol':(97,214),'solkol':(263,214),'sagel':(80,332),'solel':(280,332),
  'sagakciger':(147,198),'solakciger':(213,166),'kalp':(195,228),'karaciger':(150,284),'mide':(200,286),'dalak':(228,288),
  'sagbobrek':(138,328),'pankreas':(180,322),'solbobrek':(222,330),'incebagirsak':(180,368),'kalinbagirsak':(228,372),
- 'mesane':(180,404),'sagbacak':(150,476),'solbacak':(210,476),'sagayak':(142,600),'solayak':(218,600)}
-
+ 'mesane':(180,404),'saguyluk':(150,466),'soluyluk':(210,466),'sagbaldir':(148,548),'solbaldir':(212,548),'sagayak':(142,604),'solayak':(218,604)}
+# 12 bölgeli düzen (varsayılan): büyük, telefonda kolay dokunulan bölgeler
+KOL12 = "M0 90 L146 126 L124 190 L116 300 L110 440 L0 440 Z"
+BACAK12 = "M100 416 H180 V640 H90 V572 H100 Z"
+ALAN12 = {
+ 'beyin': ALAN24['beyin'], 'agiz': ALAN24['agiz'],
+ 'sagkol': KOL12, 'solkol': ayna_yol(KOL12),
+ 'akciger': "M146 128 L214 128 L236 190 L244 262 L116 262 L124 190 Z " + KALP,
+ 'kalp': KALP,
+ 'karaciger': ALAN24['karaciger'],
+ 'mide': "M184 262 H250 V312 H208 V336 H152 V306 H184 Z",
+ 'bosaltim': "M110 306 H152 V350 H110 Z M208 312 H250 V350 H208 Z M156 392 H204 V418 H156 Z",
+ 'bagirsak': "M110 350 H152 V336 H208 V350 H250 V416 H204 V392 H156 V416 H110 Z",
+ 'sagbacak': BACAK12, 'solbacak': ayna_yol(BACAK12),
+}
+MERKEZ12 = {'beyin':(180,44),'agiz':(180,116),'sagkol':(92,250),'solkol':(268,250),'akciger':(146,196),'kalp':(195,228),
+ 'karaciger':(150,284),'mide':(206,288),'bosaltim':(138,328),'bagirsak':(180,370),'sagbacak':(148,490),'solbacak':(212,490)}
 # --- Organ çizimleri ---
 akc_sol = "M168 140 C160 138 146 146 138 162 C128 184 124 220 126 246 C127 256 136 260 146 256 C158 250 168 246 172 238 C174 214 174 176 172 150 C171 144 170 140 168 140 Z"
 akc_sag = ayna_yol(akc_sol)
@@ -210,7 +228,7 @@ def govde_svg():
 <path d="M150 50 C148 30 166 18 180 18 C196 18 212 28 211 50 C206 36 196 28 180 28 C166 28 154 36 150 50 Z" fill="#6b4231" opacity=".0"/>'''
 
 if __name__ == '__main__':
-    veri = dict(govde=GOVDE, bas=BAS, alan=ALAN, merkez=MERKEZ)
+    veri = dict(govde=GOVDE, bas=BAS, alan=ALAN24, merkez=MERKEZ24)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="720" height="1280">
 <defs>{DEFS}<clipPath id="cBody"><path d="{GOVDE}"/><path d="{BAS}"/></clipPath></defs>
 <rect width="360" height="640" fill="#fff4e6"/>
@@ -218,5 +236,5 @@ if __name__ == '__main__':
 <g clip-path="url(#cBody)">{ORGAN}</g>
 </svg>'''
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'vucut_onizleme.svg'),'w',encoding='utf-8').write(svg)
-    json.dump(dict(DEFS=DEFS, GOVDE_SVG=govde_svg(), ORGAN=ORGAN, GOVDE=GOVDE, BAS=BAS, ALAN=ALAN, MERKEZ=MERKEZ), open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'vucut.json'),'w',encoding='utf-8'), ensure_ascii=False)
+    json.dump(dict(DEFS=DEFS, GOVDE_SVG=govde_svg(), ORGAN=ORGAN, GOVDE=GOVDE, BAS=BAS, D12=dict(ALAN=ALAN12, MERKEZ=MERKEZ12), D24=dict(ALAN=ALAN24, MERKEZ=MERKEZ24)), open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'vucut.json'),'w',encoding='utf-8'), ensure_ascii=False)
     print('ok')

@@ -55,7 +55,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <h1>Vücut Yarışı</h1>
   <p>Gruplar aynı vücutta yarışıyor. Soruya en hızlı doğru cevabı veren kazanır.</p>
   <div class="hide" id="agbtn" style="width:100%;max-width:400px;display:grid">
-    <button class="big ana" id="b-katil">Odaya katıl <small>Öğretmenin verdiği kodla</small></button>
+    <button class="big ana" id="b-katil">Odaya katıl <small>Öğretmenin ya da arkadaşının verdiği kodla</small></button>
+    <button class="big ikinci" id="b-arkadas" style="margin-top:10px">Arkadaşla oyna <small>Oda kur, sen de oyna</small></button>
   </div>
   <div class="agbtn">
     <button class="big ikinci" id="b-start">Tek cihazda oyna <small>Bilgisayara karşı</small></button>
@@ -89,6 +90,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .seg button small{display:block;font-size:15px;color:var(--soft)}
 .seg button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 2px 0 #d95a28}
 .seg button[aria-pressed=true] small{color:#fff}
+.ayarlar{background:var(--bg2);border-radius:18px;padding:4px 14px}
+.ayarlar summary{cursor:pointer;font-size:22px;padding:8px 2px}
+.ayarlar[open]{padding-bottom:14px}
+.ayarlar .grp{margin-top:6px}
 .seg.konu{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 .seg.konu button{font-size:17px;padding:7px 6px}
 .ozet{background:var(--bg2);border-radius:16px;padding:12px 14px;font-size:17px}
@@ -103,6 +108,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="grp"><h3>Zorluk</h3><div class="seg" id="a-zorluk"></div></div>
   <div class="grp"><h3>Grup sayısı</h3><div class="seg" id="a-grup"></div></div>
   <div class="grp"><h3>Soru süresi <small>soruyu okuma süresi ayrıca eklenir</small></h3><div class="seg" id="a-sure"></div></div>
+  <details class="ayarlar" id="ayarlar"><summary>Ayarlar</summary>
+    <div class="grp"><h3>Savunma <small>açıkken saldırıda 3 soruluk karşılaşma olur</small></h3><div class="seg" id="a-savunma"></div></div>
+    <div class="grp"><h3>Vücut</h3><div class="seg" id="a-vucut"></div></div>
+  </details>
   <div class="ozet" id="ozet"></div>
   <button class="geri" id="b-yz2" type="button" style="align-self:stretch;justify-content:center">Yapay zekâ ile soru üret</button>
   <button class="big" id="b-kur">Rolleri seç</button>
@@ -147,6 +156,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="kod" id="l-kod">····</div>
   <div class="qr" id="l-qr"></div>
   <div class="adres" id="l-adres"></div>
+  <div class="hide" id="l-benrol" style="width:100%"><h3 style="font-size:24px;margin-bottom:8px">Sen hangi rolde oynayacaksın?</h3><div class="rgrid" id="l-rgrid"></div></div>
   <div class="katilan" id="l-liste"></div>
   <button class="big" id="b-baslat">Oyunu başlat</button>
   <span class="tag" id="l-not"></span>
@@ -194,7 +204,11 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .chip.out{opacity:.4;text-decoration:line-through}
 .mapbox{display:grid;justify-items:center;contain:layout paint}
 .mapbox>svg{grid-area:1/1}
-#map,#ust{width:100%;max-height:calc(100dvh - 200px);height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#s-map:not(.hide){display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+#s-map .top{position:relative}
+#s-map .mapbox{flex:1 1 0;min-height:0}
+#s-map .status{flex:none;max-height:30vh;overflow:hidden}
+#map,#ust{width:100%;height:100%;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #ust{pointer-events:none;will-change:transform}
 .secili{animation:hl2 1.2s ease-in-out infinite}
 @keyframes hl2{0%,100%{fill-opacity:.08}50%{fill-opacity:.38}}
@@ -213,21 +227,22 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
 @keyframes pop2{from{transform:scale(0)}}
 .shake{transform-box:fill-box;transform-origin:center;animation:sh .45s}
 @keyframes sh{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
-.sirasende{position:fixed;left:50%;top:78px;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 20px 10px 12px;border-radius:999px;color:#fff;font-size:24px;box-shadow:0 5px 0 #0003;pointer-events:none;white-space:nowrap}
-.sirasende svg{width:46px;height:46px;background:#fff;border-radius:50%}
+.sirasende{position:fixed;left:50%;top:6px;z-index:10;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 18px 6px 8px;border-radius:999px;color:#fff;font-size:21px;line-height:1.05;box-shadow:0 4px 0 #0003;pointer-events:none;white-space:nowrap;transition:opacity .4s}
+.sirasende svg{width:38px;height:38px;background:#fff;border-radius:50%}
+.sirasende.git{opacity:0}
 .sirasende small{display:block;font-size:15px;opacity:.95}
-.sirasende{animation:siraGel .45s cubic-bezier(.3,1.6,.5,1) both,siraNabiz 1.1s .45s ease-in-out infinite}
+.sirasende{animation:siraGel .45s cubic-bezier(.3,1.6,.5,1) both,siraNabiz 1.1s .45s ease-in-out 2}
 @keyframes siraGel{from{transform:translateX(-50%) scale(.4);opacity:0}}
 @keyframes siraNabiz{50%{transform:translateX(-50%) scale(1.07)}}
 #s-map.sirada .mapbox{outline:5px solid var(--sc);outline-offset:-2px;border-radius:24px}
-#s-map.sirada .status{background:var(--sc);color:#fff}
+#s-map.sirada .status{background:var(--sc);color:#fff;font-size:21px}
 #s-map.sirada .status span{color:#fff}
 .status{background:var(--card);margin:4px 10px 12px;border-radius:18px;padding:10px 14px;display:flex;gap:10px;align-items:center;min-height:64px;box-shadow:0 3px 0 var(--line)}
 .status svg{width:44px;height:44px;flex:none}
 .status b{font-size:21px;font-weight:400;line-height:1.15;display:block}
 .status span{font-size:17px;color:var(--soft);line-height:1.3;display:block}
 </style>
-<section class="hide" id="s-map" style="flex:1;display:flex;flex-direction:column">
+<section class="hide" id="s-map">
   <div class="top"><button class="menu" id="b-menu" aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#4a2c1f" stroke-width="2.4" stroke-linecap="round"/></svg></button><span class="phase" id="phase"></span></div>
   <div class="scores" id="scores"></div>
   <div class="mapbox"><svg id="map" viewBox="0 0 360 640" role="group" aria-label="İnsan vücudu haritası"></svg></div>
@@ -552,31 +567,51 @@ const ICON = Object.fromEntries(Object.keys(ICIN).map(k => [k, () => `<svg viewB
 const mini = (rol, x, y, s) => `<g transform="translate(${x} ${y})"><svg x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" viewBox="0 0 64 64" overflow="visible">${ICIN[rol]()}</svg></g>`;
 
 /* ---------- Bölgeler ---------- */
-const AD = {beyin:'Beyin', agiz:'Ağız ve boğaz', sagkol:'Sağ kol', solkol:'Sol kol', sagel:'Sağ ön kol ve el', solel:'Sol ön kol ve el',
-  sagakciger:'Sağ akciğer', solakciger:'Sol akciğer', kalp:'Kalp', karaciger:'Karaciğer', mide:'Mide', dalak:'Dalak', pankreas:'Pankreas',
-  sagbobrek:'Sağ böbrek', solbobrek:'Sol böbrek', incebagirsak:'İnce bağırsak', kalinbagirsak:'Kalın bağırsak', mesane:'İdrar kesesi',
-  sagbacak:'Sağ bacak', solbacak:'Sol bacak', sagayak:'Sağ ayak', solayak:'Sol ayak'};
-// Her organa hangi konulardan soru gelir (sorudaki "bolge" alanı)
-const HAVUZ = {beyin:['hucre'], agiz:['agiz','besin'], sagkol:['kas'], solkol:['kas'], sagel:['kas','hucre'], solel:['kas','hucre'],
-  sagakciger:['akciger'], solakciger:['akciger'], kalp:['kan'], karaciger:['karaciger'], mide:['mide'], dalak:['kan','kas'], pankreas:['pankreas'],
-  sagbobrek:['bosaltim','kan'], solbobrek:['bosaltim','kan'], incebagirsak:['incebagirsak'], kalinbagirsak:['kalinbagirsak'], mesane:['bosaltim'],
-  sagbacak:['hucre','besin'], solbacak:['hucre','besin'], sagayak:['cevre'], solayak:['cevre']};
-const KOMSU = {
-  beyin:['agiz'], agiz:['beyin','sagkol','solkol','sagakciger','solakciger'],
-  sagkol:['agiz','sagel','sagakciger'], solkol:['agiz','solel','solakciger'], sagel:['sagkol'], solel:['solkol'],
-  sagakciger:['agiz','sagkol','solakciger','kalp','karaciger'], solakciger:['agiz','solkol','sagakciger','kalp','mide','dalak'],
-  kalp:['sagakciger','solakciger','karaciger','mide'],
-  karaciger:['sagakciger','kalp','mide','sagbobrek','pankreas'], mide:['kalp','solakciger','karaciger','dalak','pankreas'],
-  dalak:['solakciger','mide','solbobrek','pankreas'],
-  pankreas:['karaciger','mide','dalak','sagbobrek','solbobrek','incebagirsak','kalinbagirsak'],
-  sagbobrek:['karaciger','pankreas','kalinbagirsak'], solbobrek:['dalak','pankreas','kalinbagirsak'],
-  incebagirsak:['pankreas','kalinbagirsak','mesane'], kalinbagirsak:['pankreas','sagbobrek','solbobrek','incebagirsak','mesane','sagbacak','solbacak'],
-  mesane:['incebagirsak','kalinbagirsak','sagbacak','solbacak'],
-  sagbacak:['kalinbagirsak','mesane','sagayak'], solbacak:['kalinbagirsak','mesane','solayak'], sagayak:['sagbacak'], solayak:['solbacak']
+const DUZEN = {
+  12: {
+    AD:{beyin:'Beyin', agiz:'Ağız ve boğaz', sagkol:'Sağ kol', solkol:'Sol kol', akciger:'Akciğerler', kalp:'Kalp', karaciger:'Karaciğer',
+      mide:'Mide, dalak ve pankreas', bosaltim:'Böbrekler ve idrar kesesi', bagirsak:'Bağırsaklar', sagbacak:'Sağ bacak', solbacak:'Sol bacak'},
+    HAVUZ:{beyin:['hucre'], agiz:['agiz','besin'], sagkol:['kas'], solkol:['kas'], akciger:['akciger'], kalp:['kan'], karaciger:['karaciger'],
+      mide:['mide','pankreas'], bosaltim:['bosaltim','kan'], bagirsak:['incebagirsak','kalinbagirsak'], sagbacak:['hucre','besin','cevre'], solbacak:['hucre','besin','cevre']},
+    KOMSU:{beyin:['agiz'], agiz:['beyin','sagkol','solkol','akciger'], sagkol:['agiz','akciger'], solkol:['agiz','akciger'],
+      akciger:['agiz','sagkol','solkol','kalp','karaciger','mide'], kalp:['akciger','karaciger','mide'], karaciger:['akciger','kalp','mide','bosaltim'],
+      mide:['akciger','kalp','karaciger','bosaltim','bagirsak'], bosaltim:['karaciger','mide','bagirsak','sagbacak','solbacak'],
+      bagirsak:['mide','bosaltim','sagbacak','solbacak'], sagbacak:['bagirsak','bosaltim'], solbacak:['bagirsak','bosaltim']},
+    UCLAR:{2:['beyin','solbacak'], 3:['beyin','sagbacak','solbacak'], 4:['sagkol','solkol','sagbacak','solbacak']},
+    SERI:['sagbacak','solbacak','sagkol','solkol']
+  },
+  24: {
+    AD:{beyin:'Beyin', agiz:'Ağız ve boğaz', sagkol:'Sağ kol', solkol:'Sol kol', sagel:'Sağ ön kol ve el', solel:'Sol ön kol ve el',
+      sagakciger:'Sağ akciğer', solakciger:'Sol akciğer', kalp:'Kalp', karaciger:'Karaciğer', mide:'Mide', dalak:'Dalak', pankreas:'Pankreas',
+      sagbobrek:'Sağ böbrek', solbobrek:'Sol böbrek', incebagirsak:'İnce bağırsak', kalinbagirsak:'Kalın bağırsak', mesane:'İdrar kesesi',
+      saguyluk:'Sağ uyluk', soluyluk:'Sol uyluk', sagbaldir:'Sağ baldır', solbaldir:'Sol baldır', sagayak:'Sağ ayak', solayak:'Sol ayak'},
+    HAVUZ:{beyin:['hucre'], agiz:['agiz','besin'], sagkol:['kas'], solkol:['kas'], sagel:['kas','hucre'], solel:['kas','hucre'],
+      sagakciger:['akciger'], solakciger:['akciger'], kalp:['kan'], karaciger:['karaciger'], mide:['mide'], dalak:['kan','kas'], pankreas:['pankreas'],
+      sagbobrek:['bosaltim','kan'], solbobrek:['bosaltim','kan'], incebagirsak:['incebagirsak'], kalinbagirsak:['kalinbagirsak'], mesane:['bosaltim'],
+      saguyluk:['kas','hucre'], soluyluk:['kas','hucre'], sagbaldir:['hucre','besin'], solbaldir:['hucre','besin'], sagayak:['cevre'], solayak:['cevre']},
+    KOMSU:{
+      beyin:['agiz'], agiz:['beyin','sagkol','solkol','sagakciger','solakciger'],
+      sagkol:['agiz','sagel','sagakciger'], solkol:['agiz','solel','solakciger'], sagel:['sagkol'], solel:['solkol'],
+      sagakciger:['agiz','sagkol','solakciger','kalp','karaciger'], solakciger:['agiz','solkol','sagakciger','kalp','mide','dalak'],
+      kalp:['sagakciger','solakciger','karaciger','mide'],
+      karaciger:['sagakciger','kalp','mide','sagbobrek','pankreas'], mide:['kalp','solakciger','karaciger','dalak','pankreas'],
+      dalak:['solakciger','mide','solbobrek','pankreas'],
+      pankreas:['karaciger','mide','dalak','sagbobrek','solbobrek','incebagirsak','kalinbagirsak'],
+      sagbobrek:['karaciger','pankreas','kalinbagirsak'], solbobrek:['dalak','pankreas','kalinbagirsak'],
+      incebagirsak:['pankreas','kalinbagirsak','mesane'], kalinbagirsak:['pankreas','sagbobrek','solbobrek','incebagirsak','mesane','saguyluk','soluyluk'],
+      mesane:['incebagirsak','kalinbagirsak','saguyluk','soluyluk'],
+      saguyluk:['kalinbagirsak','mesane','sagbaldir'], soluyluk:['kalinbagirsak','mesane','solbaldir'],
+      sagbaldir:['saguyluk','sagayak'], solbaldir:['soluyluk','solayak'], sagayak:['sagbaldir'], solayak:['solbaldir']},
+    UCLAR:{2:['beyin','solayak'], 3:['beyin','sagayak','solayak'], 4:['sagel','solel','sagayak','solayak']},
+    SERI:['sagayak','solayak','sagel','solel']
+  }
 };
-const IDS = Object.keys(AD);
-const UCLAR = {2:['beyin','solayak'], 3:['beyin','sagayak','solayak'], 4:['sagel','solel','sagayak','solayak']};
-const M = BEDEN.MERKEZ;
+let AD, HAVUZ, KOMSU, IDS, UCLAR, SERI_UCLAR, M;
+function vucutKur(n){
+  const d = DUZEN[n] || DUZEN[12], b = BEDEN['D' + (DUZEN[n] ? n : 12)];
+  ({AD, HAVUZ, KOMSU, UCLAR} = d); SERI_UCLAR = d.SERI; IDS = Object.keys(AD);
+  BEDEN.ALAN = b.ALAN; BEDEN.MERKEZ = b.MERKEZ; M = BEDEN.MERKEZ;
+}
 
 /* ---------- Kurulum ---------- */
 const SECENEK = {
@@ -586,8 +621,10 @@ const SECENEK = {
   sure:[[10,'10 sn'],[15,'15 sn'],[20,'20 sn'],[30,'30 sn']]
 };
 const SABIT = {hedef:4, kule:2, saldiri:6};
-let A = {sinif:[10], zorluk:'karisik', grup:3, sure:15, ...SABIT};
+let A = {sinif:[10], zorluk:'karisik', grup:3, sure:15, savunma:false, vucut:12, ...SABIT};
 try { const k = JSON.parse(localStorage.getItem('vs-ayar8') || 'null'); if (k && Array.isArray(k.sinif)) { A = {...A, ...k, ...SABIT}; A.sinif.sort((x,y) => x-y); } } catch {}
+if (![12, 24].includes(A.vucut)) A.vucut = 12;
+vucutKur(A.vucut);
 const PUAN = {odak:1000, yerlesme:200, yayilma:400, koruma:100};
 const BOT_DOGRU = {kolay:.75, orta:.6, zor:.45};
 const konuUygun = q => !A.konu?.length || A.konu.includes(q.konu);
@@ -601,12 +638,14 @@ function kurulumCiz(){
       return `<button data-k="${k}" data-v="${v}" aria-pressed="${sec}">${ad}${alt ? `<small>${alt}</small>` : ''}</button>`;
     }).join('');
   }
+  $('a-savunma').innerHTML = [['kapali','Kapalı','tek soru, hızlı olan alır'],['acik','Açık','3 soruluk karşılaşma']].map(([v, ad, alt]) => `<button data-k="savunma" data-v="${v}" aria-pressed="${A.savunma === (v === 'acik')}">${ad}<small>${alt}</small></button>`).join('');
+  $('a-vucut').innerHTML = [[12,'12 bölge','büyük bölgeler'],[24,'24 bölge','ayrıntılı vücut']].map(([v, ad, alt]) => `<button data-k="vucut" data-v="${v}" aria-pressed="${A.vucut === v}">${ad}<small>${alt}</small></button>`).join('');
   const konular = konuListesi();
   A.konu = (A.konu || []).filter(k => konular.some(([x]) => x === k));
   $('a-konu').innerHTML = `<button data-k="konu" data-v="" aria-pressed="${!A.konu.length}">Hepsi<small>${konular.reduce((t, [, n]) => t + n, 0)} soru</small></button>`
     + konular.map(([k, n]) => `<button data-k="konu" data-v="${esc(k)}" aria-pressed="${A.konu.includes(k)}">${esc(k)}<small>${n} soru</small></button>`).join('');
   const n = havuzAyar().length, ihtiyac = 8 + A.grup * A.saldiri;
-  $('ozet').innerHTML = `<b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>${A.konu.length ? `, konu: <b>${A.konu.map(esc).join(', ')}</b>` : ''}, zorluk: <b>${SECENEK.zorluk.find(z => z[0] === A.zorluk)[1]}</b>, <b>${A.grup} grup</b>, soru başına <b>${A.sure} sn</b>. Bu seçimde ${n} soru var${havuzAyar().filter(q => q.yz).length ? ` (${havuzAyar().filter(q => q.yz).length} tanesi yapay zekâ sorusu)` : ''}.`
+  $('ozet').innerHTML = `<b>${A.vucut} bölgeli vücut</b>, savunma ${A.savunma ? 'açık' : 'kapalı'}, <b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>${A.konu.length ? `, konu: <b>${A.konu.map(esc).join(', ')}</b>` : ''}, zorluk: <b>${SECENEK.zorluk.find(z => z[0] === A.zorluk)[1]}</b>, <b>${A.grup} grup</b>, soru başına <b>${A.sure} sn</b>. Bu seçimde ${n} soru var${havuzAyar().filter(q => q.yz).length ? ` (${havuzAyar().filter(q => q.yz).length} tanesi yapay zekâ sorusu)` : ''}.`
     + (n < ihtiyac ? `<span class="uyar">Bir oyun yaklaşık ${ihtiyac} soru kullanır. Soru az olduğu için tekrar edebilir ya da başka zorluktan soru gelebilir (demo).</span>` : '');
   try { localStorage.setItem('vs-ayar8', JSON.stringify(A)); } catch {}
 }
@@ -615,6 +654,7 @@ $('s-setup').addEventListener('click', e => {
   const b = e.target.closest('.seg button'); if (!b) return;
   const k = b.dataset.k, v = k === 'konu' || isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v;
   if (k === 'konu') A.konu = !v ? [] : A.konu.includes(v) ? A.konu.filter(x => x !== v) : [...A.konu, v];
+  else if (k === 'savunma') A.savunma = v === 'acik';
   else if (k === 'sinif') A.sinif = A.sinif.includes(v) ? (A.sinif.length > 1 ? A.sinif.filter(x => x !== v) : A.sinif) : [...A.sinif, v].sort((x,y) => x-y);
   else A[k] = v;
   kurulumCiz();
@@ -622,7 +662,7 @@ $('s-setup').addEventListener('click', e => {
 
 /* ---------- Durum ---------- */
 let S = null;
-const yeni = () => ({kayit:[], yanlis:[], faz:'basla', ben:null, oyuncular:[], sahip:{}, deger:{}, odak:{}, elendi:{}, hamle:0, tur:0, kullanilan:[], ayar:{...A}});
+const yeni = () => (vucutKur(A.vucut), {kayit:[], yanlis:[], faz:'basla', ben:null, oyuncular:[], sahip:{}, deger:{}, odak:{}, elendi:{}, hamle:0, tur:0, kullanilan:[], ayar:{...A}});
 const canli = () => S.oyuncular.filter(p => !S.elendi[p]);
 const bolgeleri = p => IDS.filter(id => S.sahip[id] === p);
 const bos = () => IDS.filter(id => !S.sahip[id]);
@@ -650,7 +690,7 @@ $('b-kurallar').onclick = () => {
   $('banner').innerHTML = `<div><small>Kurallar</small><h2>Nasıl oynanır?</h2><div class="steps" style="text-align:left">
     <span><b>1. Başlangıç:</b> Her grup vücudun bir ucundan başlar.</span>
     <span><b>2. Yerleşme:</b> Herkese aynı soru gelir. Doğru bilenler hız sırasıyla boş organlara yerleşir; vücut dolana kadar sürer.</span>
-    <span><b>3. Yayılma:</b> Soruyu en hızlı bilen, komşu bir rakip organı seçer ve sahibiyle 3 soruluk karşılaşma yapar. En çok puanı toplayan kazanır.</span></div>
+    <span><b>3. Yayılma:</b> Soruyu en hızlı bilen, komşu bir rakip organı seçer. Organın sahibiyle aynı soruyu cevaplar; hızlı doğru bilen organı alır. (Ayarlarda savunma açıksa 3 soruluk karşılaşma olur.) En çok puanı toplayan kazanır.</span></div>
     <button class="go" id="b-ok">Tamam</button></div>`;
   $('banner').classList.remove('hide'); $('b-ok').onclick = () => $('banner').classList.add('hide');
 };
@@ -683,6 +723,7 @@ $('rgrid').onclick = async e => {
   oyunuBaslat();
 };
 async function oyunuBaslat(){
+  if (Ag.mod !== 'tahta') A.arkadas = false;
   const uclar = shuffle(UCLAR[S.oyuncular.length]);
   S.oyuncular.forEach((p, i) => S.odak[p] = {bolge:uclar[i], can:A.kule});
   S.faz = 'yerlesme';
@@ -855,18 +896,35 @@ async function hasar(id, p){
 async function koru(id, p){ yayin({tip:'koru', id, p}); Ses.efekt('dogru'); halka(M[id], R[p].hex, 40); yuzen(M[id], `+${PUAN.koruma}`, R[p].koyu); await parla(id); guncelle(); }
 
 function durum(p, baslik, alt){ yayin({tip:'durum', p, baslik, alt}); $('status').innerHTML = `${p ? ICON[p]() : ''}<div><b>${baslik}</b><span>${alt}</span></div>`; }
+// Arkadaşla oynarken: herkes "Tamam/Devam" deyince oyun ilerler (cevap vermeyen telefon 30 saniye sonra beklenmez)
+let gecBekle = null, duyuruNo = 0;
+function herkesBekle(k){
+  const kalan = new Set(A.arkadas && Ag.mod === 'tahta' ? Object.values(S?.uzak || {}) : []);
+  if (!kalan.size) return {bitti:true, bekle:() => Promise.resolve(), kalan};
+  const g = {k, kalan, bitti:false, bekle:() => g.bitti ? Promise.resolve() : new Promise(r => g.cozler.push(r)), cozler:[]};
+  g.bit = () => { if (g.bitti) return; g.bitti = true; clearTimeout(g.z); if (gecBekle === g) gecBekle = null; g.cozler.forEach(r => r()); };
+  g.z = setTimeout(g.bit, 30000); gecBekle = g; return g;
+}
+function gecGeldi(kim, k){ const g = gecBekle; if (!g || g.k !== k) return; g.kalan.delete(kim); const y = $('bekleyen'); if (y) y.textContent = `Diğerleri bekleniyor… (${g.kalan.size})`; if (!g.kalan.size) g.bit(); }
 function duyuru(ust, baslik, metin, ek = ''){
-  yayin({tip:'duyuru', ust, baslik, metin, ek});
+  const k = 'd' + (++duyuruNo);
+  yayin({tip:'duyuru', ust, baslik, metin, ek, k});
+  const g = herkesBekle(k);
   return new Promise(res => {
     $('banner').innerHTML = `<div><small>${ust}</small><h2>${baslik}</h2><p>${metin}</p>${ek}<button class="go" id="b-ok">Tamam</button></div>`;
     $('banner').classList.remove('hide'); $('b-ok').focus({preventScroll:true});
-    $('b-ok').onclick = () => { $('banner').classList.add('hide'); yayin({tip:'duyuruKapat'}); res(); };
+    $('b-ok').onclick = async () => {
+      if (!g.bitti){ $('b-ok').outerHTML = `<p class="bekleyazi" id="bekleyen">Diğerleri bekleniyor… (${g.kalan.size})</p>`; await g.bekle(); }
+      $('banner').classList.add('hide'); yayin({tip:'duyuruKapat'}); res();
+    };
   });
 }
 // Telefonda: öğretmen bilgisayarı "Tamam" deyince kendiliğinden kapanır
-function duyuruGoster(ust, baslik, metin, ek = ''){
-  $('banner').innerHTML = `<div><small>${ust}</small><h2>${baslik}</h2><p>${metin}</p>${ek}<p class="bekleyazi">Öğretmen ekranından devam edilecek…</p></div>`;
+function duyuruGoster(ust, baslik, metin, ek = '', k){
+  const arkadas = A.arkadas && k;
+  $('banner').innerHTML = `<div><small>${ust}</small><h2>${baslik}</h2><p>${metin}</p>${ek}${arkadas ? '<button class="go" id="b-gec">Tamam</button>' : '<p class="bekleyazi">Öğretmen ekranından devam edilecek…</p>'}</div>`;
   $('banner').classList.remove('hide');
+  if (arkadas) $('b-gec').onclick = () => { tahtaya({tip:'gec', k}); $('b-gec').outerHTML = '<p class="bekleyazi">Diğerleri bekleniyor…</p>'; };
 }
 let secimCoz = null;
 function bolgeSectir(sec){ sonSec = sec; secimCoz = () => {}; guncelle(sec); siraSende(true); return new Promise(res => { secimCoz = res; }); }
@@ -878,6 +936,7 @@ function siraSende(acik){
   $('s-map').style.setProperty('--sc', R[p].hex);
   document.body.insertAdjacentHTML('beforeend', `<div class="sirasende" id="sira" style="background:${R[p].hex}">${ICON[p]()}<div>Sıra sende!<small>Parlayan bir organa dokun</small></div></div>`);
   Ses.efekt('sira'); try { navigator.vibrate?.([140, 70, 140]); } catch {}
+  const s = $('sira'); setTimeout(() => s?.classList.add('git'), 2600); setTimeout(() => s?.remove(), 3100);
 }
 function secTik(e){ const z = e.target.closest('.zone'); if (z && !z.classList.contains('can')) { balon(z.dataset.b); return; }
   const g = e.target.closest('.zone.can'); if (!g || !secimCoz) return; const r = secimCoz; secimCoz = null; siraSende(false); guncelle(); r(g.dataset.b); }
@@ -893,7 +952,7 @@ async function ilerle(){
       if (S.faz === 'yerlesme'){
         if (!(await yerlesmeTuru())){
           S.faz = 'yayilma'; guncelle();
-          await duyuru('3. evre', 'Yayılma', `Vücut doldu, karşılaşmalar başlıyor! ${A.saldiri} tur sürer. Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler hız sırasıyla, kendi organlarına komşu bir rakip organı seçer ve organın sahibiyle 3 soruluk karşılaşma yapar. Senden daha hızlı doğru cevap veren grubun organını seçemezsin. Alınan organ ${PUAN.yayilma} puan olur. Bir başlangıç bölgesi ${A.kule} kez kaybedilirse düşer ve o grubun bütün organları karşı gruba geçer.`);
+          await duyuru('3. evre', 'Yayılma', `Vücut doldu, karşılaşmalar başlıyor! ${A.saldiri} tur sürer. Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler hız sırasıyla, kendi organlarına komşu bir rakip organı seçer. ${A.savunma ? 'Organın sahibiyle 3 soruluk karşılaşma yapılır.' : 'Organın sahibiyle aynı soruyu cevaplarsınız; hızlı doğru bilen organı alır.'} Senden daha hızlı doğru cevap veren grubun organını seçemezsin. Alınan organ ${PUAN.yayilma} puan olur. Bir başlangıç bölgesi ${A.kule} kez kaybedilirse düşer ve o grubun bütün organları karşı gruba geçer.`);
         }
         continue;
       }
@@ -939,7 +998,7 @@ async function yayilmaTuru(){
     if (!h.length){ durum(p, `${R[p].ad} yayılamıyor`, bos().length ? 'Komşusunda boş organ yok. Bütün organlar dolmadan rakibin organına geçilemez.' : 'Komşusunda seçebileceği organ yok.'); await wait(1000); continue; }
     await bildir(p, p === S.ben ? 'Sıra sende!' : `Sıra ${R[p].ad} grubunda`);
     let id;
-    if (p === S.ben){ durum(p, 'Hedefini seç', tumuDolu ? 'Parlayan bir organa dokun. Rakibin organını seçersen 3 soruluk karşılaşma olur.' : 'Parlayan boş bir organa dokun.'); id = await bolgeSectir(h); }
+    if (p === S.ben){ durum(p, 'Hedefini seç', tumuDolu ? (A.savunma ? 'Parlayan bir organa dokun. Organın sahibiyle 3 soruluk karşılaşma olur.' : 'Parlayan bir organa dokun. Organın sahibiyle aynı soruyu cevaplarsınız; hızlı doğru bilen alır.') : 'Parlayan boş bir organa dokun.'); id = await bolgeSectir(h); }
     else if (S.uzak?.[p]){ durum(p, `${R[p].ad} hedefini seçiyor…`, 'Grup telefonundan parlayan bir organa dokunuyor.'); guncelle(h); id = await uzakSec(p, h); guncelle(); }
     else {
       durum(p, `${R[p].ad} hedef seçiyor…`, `${i+1}. sırada`); guncelle(); await wait(800);
@@ -989,19 +1048,19 @@ async function sonucUygula(s){
 }
 
 /* ---------- Karşılaşma: 3 soru, çok doğru bilen kazanır; eşitlikte toplam süresi az olan ---------- */
-async function duello(sal, sav, id){
+async function duello(sal, sav, id, adet = A.savunma ? 3 : 1){
   const skor = {[sal]:{d:0, t:0}, [sav]:{d:0, t:0}};
   const izlenir = sal === S.ben || sav === S.ben || S.uzak?.[sal] || S.uzak?.[sav];
   if (!izlenir){
     // İki bilgisayar grubu arasındaki karşılaşma hızlıca sonuçlanır
-    durum(sal, `${R[sal].ad} ile ${R[sav].ad} ${AD[id]} için karşılaşıyor`, '3 soruluk karşılaşma');
-    for (let i = 0; i < 3; i++){ const q = soruSec(id); for (const p of [sal, sav]){ const c = botCevap(p, q), ok = c.dogru && c.sure !== null; skor[p].d += ok ? 1 : 0; skor[p].t += ok ? c.sure : A.sure; } }
+    durum(sal, `${R[sal].ad} ile ${R[sav].ad} ${AD[id]} için karşılaşıyor`, adet > 1 ? `${adet} soruluk karşılaşma` : 'Hızlı doğru bilen alır');
+    for (let i = 0; i < adet; i++){ const q = soruSec(id); for (const p of [sal, sav]){ const c = botCevap(p, q), ok = c.dogru && c.sure !== null; skor[p].d += ok ? 1 : 0; skor[p].t += ok ? c.sure : A.sure; } }
     await wait(1200);
   } else {
     await bildir(sav, `${AD[id]} için karşılaşma!`);
-    for (let no = 1; no <= 3; no++){
-      await soruTuru({mod:'duello', katilan:[sal, sav], bolge:id, saldiran:sal, savunan:sav, no, skor});
-      if (Math.abs(skor[sal].d - skor[sav].d) > 3 - no) break; // sonuç belli oldu
+    for (let no = 1; no <= adet; no++){
+      await soruTuru({mod:'duello', katilan:[sal, sav], bolge:id, saldiran:sal, savunan:sav, no, adet, skor});
+      if (Math.abs(skor[sal].d - skor[sav].d) > adet - no) break; // sonuç belli oldu
     }
   }
   const a = skor[sal], b = skor[sav];
@@ -1048,7 +1107,7 @@ function soruTuru(opt){
     else if (opt.mod === 'yayilma') baslik = 'En hızlı olan önce yayılır';
     else {
       ust = `${esc(AD[opt.bolge])} · ${etiket}`;
-      baslik = opt.mod === 'duello' ? `Karşılaşma · ${opt.no}. soru <small style="color:var(--soft)">${opt.skor[opt.saldiran].d}–${opt.skor[opt.savunan].d}</small>`
+      baslik = opt.mod === 'duello' ? (opt.adet > 1 ? `Karşılaşma · ${opt.no}. soru <small style="color:var(--soft)">${opt.skor[opt.saldiran].d}–${opt.skor[opt.savunan].d}</small>` : `${AD[opt.bolge]}: hızlı doğru bilen alır`)
         : opt.savunan ? `${R[opt.saldiran].ad} yayılmaya çalışıyor` : `${R[opt.saldiran].ad} boş organa yerleşmek istiyor`;
       vs = opt.savunan ? `<div class="vs">${ICON[opt.saldiran]()}<i>ile</i>${ICON[opt.savunan]()}</div>` : `<div class="vs">${ICON[opt.saldiran]()}</div>`;
     }
@@ -1070,12 +1129,12 @@ function soruTuru(opt){
       $('ready').textContent = benVar ? `${A.sure} saniyen var` : 'Gruplar cevaplıyor…';
       bitti = false; t0 = performance.now();
       if (!benVar){ const bu = Q; for (const c of Q.botlar) if (c.sure !== null) setTimeout(() => { if (Q === bu && !bitti) izIsaret(c.rol); }, c.sure * 1000 * Math.min(1, (uzaklar.length ? A.sure + 1.5 : 6) / A.sure)); }
-      const sure = benVar ? A.sure : uzaklar.length ? A.sure + 1.5 : 6;
+      const sure = uzaklar.length ? A.sure + 1.5 : benVar ? A.sure : 6;
       const tick = () => {
         const kalan = Math.max(0, 1 - (performance.now()-t0)/1000/sure);
         $('bar').style.transform = `scaleX(${kalan})`; $('bar').style.background = kalan < .25 ? '#ff5d5d' : '#ffb347';
         const sn = Math.ceil(kalan*sure);
-        if (sn !== sonSn){
+        if (sn !== sonSn && !Q.benCevap){
           if (!benVar && uzaklar.length) $('ready').textContent = `Gruplar telefonlarından cevaplıyor · ${sn} sn`;
           if (benVar){ $('ready').textContent = `${sn} saniye`;
             const acil = sn <= 3; $('ready').classList.toggle('acil', acil); document.querySelector('.timer')?.classList.toggle('acil', acil);
@@ -1090,20 +1149,35 @@ function soruTuru(opt){
   });
 }
 $('qbox').addEventListener('click', e => {
-  const o = e.target.closest('.opt'); if (o && !bitti && Q.benVar) return cevapla(+o.dataset.k);
-  if (e.target.closest('#devam')) { yayin({tip:'kapat', sNo:Q.sNo}); $('s-q').classList.add('hide'); const r = sonucCoz; sonucCoz = null; r && r(Q.sonuc); }
+  const o = e.target.closest('.opt'); if (o && !bitti && Q.benVar) return benCevapla(+o.dataset.k);
+  if (e.target.closest('#devam')) {
+    const q = Q, b = $('devam');
+    if (q.gec && !q.gec.bitti){ if (b.disabled) return; b.disabled = true; b.textContent = `Diğerleri bekleniyor… (${q.gec.kalan.size})`; b.id = 'bekleyen';
+      q.gec.bekle().then(() => { if (Q !== q) return; yayin({tip:'kapat', sNo:q.sNo}); $('s-q').classList.add('hide'); const r = sonucCoz; sonucCoz = null; r && r(q.sonuc); }); return; }
+    yayin({tip:'kapat', sNo:Q.sNo}); $('s-q').classList.add('hide'); const r = sonucCoz; sonucCoz = null; r && r(Q.sonuc);
+  }
 });
 addEventListener('keydown', e => {
   if (bitti || !Q?.benVar || $('s-q').classList.contains('hide')) return;
-  const i = '1234'.indexOf(e.key); if (i >= 0) cevapla(Q.sira[i]);
+  const i = '1234'.indexOf(e.key); if (i >= 0) benCevapla(Q.sira[i]);
 });
 
+// Bu cihazdaki oyuncunun cevabı: telefondan oynayanlar henüz cevaplamadıysa soru onlar için açık kalır
+function benCevapla(k){
+  if (bitti || Q.benCevap) return;
+  const bekle = (Q.uzaklar || []).filter(p => !Q.uzakCevap[p]);
+  if (!bekle.length) return cevapla(k);
+  Q.benCevap = {k, sure:+((performance.now()-t0)/1000).toFixed(1)};
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (+b.dataset.k === k) b.style.outline = '4px solid var(--accent)'; });
+  $('ready').textContent = 'Cevabın alındı · diğerleri bekleniyor';
+}
 function cevapla(k){
   if (bitti) return; bitti = true; cancelAnimationFrame(raf);
+  if (Q.benCevap && k === null) k = Q.benCevap.k;
   const hepsi = [...Q.botlar];
   for (const p of Q.uzaklar || []){ const c = Q.uzakCevap[p]; hepsi.push(c && c.sure <= A.sure ? {rol:p, dogru:c.k === Q.q.dogru, sure:+(+c.sure).toFixed(1)} : {rol:p, dogru:false, sure:null}); }
   if (Q.benVar){
-    const sure = k === null ? null : +((performance.now()-t0)/1000).toFixed(1);
+    const sure = Q.benCevap ? Q.benCevap.sure : k === null ? null : +((performance.now()-t0)/1000).toFixed(1);
     hepsi.unshift({rol:S.ben, dogru:k === Q.q.dogru, sure});
     Ses.efekt(k === Q.q.dogru ? 'dogru' : 'yanlis');
   }
@@ -1118,14 +1192,15 @@ function cevapla(k){
   if (Q.mod === 'duello'){
     for (const x of hepsi){ const s = Q.skor[x.rol]; if (!s) continue; const ok = x.dogru && x.sure !== null; s.d += ok ? 1 : 0; s.t += ok ? x.sure : A.sure; }
     const a = Q.saldiran, b = Q.savunan, sa = Q.skor[a], sb = Q.skor[b];
-    const bitiyor = Q.no === 3 || Math.abs(sa.d - sb.d) > 3 - Q.no;
+    const adet = Q.adet || 3, bitiyor = Q.no >= adet || Math.abs(sa.d - sb.d) > adet - Q.no;
     ikon = ICON[sa.d >= sb.d ? a : b]();
     baslik = `${R[a].ad} ${sa.d} – ${sb.d} ${R[b].ad}`;
     if (bitiyor){
       const kaz = sa.d > sb.d || (sa.d === sb.d && sa.d > 0 && sa.t < sb.t) ? a : b;
-      alt = `${R[kaz].ad}${kaz === S.ben ? ' (sen)' : ''} karşılaşmayı kazandı${sa.d === sb.d && sa.d > 0 ? ': doğru sayısı eşit, daha hızlıydı' : ''}.`;
+      alt = adet === 1 ? (sa.d || sb.d ? `${R[kaz].ad}${kaz === S.ben ? ' (sen)' : ''} ${sa.d && sb.d ? 'daha hızlı doğru bildi' : 'doğru bildi'}; organ ${kaz === a ? 'el değiştiriyor' : 'sahibinde kalıyor'}.` : 'İkisi de bilemedi; organ sahibinde kalıyor.')
+        : `${R[kaz].ad}${kaz === S.ben ? ' (sen)' : ''} karşılaşmayı kazandı${sa.d === sb.d && sa.d > 0 ? ': doğru sayısı eşit, daha hızlıydı' : ''}.`;
       ikon = ICON[kaz]();
-    } else { alt = `${Q.no}. soru bitti. Üç soruda daha çok doğru bilen kazanır, eşitlikte daha hızlı olan.`; dugme = 'Sonraki soru'; }
+    } else { alt = `${Q.no}. soru bitti. ${adet} soruda daha çok doğru bilen kazanır, eşitlikte daha hızlı olan.`; dugme = 'Sonraki soru'; }
   } else if (Q.mod === 'yerlesme' || Q.mod === 'yayilma'){
     const d = sirali.filter(x => x.dogru && x.sure !== null);
     if (!d.length){ baslik = 'Kimse doğru cevap veremedi'; alt = Q.mod === 'yayilma' ? 'Bu turda kimse yayılamadı.' : 'Yeni bir soru gelecek.'; }
@@ -1156,7 +1231,7 @@ function cevapla(k){
       alt = (kazanan ? 'Daha hızlı doğru cevap verdi.' : 'Yayılmaya çalışan grup doğru cevabı veremedi.') + ` Organa ${PUAN.koruma} puan eklendi.`;
     }
   }
-  Q.sonuc = sonuc;
+  Q.sonuc = sonuc; Q.gec = herkesBekle('s' + Q.sNo);
   // Öğretmen raporu ve "Yanlışlarım" için kayıt
   S.kayit = S.kayit || []; S.yanlis = S.yanlis || [];
   S.kayit.push({soru:Q.q.soru, konu:Q.q.konu, dogru:Q.q.secenekler[Q.q.dogru], cevaplar:hepsi.map(x => ({rol:x.rol, ok:x.dogru && x.sure !== null, sure:x.sure, insan:x.rol === S.ben || !!S.uzak?.[x.rol]}))});
@@ -1301,8 +1376,9 @@ function baglantiHatasi(neden, tekrar){
 }
 
 /* --- Tahta --- */
-$('b-oda').onclick = () => { Ses.baslat(); Ag.mod = 'tahta-kur'; $('b-kur').textContent = 'Oda aç'; kurulumEkrani(); };
-$('b-start').addEventListener('click', () => { Ag.mod = null; $('b-kur').textContent = 'Rolleri seç'; }, true);
+$('b-oda').onclick = () => { Ses.baslat(); Ag.mod = 'tahta-kur'; Ag.arkadas = false; $('b-kur').textContent = 'Oda aç'; kurulumEkrani(); };
+$('b-arkadas').onclick = () => { Ses.baslat(); Ag.mod = 'tahta-kur'; Ag.arkadas = true; Ag.benRol = null; $('b-kur').textContent = 'Oda aç'; kurulumEkrani(); };
+$('b-start').addEventListener('click', () => { Ag.mod = null; Ag.arkadas = false; $('b-kur').textContent = 'Rolleri seç'; }, true);
 async function odaAc(){
   const h = await sunucuHazir(); if (h !== true) return baglantiHatasi(h, odaAc);
   try {
@@ -1313,13 +1389,13 @@ async function odaAc(){
   } catch { baglantiHatasi(navigator.onLine === false ? 'internet' : 'oda', odaAc); }
 }
 const alertYok = m => { $('banner').innerHTML = `<div><small>Bağlantı</small><h2>Sorun var</h2><p>${esc(m)}</p><button class="go" id="b-ok">Tamam</button></div>`; $('banner').classList.remove('hide'); $('b-ok').onclick = () => $('banner').classList.add('hide'); };
-const doluRoller = () => Object.values(Ag.oyuncular).map(o => o.rol);
+const doluRoller = () => [...Object.values(Ag.oyuncular).map(o => o.rol), ...(Ag.arkadas && Ag.benRol ? [Ag.benRol] : [])];
 function lobiYay(kime){ yayin({tip:'lobi', dolu:doluRoller(), grup:A.grup}, kime); }
 function lobiCiz(){
   $('l-kod').textContent = Ag.kod;
   if (Ag.bulut){
     const web = Ag.api || location.origin;
-    $('l-adres').innerHTML = `Gruplar Vücut Yarışı uygulamasında “Odaya katıl”a basıp bu kodu girsin.<small style="color:var(--soft)">Uygulaması olmayan tarayıcıdan açabilir: ${esc(web)}</small>`;
+    $('l-adres').innerHTML = `${Ag.arkadas ? 'Arkadaşların' : 'Gruplar'} Vücut Yarışı uygulamasında “Odaya katıl”a basıp bu kodu girsin.<small style="color:var(--soft)">Uygulaması olmayan tarayıcıdan açabilir: ${esc(web)}</small>`;
   } else {
     const ana = Ag.adresler.find(a => /\/\/(192\.168|10\.|172\.)/.test(a)) || Ag.adresler[0] || location.origin;
     $('l-adres').innerHTML = `Telefonda açılacak adres:<b>${esc(ana)}</b>${Ag.adresler.length > 1 ? `<small style="color:var(--soft)">Diğer: ${Ag.adresler.filter(a => a !== ana).map(esc).join(', ')}</small>` : ''}`;
@@ -1327,17 +1403,26 @@ function lobiCiz(){
   const katilAdresi = (Ag.bulut ? (Ag.api || location.origin) : (Ag.adresler.find(a => /\/\/(192\.168|10\.|172\.)/.test(a)) || Ag.adresler[0] || location.origin)) + '/?oda=' + Ag.kod;
   try { $('l-qr').innerHTML = qrSvg(katilAdresi) + '<span>Telefon kamerasıyla okut, doğrudan katıl</span>'; } catch { $('l-qr').innerHTML = ''; }
   const insanlar = Object.values(Ag.oyuncular);
-  const satirlar = insanlar.map(o => `<div class="ky">${ICON[o.rol]()}<div>${R[o.rol].ad}<small>${esc(o.ad || 'Grup')} · telefondan</small></div></div>`);
-  for (let i = insanlar.length; i < A.grup; i++) satirlar.push(`<div class="ky bos"><div>Boş yer<small>Kimse katılmazsa bilgisayar oynar</small></div></div>`);
+  $('l-benrol').classList.toggle('hide', !Ag.arkadas);
+  if (Ag.arkadas){
+    const tel = insanlar.map(o => o.rol);
+    $('l-rgrid').innerHTML = ROLLER.map(r => `<button class="rcard" data-r="${r.id}" style="border-color:${r.hex}" ${tel.includes(r.id) ? 'disabled' : ''} aria-pressed="${Ag.benRol === r.id}">${ICON[r.id]()}<b>${r.ad}</b><span>${tel.includes(r.id) ? 'Arkadaşın seçti' : Ag.benRol === r.id ? 'Senin rolün' : r.bilgi}</span></button>`).join('');
+  }
+  const satirlar = [...(Ag.arkadas && Ag.benRol ? [`<div class="ky">${ICON[Ag.benRol]()}<div>${R[Ag.benRol].ad}<small>Sen · bu cihaz</small></div></div>`] : []),
+    ...insanlar.map(o => `<div class="ky">${ICON[o.rol]()}<div>${R[o.rol].ad}<small>${esc(o.ad || 'Grup')} · telefondan</small></div></div>`)];
+  for (let i = satirlar.length; i < A.grup; i++) satirlar.push(`<div class="ky bos"><div>Boş yer<small>Kimse katılmazsa bilgisayar oynar</small></div></div>`);
   $('l-liste').innerHTML = satirlar.join('');
   $('l-not').textContent = `${A.grup} grup · ${A.sinif.map(s => s + '.').join(', ')} sınıf · soru başına ${A.sure} sn`;
 }
+$('l-rgrid').onclick = e => { const c = e.target.closest('.rcard:not([disabled])'); if (!c) return; Ag.benRol = c.dataset.r; lobiCiz(); lobiYay(); };
 $('b-baslat').onclick = () => {
   if (Ag.mod !== 'tahta') return;
+  if (Ag.arkadas && !Ag.benRol) return alertYok('Önce kendi rolünü seç.');
   const insan = Object.entries(Ag.oyuncular);
-  S = yeni(); S.ben = null; S.uzak = {};
+  A.arkadas = !!Ag.arkadas;
+  S = yeni(); S.ben = Ag.arkadas ? Ag.benRol : null; S.uzak = {};
   for (const [kim, o] of insan) S.uzak[o.rol] = kim;
-  const roller = insan.map(([, o]) => o.rol);
+  const roller = [...insan.map(([, o]) => o.rol), ...(S.ben ? [S.ben] : [])];
   const kalan = ROLLER.map(r => r.id).filter(id => !roller.includes(id));
   const sira = kalan.includes('savunma') ? ['savunma', ...shuffle(kalan.filter(id => id !== 'savunma'))] : shuffle(kalan);
   S.oyuncular = shuffle([...roller, ...sira.slice(0, Math.max(0, A.grup - roller.length))]).slice(0, Math.max(A.grup, roller.length));
@@ -1366,7 +1451,9 @@ function tahtaIsle(m){
     }
     return lobiYay(m.kim);
   }
+  if (m.tip === 'gec') return gecGeldi(m.kim, m.k);
   if (m.tip === 'ayrildi'){
+    if (gecBekle){ gecBekle.kalan.delete(m.kim); if (!gecBekle.kalan.size) gecBekle.bit(); }
     const o = Ag.oyuncular[m.kim]; if (!o) return;
     delete Ag.oyuncular[m.kim]; Ag.eski = Ag.eski || {}; Ag.eski[m.kim] = o;
     if (S?.uzak && S.uzak[o.rol] === m.kim){ delete S.uzak[o.rol]; durum(o.rol, `${R[o.rol].ad} grubunun bağlantısı koptu`, 'Grup geri dönene kadar bilgisayar oynuyor.'); }
@@ -1384,7 +1471,7 @@ function tahtaIsle(m){
   }
   if (m.tip === 'cevap' && kimRol && Q && !bitti && Q.uzaklar?.includes(kimRol) && !Q.uzakCevap[kimRol]){
     Q.uzakCevap[kimRol] = {k:+m.k, sure:Math.max(0, +m.sure || 0)}; izIsaret(kimRol);
-    if (Q.uzaklar.every(p => Q.uzakCevap[p]) && !Q.benVar) cevapla(null);
+    if (Q.uzaklar.every(p => Q.uzakCevap[p]) && (!Q.benVar || Q.benCevap)) cevapla(null);
     return;
   }
   if (m.tip === 'secim' && kimRol) uzakSecimler[kimRol]?.(m.id);
@@ -1452,7 +1539,7 @@ function oyuncuIsle(m){
     case 'hasar': if (S) hasar(m.id, m.p); break;
     case 'koru': if (S) koru(m.id, m.p); break;
     case 'durum': if (S) $('status').innerHTML = `${m.p ? ICON[m.p]() : ''}<div><b>${m.p === S.ben && /seçiyor|hedefini/.test(m.baslik) ? 'Hedefini seç' : m.baslik}</b><span>${m.alt}</span></div>`; break;
-    case 'duyuru': duyuruGoster(m.ust, m.baslik, m.metin, m.ek); break;
+    case 'duyuru': duyuruGoster(m.ust, m.baslik, m.metin, m.ek, m.k); break;
     case 'duyuruKapat': $('banner').classList.add('hide'); break;
     case 'bildir': if (S) bildir(m.p, m.p === S.ben ? 'Sıra sende!' : m.yazi); break;
     case 'ok': okCiz(m.a, m.b, m.renk); break;
@@ -1513,7 +1600,9 @@ function oyuncuSonuc(m){
   if (oSoru.katil) Ses.efekt(oSoru.secti === m.dogru ? 'dogru' : 'yanlis');
   if (oSoru.katil && oSoru.secti !== m.dogru) oYanlis.push({soru:oSoru.q.soru, konu:oSoru.q.konu, secti:oSoru.secti === null ? null : oSoru.q.secenekler[oSoru.secti], dogru:oSoru.q.secenekler[m.dogru], aciklama:m.aciklama || ''});
   $('ready').textContent = '';
-  $('sonuc').innerHTML = `<div class="res">${m.html}<p class="bekleyazi">Öğretmen ekranında “Haritada gör” denince harita açılacak.</p></div>`;
+  const arkadas = A.arkadas;
+  $('sonuc').innerHTML = `<div class="res">${m.html}${arkadas ? '<button class="go" id="o-gec">Devam</button>' : '<p class="bekleyazi">Öğretmen ekranında “Haritada gör” denince harita açılacak.</p>'}</div>`;
+  if (arkadas){ const k = 's' + oSoru.sNo; $('o-gec').onclick = () => { tahtaya({tip:'gec', k}); $('o-gec').outerHTML = '<p class="bekleyazi">Diğerleri bekleniyor…</p>'; }; }
   $('sonuc').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
@@ -1779,7 +1868,6 @@ function oyunRekoru(kazandi){
 }
 
 /* ---------- Seri modu: tek kişi, bota karşı ---------- */
-const SERI_UCLAR = ['sagayak','solayak','sagel','solel'];
 function seriEkrani(){
   $('seri-grid').innerHTML = ROLLER.map(r => `<button class="rcard" data-r="${r.id}" style="border-color:${r.hex}">${ICON[r.id]()}<b>${r.ad}</b><span>${r.id === 'savunma' ? 'Savunan ol: bütün vücut senin, bota karşı organlarını koru.' : 'Saldıran ol: bir uçtan gir, vücudu bota karşı organ organ al.'}</span></button>`).join('');
   $('seri-ozet').innerHTML = `Sorular: <b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>${A.konu?.length ? ` (${A.konu.map(esc).join(', ')})` : ''}, ${{kolay:'kolay',orta:'orta',zor:'zor',karisik:'karışık'}[A.zorluk]} · soru başına ${A.sure} sn<span class="uyar" style="color:var(--soft)">Bunları “Tek cihazda oyna” ekranındaki ayarlar belirler.</span>`;
@@ -1810,7 +1898,7 @@ async function seriDongu(){
     else { durum(S.bot, `${R[S.bot].ad} hedef seçiyor…`, `Serin: ${S.seri}`); await wait(900); id = rnd(h); }
     const src = kaynak(sal, id);
     okCiz(src, M[id], R[sal].hex); await wait(600); okSil();
-    const {kazanan, skor} = await duello(sal, sav, id);
+    const {kazanan, skor} = await duello(sal, sav, id, 3);
     S.dogru += skor[S.ben].d;
     const sk = `${skor[S.ben].d}–${skor[S.bot].d}`;
     if (kazanan !== S.ben){
