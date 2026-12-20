@@ -1,0 +1,49 @@
+# Vücut Yarışı · Yapılacaklar listesi
+
+Sıra, yapılacağı sırayı gösterir. Play Store en sona bırakıldı.
+
+## 1. Öğretmenin soru eklemesi
+- Öğretmen soruyu kendisi yazar: soru kökü, 1. şık (doğru cevap), 2., 3. ve 4. şık (yanlışlar), isterse açıklama.
+- Oyun şıkların yerini her soruşta karıştırır; doğru cevap hep aynı yerde çıkmaz.
+- Sınıf, zorluk ve konu seçilir; soru o öğretmenin cihazındaki soru bankasına eklenir (Gemini sorularıyla aynı yere).
+
+## 2. Soruları şifreli paylaşma
+- Öğretmen kendi sorularını (elle yazdığı ve Gemini ile ürettiği) bir şifreyle paketleyip dışa aktarır.
+- Başka cihaz ya da meslektaş, aynı şifreyi girerek soruları içe aktarır.
+- Şifre bilinmeden sorular okunamaz.
+
+## 3. Günlük soru sistemi
+- Her gün herkese aynı soru seti gelir (örneğin günün 10 sorusu).
+- Herkes günde bir kez çözer; puan doğruluk ve hıza göre hesaplanır.
+- Dereceli modun temeli budur; sorular sunucudan gelir, cevaplar sunucuda puanlanır.
+
+## 4. Dereceli mod
+- Günlük sorulardan alınan puanlarla sıralama.
+- İlk 10 gösterilir (günlük ve haftalık).
+- Oyuncu adı ya da takma adla katılır; hile olmaması için puan sunucuda hesaplanır.
+- Bunun için sunucuya kalıcı bir veri deposu eklenmesi gerekir (şu an odalar yalnızca bellekte tutuluyor).
+
+## 5. Ses ve titreşim ayarı
+- Müzik, ses efektleri ve titreşim ayrı ayrı açılıp kapatılabilir.
+- Seçim cihazda hatırlanır.
+
+## 6. Bağlantı göstergesi
+- Telefonun bağlantısı zayıflar ya da koparsa ekranda küçük bir uyarı çıkar.
+- Bağlantı geri gelince uyarı kendiliğinden kalkar; öğrenci cevabının gidip gitmediğini bilir.
+
+## 7. Oyunu duraklatma (yalnızca öğretmen modu)
+- Öğretmen tahtadan **Duraklat** der; süre durur, telefonlarda "Öğretmen oyunu durdurdu" yazar.
+- **Devam** deyince kaldığı yerden sürer.
+
+## 8. Öğretmen hesabı
+- Öğretmen giriş yapar; soru bankası, geçmiş oyunların raporları ve sınıfları hesabında saklanır.
+- Cihaz değişse de kaybolmaz. 2. ve 4. maddelerdeki sunucu altyapısının üzerine kurulur.
+
+## 9. Play Store (en son)
+- Gizlilik politikası sayfası.
+- İmzalı `.aab` (imza anahtarı GitHub Secrets'a eklenir).
+- Mağaza simgesi, ekran görüntüleri, açıklama metni.
+- Yazı tipini uygulamanın içine koymak (internet yokken de aynı görünsün).
+
+## Vazgeçilenler
+- İpucu hakkı ("iki yanlışı ele"): eklenmeyecek.
