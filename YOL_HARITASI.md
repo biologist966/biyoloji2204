@@ -1,7 +1,7 @@
 # Vücut Yarışı · Yapılacaklar listesi
 
 
-## 1. Öğretmenin soru eklemesi
+## 1. Öğretmenin soru eklemesi ✓ (sürüm 0.19)
 - Öğretmen soruyu kendisi yazar: soru kökü, 1. şık (doğru cevap), 2., 3. ve 4. şık (yanlışlar), isterse açıklama.
 - Oyun şıkların yerini her soruşta karıştırır; doğru cevap hep aynı yerde çıkmaz.
 - Sınıf, zorluk ve konu seçilir; soru o öğretmenin cihazındaki soru bankasına eklenir (Gemini sorularıyla aynı yere).
@@ -26,11 +26,11 @@
 - Öğretmen giriş yapar; soru bankası, geçmiş oyunların raporları ve sınıfları hesabında saklanır.
 - Cihaz değişse de kaybolmaz. 3. ve 4. maddelerdeki sunucu altyapısının üzerine kurulur.
 
-## 6. Ses ve titreşim ayarı
-- Müzik, ses efektleri ve titreşim ayrı ayrı açılıp kapatılabilir.
+## 6. Ses ve titreşim ayarı ✓ (sürüm 0.19)
+- Müzik, ses efektleri ve titreşim ayrı ayrı açılıp kapatılabilir; müzik sesi kaydırıcıyla kısılabilir.
 - Seçim cihazda hatırlanır.
 
-## 7. Bağlantı göstergesi
+## 7. Bağlantı göstergesi ✓ (sürüm 0.19)
 - Telefonun bağlantısı zayıflar ya da koparsa ekranda küçük bir uyarı çıkar.
 - Bağlantı geri gelince uyarı kendiliğinden kalkar; öğrenci cevabının gidip gitmediğini bilir.
 

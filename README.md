@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** sürüm 0.18 (yayın öncesi). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
+**Durum:** sürüm 0.19 (yayın öncesi). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
 
 ## Birlikte oynamak (farklı yerlerden, internet üzerinden)
 
@@ -46,6 +46,11 @@ Duyurularda ve soru sonuçlarında herkes **Tamam/Devam** deyince oyun ilerler; 
 24 bölge: beyin, ağız ve boğaz, sağ ve sol kol, sağ ve sol ön kol ve el, sağ ve sol akciğer, kalp, karaciğer, mide, dalak, pankreas, sağ ve sol böbrek, ince bağırsak, kalın bağırsak, idrar kesesi, sağ ve sol uyluk, sağ ve sol baldır, sağ ve sol ayak.
 Roller: Virüs (kırmızı), Bakteri (sarı), Mantar (yeşil), Savunma Hücreleri (mavi, antikor).
 
+## Ses ve bağlantı
+
+- Sağ üstteki **Ses** düğmesi: müzik, müzik sesi, ses efektleri ve titreşim ayrı ayrı ayarlanır; seçim cihazda hatırlanır.
+- Odada oynarken bağlantı zayıflar ya da koparsa ekranın altında uyarı çıkar; bağlantı geri gelince kalkar. Telefonun cevabı gidemezse birkaç kez tekrar gönderilir.
+
 ## Seri modu (tek kişi, bota karşı)
 
 Ana ekranda **Seri modu**. Saldıran (Virüs, Bakteri, Mantar) ya da savunan (Savunma Hücreleri) olursun.
@@ -67,6 +72,7 @@ Yapay zekâ hata yapabilir: soruları oyuna eklemeden önce mutlaka okuyun.
 
 ## Öğretmen için
 
+- **Soru ekle:** Ana ekranda **Öğretmen araçları → Soru ekle**. Soru kökü, 1. şık (doğru cevap) ve üç yanlış şık yazılır; oyun şıkları her soruşta karıştırır. Eklenen sorular düzenlenip silinebilir ve o cihazda saklanır.
 - **Konu seçimi:** Oyunu kurarken bir ya da birkaç konu seçilirse yalnızca o konulardan soru gelir.
 - **QR kodla katılma:** Bekleme odasında oda kodunun yanında QR kod çıkar; telefon kamerasıyla okutan öğrenci kod yazmadan katılır.
 - **Kopan grubun geri dönmesi:** Bağlantısı kopan ya da uygulamayı kapatan grup, telefonunda **Oyuna geri dön** deyince kendi rolüne döner (4 saat içinde). O arada grubu bilgisayar oynar.
