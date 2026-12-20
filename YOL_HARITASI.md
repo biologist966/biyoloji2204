@@ -1,6 +1,5 @@
 # Vücut Yarışı · Yapılacaklar listesi
 
-Sıra, yapılacağı sırayı gösterir. Play Store en sona bırakıldı.
 
 ## 1. Öğretmenin soru eklemesi
 - Öğretmen soruyu kendisi yazar: soru kökü, 1. şık (doğru cevap), 2., 3. ve 4. şık (yanlışlar), isterse açıklama.
@@ -23,23 +22,23 @@ Sıra, yapılacağı sırayı gösterir. Play Store en sona bırakıldı.
 - Oyuncu adı ya da takma adla katılır; hile olmaması için puan sunucuda hesaplanır.
 - Bunun için sunucuya kalıcı bir veri deposu eklenmesi gerekir (şu an odalar yalnızca bellekte tutuluyor).
 
-## 5. Ses ve titreşim ayarı
+## 5. Öğretmen hesabı
+- Öğretmen giriş yapar; soru bankası, geçmiş oyunların raporları ve sınıfları hesabında saklanır.
+- Cihaz değişse de kaybolmaz. 3. ve 4. maddelerdeki sunucu altyapısının üzerine kurulur.
+
+## 6. Ses ve titreşim ayarı
 - Müzik, ses efektleri ve titreşim ayrı ayrı açılıp kapatılabilir.
 - Seçim cihazda hatırlanır.
 
-## 6. Bağlantı göstergesi
+## 7. Bağlantı göstergesi
 - Telefonun bağlantısı zayıflar ya da koparsa ekranda küçük bir uyarı çıkar.
 - Bağlantı geri gelince uyarı kendiliğinden kalkar; öğrenci cevabının gidip gitmediğini bilir.
 
-## 7. Oyunu duraklatma (yalnızca öğretmen modu)
+## 8. Oyunu duraklatma (yalnızca öğretmen modu)
 - Öğretmen tahtadan **Duraklat** der; süre durur, telefonlarda "Öğretmen oyunu durdurdu" yazar.
 - **Devam** deyince kaldığı yerden sürer.
 
-## 8. Öğretmen hesabı
-- Öğretmen giriş yapar; soru bankası, geçmiş oyunların raporları ve sınıfları hesabında saklanır.
-- Cihaz değişse de kaybolmaz. 2. ve 4. maddelerdeki sunucu altyapısının üzerine kurulur.
-
-## 9. Play Store (en son)
+## 9. Play Store
 - Gizlilik politikası sayfası.
 - İmzalı `.aab` (imza anahtarı GitHub Secrets'a eklenir).
 - Mağaza simgesi, ekran görüntüleri, açıklama metni.
