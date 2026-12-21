@@ -7,9 +7,16 @@
 - Sınıf, zorluk ve konu seçilir; soru o öğretmenin cihazındaki soru bankasına eklenir (Gemini sorularıyla aynı yere).
 
 ## 2. Soruları şifreli paylaşma
-- Öğretmen kendi sorularını (elle yazdığı ve Gemini ile ürettiği) bir şifreyle paketleyip dışa aktarır.
-- Başka cihaz ya da meslektaş, aynı şifreyi girerek soruları içe aktarır.
-- Şifre bilinmeden sorular okunamaz.
+- Öğretmen kendi sorularını (elle yazdığı ve Gemini ile ürettiği) seçer, pakete ad verir, şifre belirler.
+- Paket iki şekilde paylaşılır: dosya (`.vyq`) ya da kopyalanıp mesaja yapıştırılan şifreli metin.
+- İçe aktaran: dosyayı seçer ya da metni yapıştırır, şifreyi girer; önce önizleme (ad, soru sayısı, sınıflar, konular), sonra onay. Zaten olan sorular atlanır.
+- İçe aktarılan paketler ayrı listelenir, tek düğmeyle silinebilir.
+- Şifreleme cihazda yapılır (AES-256-GCM, şifreden anahtar PBKDF2 ile, yavaş); sorular sunucuya gitmez. Paket adı da şifreli. Gemini anahtarı pakete girmez.
+- Şifre en az 6 karakter; unutulursa açılamaz (ekranda yazılacak). Yanlış şifre ya da bozuk dosyada "Şifre yanlış ya da dosya bozuk".
+- Sınır: şifreyi bilen soruları yeniden paylaşabilir.
+- Yapım sırası: (1) şifreleme + metin olarak paylaşma, (2) dosya olarak paylaşma (Android'de dosya seçme/kaydetme için uygulamaya küçük ekleme), (3) paket listesi ve silme, (4) denemeler.
+- Paket biçimi sürümlü olacak; öğretmen hesabı gelince hesaptan hesaba kodla paylaşmaya genişletilebilir.
+- Karar bekleyenler: içe aktarılan sorular düzenlenebilsin mi (öneri: evet, kendi kopyası); gönderenin adı pakette yazsın mı (öneri: isteğe bağlı).
 
 ## 3. Günlük soru sistemi
 - Her gün herkese aynı soru seti gelir (örneğin günün 10 sorusu).
