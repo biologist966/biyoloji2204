@@ -37,6 +37,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </head>
 <body>
 <button class="snd" id="snd" aria-pressed="true" aria-label="Müzik ve sesler"></button>
+<button class="snd durakbtn hide" id="b-durak" aria-label="Oyunu duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="#4a2c1f" stroke-width="3.2" stroke-linecap="round"/></svg>Duraklat</button>
 <div class="app">
 
 <style>
@@ -202,6 +203,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <style>
 .top{display:flex;align-items:center;gap:8px;padding:8px 128px 8px 12px;background:var(--bg2);position:sticky;top:0;z-index:2;min-height:60px}
 .phase{font-size:21px;line-height:1.05;white-space:nowrap}
+.durakbtn{right:calc(max(10px,calc(50% - 230px)) + 92px);z-index:12}
+body.durakvar .top{padding-right:236px}
+.durakekran{position:fixed;inset:0;z-index:20;background:#4a2c1fcc;display:grid;place-items:center;padding:20px;color:#fff;text-align:center}
+.durakekran div{background:var(--bg);color:var(--ink);border-radius:24px;padding:24px 22px;max-width:360px;display:grid;gap:12px;box-shadow:0 10px 30px #0005}
+.durakekran h2{font-size:34px;color:var(--accent)}
+.durakekran p{margin:0;font-size:19px}
 .menu{width:44px;height:44px;min-height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:0;flex:none;box-shadow:0 2px 0 var(--line)}
 .menu svg{width:22px;height:22px}
 .chip.bump{animation:bump .6s}
@@ -499,7 +506,19 @@ const osOku = () => { try { return JSON.parse(localStorage.getItem('vs-osorular'
 let SORULAR = [...HAZIR, ...osOku(), ...(yzAcik() ? yzOku() : [])];
 const havuzYenile = () => { SORULAR = [...HAZIR, ...osOku(), ...(yzAcik() ? yzOku() : [])]; };
 const BEDEN = JSON.parse($('beden').textContent);
-const wait = ms => new Promise(r => setTimeout(r, ms));
+// Duraklatma (öğretmen modu): oyun akışı ve soru süreleri duraklamada bekler
+const Durak = {acik:false, bas:0, bekleyen:[]};
+const durakBekle = () => Durak.acik ? new Promise(r => Durak.bekleyen.push(r)) : Promise.resolve();
+const wait = ms => new Promise(r => setTimeout(r, ms)).then(durakBekle);
+function durakAyarla(acik){
+  if (acik === Durak.acik) return;
+  Durak.acik = acik;
+  if (acik){ Durak.bas = performance.now(); return; }
+  const gecen = performance.now() - Durak.bas;
+  if (typeof t0 === 'number') t0 += gecen;                 // tahtadaki soru süresi
+  if (typeof oSoru !== 'undefined' && oSoru?.t0) oSoru.t0 += gecen;   // telefondaki soru süresi
+  const b = Durak.bekleyen.splice(0); b.forEach(r => r());
+}
 const rnd = a => a[Math.floor(Math.random()*a.length)];
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -781,6 +800,9 @@ $('rgrid').onclick = async e => {
 };
 async function oyunuBaslat(){
   if (Ag.mod !== 'tahta') A.arkadas = false;
+  durakAyarla(false); durakEkrani(false);
+  const durakVar = Ag.mod === 'tahta' && !A.arkadas; // duraklatma yalnızca öğretmen odasında
+  $('b-durak').classList.toggle('hide', !durakVar); document.body.classList.toggle('durakvar', durakVar);
   const uclar = shuffle(UCLAR[S.oyuncular.length]);
   S.oyuncular.forEach((p, i) => S.odak[p] = {bolge:uclar[i], can:A.kule});
   S.faz = 'yerlesme';
@@ -1104,6 +1126,23 @@ async function sonucUygula(s){
   else if (tur === 'koru') await koru(bolge, savunan);
 }
 
+/* ---------- Duraklatma (yalnızca öğretmen modu) ---------- */
+function durakEkrani(acik, ogretmen){
+  $('durakekran')?.remove();
+  if (!acik) return;
+  document.body.insertAdjacentHTML('beforeend', `<div class="durakekran" id="durakekran" role="dialog" aria-modal="true" aria-label="Oyun duraklatıldı"><div>
+    <h2>Oyun duraklatıldı</h2>
+    <p>${ogretmen ? 'Süreler durdu. Hazır olunca devam et.' : 'Öğretmen oyunu kısa bir süre durdurdu. Süren işlemiyor; öğretmen devam deyince kaldığın yerden sürecek.'}</p>
+    ${ogretmen ? '<button class="big" id="b-devamet">Devam et</button>' : ''}</div></div>`);
+  if (ogretmen) $('b-devamet').onclick = () => durakla(false);
+}
+function durakla(acik){
+  durakAyarla(acik); durakEkrani(acik, true); yayin({tip:'durak', acik});
+  if (acik) Ses.efekt('tik');
+}
+$('b-durak').onclick = () => durakla(true);
+document.addEventListener('keydown', e => { if (e.key === ' ' && !$('b-durak').classList.contains('hide') && !['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){ e.preventDefault(); durakla(!Durak.acik); } });
+
 /* ---------- Karşılaşma: 3 soru, çok doğru bilen kazanır; eşitlikte toplam süresi az olan ---------- */
 async function duello(sal, sav, id, adet = A.savunma ? 3 : 1){
   const skor = {[sal]:{d:0, t:0}, [sav]:{d:0, t:0}};
@@ -1180,7 +1219,8 @@ function soruTuru(opt){
       <div id="sonuc"></div>`;
     $('s-q').classList.remove('hide'); $('s-q').scrollTop = 0;
     // Okuma süresi bitince seçenekler açılır ve süre başlar
-    setTimeout(() => {
+    setTimeout(async () => {
+      await durakBekle();
       $('opts').classList.remove('wait');
       if (benVar) document.querySelectorAll('.opt').forEach(b => b.disabled = false);
       $('ready').textContent = benVar ? `${A.sure} saniyen var` : 'Gruplar cevaplıyor…';
@@ -1188,6 +1228,7 @@ function soruTuru(opt){
       if (!benVar){ const bu = Q; for (const c of Q.botlar) if (c.sure !== null) setTimeout(() => { if (Q === bu && !bitti) izIsaret(c.rol); }, c.sure * 1000 * Math.min(1, (uzaklar.length ? A.sure + 1.5 : 6) / A.sure)); }
       const sure = uzaklar.length ? A.sure + 1.5 : benVar ? A.sure : 6;
       const tick = () => {
+        if (Durak.acik){ raf = requestAnimationFrame(tick); return; }
         const kalan = Math.max(0, 1 - (performance.now()-t0)/1000/sure);
         $('bar').style.transform = `scaleX(${kalan})`; $('bar').style.background = kalan < .25 ? '#ff5d5d' : '#ffb347';
         const sn = Math.ceil(kalan*sure);
@@ -1523,7 +1564,9 @@ let uzakSecimler = {};
 function uzakSec(p, secenekler){
   return new Promise(res => {
     const bit = id => { clearTimeout(z); delete uzakSecimler[p]; res(id); };
-    const z = setTimeout(() => { if (S.uzak?.[p]) yayin({tip:'sure'}, S.uzak[p]); bit(rnd(secenekler)); }, 30000);
+    let kalan = 30000, z;
+    const kur = () => { const bas = Date.now(); z = setTimeout(async () => { if (Durak.acik){ kalan -= Date.now() - bas; await durakBekle(); return kur(); } if (S.uzak?.[p]) yayin({tip:'sure'}, S.uzak[p]); bit(rnd(secenekler)); }, Math.max(1000, kalan)); };
+    kur();
     uzakSecimler[p] = id => secenekler.includes(id) && bit(id);
     yayin({tip:'sec', secenekler}, S.uzak[p]);
   });
@@ -1615,6 +1658,7 @@ let haritaBekliyor = false, oYanlis = [];
 function oyuncuIsle(m){
   switch (m.tip){
     case 'toplu': for (const x of m.liste || []) oyuncuIsle(x); break;
+    case 'durak': durakAyarla(!!m.acik); durakEkrani(!!m.acik, false); break;
     case 'lobi': if (!S) rolKartlari(m.dolu, m.grup); break;
     case 'kabul': oturumYaz(m.rol); Ag.benim = m.rol; $('k-rol').classList.add('hide'); $('k-ikon').innerHTML = ICON[m.rol](); $('k-bekle').classList.remove('hide'); Ses.efekt('dogru'); break;
     case 'red': $('k-hata').textContent = m.neden; break;
@@ -1655,13 +1699,15 @@ function oyuncuSoru(m){
     ${katil ? '' : izlePaneli(m.katilan, false)}
     <div id="sonuc"></div>`;
   $('s-q').classList.remove('hide'); $('s-q').scrollTop = 0;
-  setTimeout(() => {
+  setTimeout(async () => {
+    await durakBekle();
     if (oSoru !== m && oSoru?.q !== m.q) return;
     $('opts').classList.remove('wait');
     if (katil) document.querySelectorAll('.opt').forEach(b => b.disabled = false);
     oSoru.bitti = false; oSoru.t0 = performance.now();
     const tick = () => {
       if (!oSoru || oSoru.bitti) return;
+      if (Durak.acik) return requestAnimationFrame(tick);
       const kalan = Math.max(0, 1 - (performance.now() - oSoru.t0) / 1000 / m.sure);
       $('bar').style.transform = `scaleX(${kalan})`; $('bar').style.background = kalan < .25 ? '#ff5d5d' : '#ffb347';
       const sn = Math.ceil(kalan * m.sure);
@@ -2102,6 +2148,8 @@ function konfeti(ana){
   document.body.append(k); setTimeout(() => k.remove(), 6000);
 }
 function son(){
+  if (Durak.acik){ durakAyarla(false); durakEkrani(false); }
+  $('b-durak').classList.add('hide'); document.body.classList.remove('durakvar');
   const say = p => bolgeleri(p).length;
   const sira = [...S.oyuncular].sort((a,b) => puan(b) - puan(a));
   const ilk = sira.filter(p => puan(p) === puan(sira[0]));

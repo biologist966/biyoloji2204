@@ -41,7 +41,7 @@
 - Telefonun bağlantısı zayıflar ya da koparsa ekranda küçük bir uyarı çıkar.
 - Bağlantı geri gelince uyarı kendiliğinden kalkar; öğrenci cevabının gidip gitmediğini bilir.
 
-## 8. Oyunu duraklatma (yalnızca öğretmen modu)
+## 8. Oyunu duraklatma (yalnızca öğretmen modu) ✓ (sürüm 0.20)
 - Öğretmen tahtadan **Duraklat** der; süre durur, telefonlarda "Öğretmen oyunu durdurdu" yazar.
 - **Devam** deyince kaldığı yerden sürer.
 

@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** sürüm 0.19 (yayın öncesi). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
+**Durum:** sürüm 0.20 (yayın öncesi). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
 
 ## Birlikte oynamak (farklı yerlerden, internet üzerinden)
 
@@ -72,6 +72,7 @@ Yapay zekâ hata yapabilir: soruları oyuna eklemeden önce mutlaka okuyun.
 
 ## Öğretmen için
 
+- **Duraklatma:** Öğretmen odasında oyun sırasında sağ üstte **Duraklat** düğmesi (ya da boşluk tuşu). Süreler durur, telefonlarda "Öğretmen oyunu durdurdu" yazar; **Devam et** deyince kaldığı yerden sürer. Arkadaşla oynarken yoktur.
 - **Soru ekle:** Ana ekranda **Öğretmen araçları → Soru ekle**. Soru kökü, 1. şık (doğru cevap) ve üç yanlış şık yazılır; oyun şıkları her soruşta karıştırır. Eklenen sorular düzenlenip silinebilir ve o cihazda saklanır.
 - **Konu seçimi:** Oyunu kurarken bir ya da birkaç konu seçilirse yalnızca o konulardan soru gelir.
 - **QR kodla katılma:** Bekleme odasında oda kodunun yanında QR kod çıkar; telefon kamerasıyla okutan öğrenci kod yazmadan katılır.
