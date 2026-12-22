@@ -61,7 +61,7 @@ KOLSOL = "M0 90 L146 126 L124 190 L118 268 L0 268 Z"          # üst kol
 ELSOL = "M0 268 L118 268 L116 300 L110 440 L0 440 Z"          # ön kol ve el
 KALP = "M193 212 C186 202 172 206 174 222 C176 236 190 246 198 252 C206 244 218 232 216 220 C214 206 200 202 193 212 Z"
 INCE = "M150 350 H210 Q216 350 216 356 V382 Q216 388 210 388 H150 Q144 388 144 382 V356 Q144 350 150 350 Z"
-# 24 bölgeli düzen
+# Ayrıntılı (24 parçalı) alanlar: 12 bölgeli düzen bunlardan birleştirilerek kurulur (oyunda 24 bölge seçeneği kaldırıldı)
 ALAN24 = {
  'beyin': "M120 0 H240 V64 H120 Z",
  'agiz':  "M120 64 H240 V132 L214 128 L146 128 L120 132 Z",
@@ -236,5 +236,5 @@ if __name__ == '__main__':
 <g clip-path="url(#cBody)">{ORGAN}</g>
 </svg>'''
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'vucut_onizleme.svg'),'w',encoding='utf-8').write(svg)
-    json.dump(dict(DEFS=DEFS, GOVDE_SVG=govde_svg(), ORGAN=ORGAN, GOVDE=GOVDE, BAS=BAS, D12=dict(ALAN=ALAN12, MERKEZ=MERKEZ12), D24=dict(ALAN=ALAN24, MERKEZ=MERKEZ24)), open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'vucut.json'),'w',encoding='utf-8'), ensure_ascii=False)
+    json.dump(dict(DEFS=DEFS, GOVDE_SVG=govde_svg(), ORGAN=ORGAN, GOVDE=GOVDE, BAS=BAS, D12=dict(ALAN=ALAN12, MERKEZ=MERKEZ12)), open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'vucut.json'),'w',encoding='utf-8'), ensure_ascii=False)
     print('ok')

@@ -771,35 +771,10 @@ const DUZEN = {
       bagirsak:['mide','bosaltim','sagbacak','solbacak'], sagbacak:['bagirsak','bosaltim'], solbacak:['bagirsak','bosaltim']},
     UCLAR:{2:['beyin','solbacak'], 3:['beyin','sagbacak','solbacak'], 4:['sagkol','solkol','sagbacak','solbacak']},
     SERI:['sagbacak','solbacak','sagkol','solkol']
-  },
-  24: {
-    AD:{beyin:'Beyin', agiz:'Ağız ve boğaz', sagkol:'Sağ kol', solkol:'Sol kol', sagel:'Sağ ön kol ve el', solel:'Sol ön kol ve el',
-      sagakciger:'Sağ akciğer', solakciger:'Sol akciğer', kalp:'Kalp', karaciger:'Karaciğer', mide:'Mide', dalak:'Dalak', pankreas:'Pankreas',
-      sagbobrek:'Sağ böbrek', solbobrek:'Sol böbrek', incebagirsak:'İnce bağırsak', kalinbagirsak:'Kalın bağırsak', mesane:'İdrar kesesi',
-      saguyluk:'Sağ uyluk', soluyluk:'Sol uyluk', sagbaldir:'Sağ baldır', solbaldir:'Sol baldır', sagayak:'Sağ ayak', solayak:'Sol ayak'},
-    HAVUZ:{beyin:['hucre'], agiz:['agiz','besin'], sagkol:['kas'], solkol:['kas'], sagel:['kas','hucre'], solel:['kas','hucre'],
-      sagakciger:['akciger'], solakciger:['akciger'], kalp:['kan'], karaciger:['karaciger'], mide:['mide'], dalak:['kan','kas'], pankreas:['pankreas'],
-      sagbobrek:['bosaltim','kan'], solbobrek:['bosaltim','kan'], incebagirsak:['incebagirsak'], kalinbagirsak:['kalinbagirsak'], mesane:['bosaltim'],
-      saguyluk:['kas','hucre'], soluyluk:['kas','hucre'], sagbaldir:['hucre','besin'], solbaldir:['hucre','besin'], sagayak:['cevre'], solayak:['cevre']},
-    KOMSU:{
-      beyin:['agiz'], agiz:['beyin','sagkol','solkol','sagakciger','solakciger'],
-      sagkol:['agiz','sagel','sagakciger'], solkol:['agiz','solel','solakciger'], sagel:['sagkol'], solel:['solkol'],
-      sagakciger:['agiz','sagkol','solakciger','kalp','karaciger'], solakciger:['agiz','solkol','sagakciger','kalp','mide','dalak'],
-      kalp:['sagakciger','solakciger','karaciger','mide'],
-      karaciger:['sagakciger','kalp','mide','sagbobrek','pankreas'], mide:['kalp','solakciger','karaciger','dalak','pankreas'],
-      dalak:['solakciger','mide','solbobrek','pankreas'],
-      pankreas:['karaciger','mide','dalak','sagbobrek','solbobrek','incebagirsak','kalinbagirsak'],
-      sagbobrek:['karaciger','pankreas','kalinbagirsak'], solbobrek:['dalak','pankreas','kalinbagirsak'],
-      incebagirsak:['pankreas','kalinbagirsak','mesane'], kalinbagirsak:['pankreas','sagbobrek','solbobrek','incebagirsak','mesane','saguyluk','soluyluk'],
-      mesane:['incebagirsak','kalinbagirsak','saguyluk','soluyluk'],
-      saguyluk:['kalinbagirsak','mesane','sagbaldir'], soluyluk:['kalinbagirsak','mesane','solbaldir'],
-      sagbaldir:['saguyluk','sagayak'], solbaldir:['soluyluk','solayak'], sagayak:['sagbaldir'], solayak:['solbaldir']},
-    UCLAR:{2:['beyin','solayak'], 3:['beyin','sagayak','solayak'], 4:['sagel','solel','sagayak','solayak']},
-    SERI:['sagayak','solayak','sagel','solel']
   }
 };
 let AD, HAVUZ, KOMSU, IDS, UCLAR, SERI_UCLAR, M;
-// n: 12, 24 (2D) ya da '3d' (3D görünüm, bölgeler 12 bölgeli düzenle aynı)
+// n: 12 (2D) ya da '3d' (3D görünüm, bölgeler 12 bölgeli düzenle aynı)
 function vucutKur(n){
   const d = DUZEN[n] || DUZEN[12], b = BEDEN['D' + (DUZEN[n] ? n : 12)];
   ({AD, HAVUZ, KOMSU, UCLAR} = d); SERI_UCLAR = d.SERI; IDS = Object.keys(AD);
@@ -818,7 +793,7 @@ const SECENEK = {
 const SABIT = {hedef:4, kule:2, saldiri:30}; // saldiri: yayılmanın üst sınırı (tur); oyun normalde bütün vücut alınınca biter
 let A = {sinif:[10], zorluk:'karisik', grup:3, sure:15, savunma:false, vucut:12, mutasyon:false, ...SABIT};
 try { const k = JSON.parse(localStorage.getItem('vs-ayar8') || 'null'); if (k && Array.isArray(k.sinif)) { A = {...A, ...k, ...SABIT}; A.sinif.sort((x,y) => x-y); } } catch {}
-if (![12, 24, '3d'].includes(A.vucut)) A.vucut = 12;
+if (![12, '3d'].includes(A.vucut)) A.vucut = 12; // eski 24 bölgeli ayar kayıtlıysa 12'ye döner
 vucutKur(A.vucut);
 const PUAN = {odak:1000, yerlesme:200, yayilma:400, koruma:100};
 const BOT_DOGRU = {kolay:.75, orta:.6, zor:.45};
@@ -842,7 +817,7 @@ function kurulumCiz(){
   }
   $('a-savunma').innerHTML = [['kapali','Kapalı','tek soru, hızlı olan alır'],['acik','Açık','3 soruluk karşılaşma']].map(([v, ad, alt]) => `<button data-k="savunma" data-v="${v}" aria-pressed="${A.savunma === (v === 'acik')}">${ad}<small>${alt}</small></button>`).join('');
   $('a-mutasyon').innerHTML = [['kapali','Kapalı','sade oyun'],['acik','Açık','roller güç kazanır']].map(([v, ad, alt]) => `<button data-k="mutasyon" data-v="${v}" aria-pressed="${A.mutasyon === (v === 'acik')}">${ad}<small>${alt}</small></button>`).join('');
-  $('a-vucut').innerHTML = [[12,'2D · 12 bölge','büyük bölgeler'],[24,'2D · 24 bölge','ayrıntılı vücut'],['3d','3D · 12 bölge','çevirerek seç']].map(([v, ad, alt]) => `<button data-k="vucut" data-v="${v}" aria-pressed="${A.vucut === v}">${ad}<small>${alt}</small></button>`).join('');
+  $('a-vucut').innerHTML = [[12,'2D vücut','12 bölge'],['3d','3D vücut','12 bölge, çevirerek seç']].map(([v, ad, alt]) => `<button data-k="vucut" data-v="${v}" aria-pressed="${A.vucut === v}">${ad}<small>${alt}</small></button>`).join('');
   const konular = konuListesi();
   A.konu = (A.konu || []).filter(k => konular.some(([x]) => x === k));
   $('a-konu').innerHTML = `<button data-k="konu" data-v="" aria-pressed="${!A.konu.length}">Hepsi<small>${konular.reduce((t, [, n]) => t + n, 0)} soru</small></button>`

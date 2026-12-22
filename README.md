@@ -38,7 +38,7 @@ Duyurularda ve soru sonuçlarında herkes **Tamam/Devam** deyince oyun ilerler; 
 ## Ayarlar (oda kurarken)
 
 - **Savunma:** kapalı (varsayılan) = saldırıda tek soru, hızlı doğru bilen alır; açık = 3 soruluk karşılaşma.
-- **Vücut:** 2D · 12 bölge (varsayılan, büyük bölgeler), 2D · 24 bölge (ayrıntılı) ya da **3D · 12 bölge**.
+- **Vücut:** 2D (varsayılan) ya da **3D**; ikisinde de 12 bölge vardır.
   - **3D:** Gerçek bir insan anatomisi modeli (BodyParts3D): koyu arka planda yarı saydam deri, iskelet, atardamar ve toplardamarlar, beyin, akciğerler, kalp, karaciğer, mide, bağırsaklar, böbrekler ve kol-bacak kasları. Organlar derinin içinde görünür; kollar ve bacaklar (kaslar) yarı saydamdır. Vücut parmakla sürüklenerek çevrilir; organa dokunarak seçilir. Sağdaki düğmelerle **kemikler** ve **damarlar** gizlenip gösterilebilir; ⟲ ⟳ düğmeleri vücudu çeyrek tur çevirir. Bölgeler ve kurallar 2D 12 bölgeyle aynıdır. Kendi küçük WebGL çizicisiyle çalışır; ek kütüphane gerekmez. Model (yaklaşık 220 bin üçgen, 1,4 MB) oyunun içine gömülüdür, internetsiz çalışır. Cihaz WebGL desteklemiyorsa oyun 2D çizimle devam eder; modeli açamayan eski tarayıcılarda basit şekillerle çizilir.
   - **Model kaynağı:** BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (dbarchive.biosciencedbc.jp/en/bodyparts3d). Oyunda 3D görünümün köşesinde yazar. Model `araclar/model3d_hazirla.py` ile sadeleştirilip `kaynak/model3d.bin` dosyasına dönüştürüldü.
 - **Mutasyonlar:** kapalı (varsayılan) ya da açık. Açıkken her rolün gerçek biyolojiye dayanan bir gücü olur; rol seçme ekranlarında her rolün altındaki **Mutasyonu öğren** düğmesi ne işe yaradığını anlatır.
@@ -57,7 +57,6 @@ Bir mutasyon devreye girince bütün ekranlarda kısa bir "Biliyor muydun?" kart
 ## Vücut haritası
 
 12 bölge: beyin, ağız ve boğaz, sağ ve sol kol, akciğerler, kalp, karaciğer, mide-dalak-pankreas, böbrekler ve idrar kesesi, bağırsaklar, sağ ve sol bacak.
-24 bölge: beyin, ağız ve boğaz, sağ ve sol kol, sağ ve sol ön kol ve el, sağ ve sol akciğer, kalp, karaciğer, mide, dalak, pankreas, sağ ve sol böbrek, ince bağırsak, kalın bağırsak, idrar kesesi, sağ ve sol uyluk, sağ ve sol baldır, sağ ve sol ayak.
 Roller: Virüs (kırmızı), Bakteri (sarı), Mantar (yeşil), Savunma Hücreleri (mavi, antikor).
 
 ## Ses ve bağlantı

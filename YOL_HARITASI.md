@@ -70,9 +70,7 @@ Altyapı: Supabase (veritabanı + giriş), Render'daki oyun sunucusu.
 - **Devam** deyince kaldığı yerden sürer.
 
 ## 10. 24 bölgeli vücudu kaldırma
-- Ayarlardaki "2D · 24 bölge" seçeneği kaldırılacak; geriye "2D · 12 bölge" ve "3D · 12 bölge" kalacak.
-- Daha önce 24 bölgeyi seçip kaydetmiş cihazlar kendiliğinden 12 bölgeye geçecek.
-- Kod ve vücut çiziminden 24 bölge düzeni (DUZEN[24], D24) temizlenecek.
+- Yapıldı: ayarlarda yalnızca "2D vücut" ve "3D vücut" var (ikisi de 12 bölge); 24 bölgeyi kaydetmiş cihazlar kendiliğinden 12'ye geçer; DUZEN[24] ve D24 kaldırıldı.
 
 ## 9. Play Store
 - Gizlilik politikası sayfası.
