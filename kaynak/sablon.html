@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vücut Yarışı</title>
 <meta name="claude:search" content="Lise biyoloji bilgi yarışması oyununun onuncu demosu. Gruplar aynı Wi-Fi'daki farklı cihazlardan bir oda koduyla birlikte oynayabilir. Organları görünen anatomik bir insan vücudu haritasında Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları birer uçtan başlar; doğru cevap verdikçe renk dalgası ve uçan mikrop efektleriyle komşu organlara yerleşir, sonra yayılmaya çalışır. Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını ve soru süresini seçer. Krem tonlarında sıcak bir tema, el yazısı tarzı yazı tipi ve arka plan müziği vardır.">
-<style>@font-face{font-family:'Patrick Hand';src:url(fonts/PatrickHand.woff2) format('woff2');font-display:swap}</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&subset=latin-ext&display=swap">
+<!-- Yazı tipi (Patrick Hand, SIL Open Font License) dosyanın içinde: açılışta internetten bir şey beklenmez -->
+<style>@font-face{font-family:'Patrick Hand';src:url(data:font/woff;base64,__YAZITIPI__) format('woff');font-display:swap}</style>
 <style>
 :root{color-scheme:light;--bg:#fff4e6;--bg2:#ffe4c7;--card:#fffdf9;--ink:#4a2c1f;--soft:#8a5a44;--accent:#ff7a45;--accent2:#ffb347;--line:#f1d3b5;--ok:#3a9d5d;--no:#d9534f;--font:'Patrick Hand','Comic Sans MS','Chalkboard SE',cursive,sans-serif;--duz:'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -573,7 +573,6 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
 
 <script type="application/json" id="sorular">__SORULAR__</script>
 <script type="application/json" id="beden">__BEDEN__</script>
-<script type="text/plain" id="model3d">__MODEL3D__</script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -2640,5 +2639,7 @@ window.claude?.hot?.snapshot?.(() => S);
 window.claude?.hot?.ready ? window.claude.hot.ready(baslat) : baslat(window.claude?.hot?.data ?? {});
 }
 </script>
+<!-- 3D modelin verisi en sonda: oyun kodu bu büyük veriyi beklemeden hemen çalışır; model yalnızca 3D açılınca okunur -->
+<script type="text/plain" id="model3d">__MODEL3D__</script>
 </body>
 </html>

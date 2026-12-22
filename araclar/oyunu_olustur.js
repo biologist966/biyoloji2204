@@ -32,19 +32,15 @@ const paket = JSON.parse(fs.readFileSync(yol('package.json'), 'utf8'));
 const sunucuAdresi = (process.env.VY_SUNUCU || paket.oyunSunucusu || '').replace(/\/+$/, '');
 const html = sablon.replace('__SORULAR__', () => gom(sorular)).replace('__BEDEN__', () => gom(vucut)).replace('__SUNUCU__', () => sunucuAdresi).replace('__SURUM__', () => paket.version).replace('/*__UC__*/', () => fs.readFileSync(yol('kaynak', 'uc.js'), 'utf8'))
   // 3D anatomi modeli (BodyParts3D, CC BY 4.0): gzip + base64 olarak gömülür; internetsiz çalışır
+  .replace('__YAZITIPI__', () => fs.readFileSync(yol('kaynak', 'fonts', 'PatrickHand.woff')).toString('base64'))
   .replace('__MODEL3D__', () => fs.existsSync(yol('kaynak', 'model3d.bin')) ? require('zlib').gzipSync(fs.readFileSync(yol('kaynak', 'model3d.bin')), {level:9}).toString('base64') : '');
 
 for (const klasor of ['oyun', path.join('android', 'app', 'src', 'main', 'assets', 'www')]) {
-  fs.mkdirSync(yol(klasor, 'fonts'), { recursive: true });
+  fs.mkdirSync(yol(klasor), { recursive: true });
   fs.writeFileSync(yol(klasor, 'index.html'), html, 'utf8');
-  const yazi = yol('kaynak', 'fonts', 'PatrickHand.woff2');
-  if (fs.existsSync(yazi)) fs.copyFileSync(yazi, yol(klasor, 'fonts', 'PatrickHand.woff2'));
 }
 
 const sinif = s => sorular.filter(q => q.sinif === s).length;
 console.log(`Oyun sunucusu: ${sunucuAdresi || '(yok)'}`);
 console.log(`Günün soruları: ${gunler.length} gün${gunler.length ? ` (son: ${gunler[gunler.length - 1].slice(0, 10)})` : ''}`);
 console.log(`Oyun hazır: ${sorular.length} soru (9. sınıf ${sinif(9)}, 10. sınıf ${sinif(10)}, 11. sınıf ${sinif(11)})`);
-if (!fs.existsSync(yol('kaynak', 'fonts', 'PatrickHand.woff2'))) {
-  console.log('Not: yazı tipi dosyası yok. İnternetsiz çalışması için bir kez "npm run yazitipi" çalıştırın.');
-}

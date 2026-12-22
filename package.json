@@ -9,7 +9,6 @@
   "scripts": {
     "start": "node araclar/oyunu_olustur.js && electron .",
     "hazirla": "node araclar/oyunu_olustur.js",
-    "yazitipi": "node araclar/yazi_tipini_indir.js",
     "exe": "node araclar/oyunu_olustur.js && electron-builder --win portable",
     "kurulum": "node araclar/oyunu_olustur.js && electron-builder --win nsis",
     "android": "node araclar/oyunu_olustur.js",
