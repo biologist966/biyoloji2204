@@ -255,6 +255,8 @@ body.durakvar .top{padding-right:236px}
 #s-map .status{flex:none;max-height:30vh;overflow:hidden}
 #map,#ust{width:100%;height:100%;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #ust{pointer-events:none;will-change:transform}
+/* 3D'de işaretler yarı saydam: altındaki organ görünsün */
+#ust.uc3 #isaret g[data-m]{opacity:.5}#ust.uc3 #isaret g[data-m].odak{opacity:.72}#ust.uc3 #isaret .pulse{opacity:.22}
 #uc{grid-area:1/1;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
 #uc:active{cursor:grabbing}
 #uc-ipucu{grid-area:1/1;align-self:start;justify-self:center;margin-top:8px;background:#ffffff26;color:#fff;font-size:16px;padding:4px 14px;border-radius:99px;pointer-events:none;transition:opacity .6s}
@@ -948,7 +950,7 @@ function haritaKur(){
     $('map').innerHTML = `<defs><radialGradient id="ucArka" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#2d4d6a"/><stop offset="1" stop-color="#0c1a27"/></radialGradient></defs>
       <rect width="360" height="640" rx="22" fill="url(#ucArka)"/>
       <ellipse cx="180" cy="606" rx="118" ry="17" fill="none" stroke="#6cc3e8" stroke-width="2" opacity=".45"/><ellipse cx="180" cy="606" rx="84" ry="11" fill="none" stroke="#6cc3e8" stroke-width="1.4" opacity=".35"/>`;
-    $('ust').innerHTML = '<g id="secim"></g><g id="isaret"></g><g id="efekt"></g>';
+    $('ust').innerHTML = '<g id="secim"></g><g id="isaret"></g><g id="efekt"></g>'; $('ust').classList.add('uc3');
     sonIsaret = ''; return;
   }
   UC.kapat();
@@ -967,7 +969,7 @@ function haritaKur(){
   // Yanıp sönen işaretler ve efektler ayrı, hafif bir katmanda: büyük vücut çizimi her karede yeniden çizilmez
   if (!$('ust')) $('map').insertAdjacentHTML('afterend', '<svg id="ust" viewBox="0 0 360 640" aria-hidden="true"></svg>');
   $('ust').innerHTML = `<defs><clipPath id="cBody2"><path d="${BEDEN.GOVDE}"/><path d="${BEDEN.BAS}"/></clipPath></defs>
-    <g id="secim" clip-path="url(#cBody2)"></g><g id="isaret"></g><g id="efekt"></g>`;
+    <g id="secim" clip-path="url(#cBody2)"></g><g id="isaret"></g><g id="efekt"></g>`; $('ust').classList.remove('uc3');
   sonIsaret = '';
 }
 let sonSec = [];
@@ -997,7 +999,7 @@ function isaretler(){
     const o = S.sahip[id]; if (!o) continue;
     const [x, y] = M[id], od = S.odak[o]?.bolge === id;
     if (od){
-      h += `<circle class="pulse" cx="${x}" cy="${y}" r="19" fill="${R[o].hex}" opacity=".5"/><g data-m="${id}"><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="${R[o].koyu}" stroke-width="2.2"/>${mini(o, x, y, 28)}`;
+      h += `<circle class="pulse" cx="${x}" cy="${y}" r="19" fill="${R[o].hex}" opacity=".5"/><g data-m="${id}" class="odak"><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="${R[o].koyu}" stroke-width="2.2"/>${mini(o, x, y, 28)}`;
       h += Array.from({length:A.kule}, (_,i) => `<circle cx="${x + (i-(A.kule-1)/2)*10}" cy="${y+23}" r="4" fill="${i < S.odak[o].can ? '#ff5d73' : '#fff'}" stroke="#4a2c1f" stroke-width="1.2"/>`).join('') + '</g>';
     } else h += `<g data-m="${id}"><circle cx="${x}" cy="${y}" r="12.5" fill="#ffffffd9" stroke="${R[o].koyu}" stroke-width="1.8"/>${mini(o, x, y, 20)}</g>`;
   }
