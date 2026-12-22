@@ -142,7 +142,7 @@ const UC = (() => {
   // Bölge seçilirken vücut parçalarına ayrılır (patlatılmış görünüm), seçim bitince yeniden birleşir.
   // Her bölgenin kayma yönü elle ayarlandı: önden bakınca parçalar birbirinin üstüne binmesin.
   const DAGIL = {beyin:[0, .62, 0], agiz:[0, .42, .55], akciger:[0, .48, .2], kalp:[.55, .22, .8], karaciger:[-.82, .08, .45], mide:[.86, -.06, .45],
-    bosaltim:[-.66, -.45, .1], bagirsak:[.55, -.4, .6], sagkol:[-.85, .14, 0], solkol:[.85, .14, 0], sagbacak:[-.42, -1, 0], solbacak:[.42, -1, 0]};
+    bosaltim:[0, 0, 1], bagirsak:[0, 0, -.7], /* böbrek ve idrar kesesi yerinde öne gelir, bağırsak arkaya gider */ sagkol:[-.85, .14, 0], solkol:[.85, .14, 0], sagbacak:[-.42, -1, 0], solbacak:[.42, -1, 0]};
   let dag = {bas:0, son:0, t0:0}, dagE = 0;
   const kam = () => KAMERA * (1 + .32 * Math.max(0, Math.min(1, dagE))); // dağılınca kamera geri çekilir, parçalar ekrana sığar
   function dagilYap(hedef){ if (dag.son === hedef) return; dag = {bas:dagE, son:hedef, t0:performance.now()}; ciz = true; }
