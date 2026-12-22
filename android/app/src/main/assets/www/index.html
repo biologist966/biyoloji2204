@@ -1158,7 +1158,8 @@ const UC = (() => {
   const FOV = 30 * Math.PI / 180, KAMERA = 12;
   // Bölge seçilirken vücut parçalarına ayrılır (patlatılmış görünüm), seçim bitince yeniden birleşir.
   // Her bölgenin kayma yönü elle ayarlandı: önden bakınca parçalar birbirinin üstüne binmesin.
-  const DAGIL = {beyin:[0, .62, 0], agiz:[0, .42, .55], akciger:[0, .48, .2], kalp:[.55, .22, .8], karaciger:[-.82, .08, .45], mide:[.86, -.06, .45],
+  // Kalp listede yok: dağılırken yerinde durur
+  const DAGIL = {beyin:[0, .62, 0], agiz:[0, .42, .55], akciger:[0, .48, .2], karaciger:[-.82, .08, .45], mide:[.86, -.06, .45],
     bosaltim:[0, 0, 1], bagirsak:[0, 0, -.7], /* böbrek ve idrar kesesi yerinde öne gelir, bağırsak arkaya gider */ sagkol:[-.85, .14, 0], solkol:[.85, .14, 0], sagbacak:[-.42, -1, 0], solbacak:[.42, -1, 0]};
   let dag = {bas:0, son:0, t0:0}, dagE = 0;
   const kam = () => KAMERA * (1 + .32 * Math.max(0, Math.min(1, dagE))); // dağılınca kamera geri çekilir, parçalar ekrana sığar
