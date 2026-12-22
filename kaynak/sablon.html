@@ -815,7 +815,7 @@ $('b-kurallar').onclick = () => {
   $('banner').innerHTML = `<div><small>Kurallar</small><h2>Nasıl oynanır?</h2><div class="steps" style="text-align:left">
     <span><b>1. Başlangıç:</b> Her grup vücudun bir ucundan başlar.</span>
     <span><b>2. Yerleşme:</b> Herkese aynı soru gelir. Doğru bilenler hız sırasıyla boş organlara yerleşir; vücut dolana kadar sürer.</span>
-    <span><b>3. Yayılma:</b> Soruyu en hızlı bilen, komşu bir rakip organı seçer. Organın sahibiyle aynı soruyu cevaplar; hızlı doğru bilen organı alır. (Ayarlarda savunma açıksa 3 soruluk karşılaşma olur.) En çok puanı toplayan kazanır.</span></div>
+    <span><b>3. Yayılma:</b> Her turda bir sıra sorusu gelir; herkes sırayla saldırır: önce doğru bilenler hız sırasıyla, sonra yanlış bilenler. Saldıran komşu bir rakip organı seçer. Organın sahibiyle aynı soruyu cevaplar; hızlı doğru bilen organı alır. (Ayarlarda savunma açıksa 3 soruluk karşılaşma olur.) En çok puanı toplayan kazanır.</span></div>
     <button class="go" id="b-ok">Tamam</button></div>`;
   $('banner').classList.remove('hide'); $('b-ok').onclick = () => $('banner').classList.add('hide');
 };
@@ -1088,7 +1088,7 @@ async function ilerle(){
       if (S.faz === 'yerlesme'){
         if (!(await yerlesmeTuru())){
           S.faz = 'yayilma'; guncelle();
-          await duyuru('3. evre', 'Yayılma', `Vücut doldu, karşılaşmalar başlıyor! ${A.saldiri} tur sürer. Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler hız sırasıyla, kendi organlarına komşu bir rakip organı seçer. ${A.savunma ? 'Organın sahibiyle 3 soruluk karşılaşma yapılır.' : 'Organın sahibiyle aynı soruyu cevaplarsınız; hızlı doğru bilen organı alır.'} Senden daha hızlı doğru cevap veren grubun organını seçemezsin. Alınan organ ${PUAN.yayilma} puan olur. Bir başlangıç bölgesi ${A.kule} kez kaybedilirse düşer ve o grubun bütün organları karşı gruba geçer.`);
+          await duyuru('3. evre', 'Yayılma', `Vücut doldu, karşılaşmalar başlıyor! ${A.saldiri} tur sürer. Her turda önce bütün gruplara bir sıra sorusu gelir. Sonra herkes sırayla, kendi organlarına komşu bir rakip organı seçer: önce doğru bilenler hız sırasıyla, sonra yanlış bilenler. ${A.savunma ? 'Organın sahibiyle 3 soruluk karşılaşma yapılır.' : 'Organın sahibiyle aynı soruyu cevaplarsınız; hızlı doğru bilen organı alır.'} Senden önce sıralanan grubun organını seçemezsin. Alınan organ ${PUAN.yayilma} puan olur. Bir başlangıç bölgesi ${A.kule} kez kaybedilirse düşer ve o grubun bütün organları karşı gruba geçer.`);
         }
         continue;
       }
@@ -1099,6 +1099,11 @@ async function ilerle(){
   } finally { calisiyor = false; }
 }
 const yerlesebilir = p => bos().length > 0;
+// Yayılma sırası: önce doğru bilenler (hızlıdan yavaşa), sonra yanlış bilenler (hızlıdan yavaşa), en son cevap vermeyenler
+function yayilmaSirasi(sonuc){
+  const grup = x => x.dogru && x.sure !== null ? 0 : x.sure !== null ? 1 : 2;
+  return [...sonuc].sort((a, b) => grup(a) - grup(b) || (a.sure ?? 99) - (b.sure ?? 99));
+}
 async function yerlesmeTuru(){
   const adaylar = canli().filter(yerlesebilir);
   if (!adaylar.length || S.tur >= 40) return false;
@@ -1123,9 +1128,9 @@ async function yayilmaTuru(){
   const katilan = canli().filter(p => hedefler(p).length);
   if (!katilan.length) return false;
   S.hamle++;
-  durum(null, 'Soru geliyor', 'En hızlı doğru cevap veren önce hedef seçer.'); guncelle(); await wait(500);
+  durum(null, 'Sıra sorusu geliyor', 'Herkes sırayla saldıracak: önce doğru bilenler hız sırasıyla, sonra yanlış bilenler.'); guncelle(); await wait(500);
   const sonuc = await soruTuru({mod:'yayilma', katilan, bolge:null});
-  const sira = sonuc.filter(x => x.dogru && x.sure !== null).sort((a,b) => a.sure - b.sure).map(x => x.rol);
+  const sira = yayilmaSirasi(sonuc).map(x => x.rol);
   for (let i = 0; i < sira.length; i++){
     const p = sira[i]; if (S.elendi[p]) continue;
     const onde = new Set(sira.slice(0, i));
@@ -1307,7 +1312,7 @@ function soruTuru(opt){
     const etiket = `${q.sinif}. sınıf · ${{kolay:'Kolay',orta:'Orta',zor:'Zor'}[q.zorluk]} · ${esc(q.konu)}`;
     let baslik, ust = etiket, vs = '';
     if (opt.mod === 'yerlesme') baslik = 'Doğru bilen yerleşir';
-    else if (opt.mod === 'yayilma') baslik = 'En hızlı olan önce yayılır';
+    else if (opt.mod === 'yayilma') baslik = 'Sıra sorusu: hızlı doğru bilen önce saldırır';
     else {
       ust = `${esc(AD[opt.bolge])} · ${etiket}`;
       baslik = opt.mod === 'duello' ? (opt.adet > 1 ? `Karşılaşma · ${opt.no}. soru <small style="color:var(--soft)">${opt.skor[opt.saldiran].d}–${opt.skor[opt.savunan].d}</small>` : `${AD[opt.bolge]}: hızlı doğru bilen alır`)
@@ -1410,7 +1415,12 @@ function cevapla(k){
   } else if (Q.mod === 'yerlesme' || Q.mod === 'yayilma'){
     const d = sirali.filter(x => x.dogru && x.sure !== null);
     if (!d.length){ baslik = 'Kimse doğru cevap veremedi'; alt = Q.mod === 'yayilma' ? 'Bu turda kimse yayılamadı.' : 'Yeni bir soru gelecek.'; }
-    else { ikon = ICON[d[0].rol](); baslik = d.map((x,i) => `${i+1}. ${R[x.rol].ad}`).join(', '); alt = Q.mod === 'yayilma' ? 'Bu sırayla hedef seçecekler. Daha hızlı olanın organına yayılamazlar.' : 'Bu sırayla en yakın boş organa yerleşecekler.'; }
+    else { ikon = ICON[d[0].rol](); baslik = d.map((x,i) => `${i+1}. ${R[x.rol].ad}`).join(', '); alt = 'Bu sırayla en yakın boş organa yerleşecekler.'; }
+    if (Q.mod === 'yayilma'){
+      const s = yayilmaSirasi(sirali);
+      ikon = ICON[s[0].rol](); baslik = 'Saldırı sırası: ' + s.map((x,i) => `${i+1}. ${R[x.rol].ad}`).join(', ');
+      alt = d.length ? 'Önce doğru bilenler hız sırasıyla, sonra yanlış bilenler saldırır. Senden önce sıralanan grubun organını seçemezsin.' : 'Kimse doğru bilemedi; herkes cevap hızına göre sırayla saldırır.';
+    }
   } else {
     const {bolge, saldiran, savunan} = Q, odak = savunan && S.odak[savunan]?.bolge === bolge;
     sonuc = {tur:'yok', bolge, saldiran, savunan, src:Q.src};

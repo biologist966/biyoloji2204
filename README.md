@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** sürüm 0.21 (yayın öncesi). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
+**Durum:** sürüm 0.22 (yayın öncesi). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
 
 ## Birlikte oynamak (farklı yerlerden, internet üzerinden)
 
@@ -169,8 +169,8 @@ Uygulama kimliği (`com.biologist966.vucutyarisi`) Play Store'a ilk yüklemeden 
 
 1. **Başlangıç:** Her grup vücudun bir ucundan başlar (başlangıç bölgesi 1000 puan, direnç 2).
 2. **Yerleşme:** Her turda herkese aynı soru gelir. Doğru bilenler hız sırasıyla yanlarındaki boş organa yerleşir; yanlarında boş organ kalmadıysa vücudun başka bir boş yerine. Vücut dolana kadar sürer.
-3. **Yayılma (6 tur):** Her turda soru bütün gruplara aynı anda gelir. Doğru cevap verenler, cevap hızına göre sırayla, kendi organlarına komşu bir organ seçer.
-   - Bir grup, kendisinden daha hızlı doğru cevap veren grubun organını seçemez.
+3. **Yayılma (6 tur):** Her turda önce bütün gruplara bir **sıra sorusu** gelir. Sonra herkes sırayla saldırır: önce doğru bilenler hız sırasıyla, sonra yanlış bilenler (onlar da hız sırasıyla), en son cevap vermeyenler. Herkes bir kez saldırınca yeni sıra sorusu gelir.
+   - Bir grup, kendisinden önce sıralanan grubun organını seçemez.
    - Rakibin organı seçilince saldırana ve organın sahibine aynı soru gelir; hızlı doğru bilen organı alır. Ayarlarda **Savunma** açılırsa bunun yerine 3 soruluk karşılaşma olur (çok doğru bilen kazanır, eşitlikte hızlı olan). Saldıran kazanırsa organı alır (400 puan); savunan kazanırsa organı korur (+100 puan).
    - Başlangıç bölgesi 2 kez kaybedilirse düşer ve o grubun organları karşı gruba geçer.
 4. En çok puanı toplayan grup kazanır.
