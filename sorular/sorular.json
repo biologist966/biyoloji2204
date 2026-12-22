@@ -1,1 +1,5102 @@
-[]
+[
+ {
+  "id": "s9-001",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Biyolojideki dönüm noktaları",
+  "soru": "Türkiye'nin ilk uzay yolcusu kimdir?",
+  "secenekler": [
+   "Alper Gezeravcı",
+   "Tuva Cihangir Atasever",
+   "Aziz Sancar",
+   "Cahit Arf"
+  ],
+  "dogru": 0,
+  "aciklama": "Alper Gezeravcı uzay istasyonunda yaşam bilimleriyle ilgili deneyler yapmıştır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 16"
+ },
+ {
+  "id": "s9-002",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Biyolojideki dönüm noktaları",
+  "soru": "Hastalıkların mikroorganizmalarla bulaştığını ilk öne süren tabip kimdir?",
+  "secenekler": [
+   "Akşemseddin",
+   "İbn-i Sina",
+   "Louis Pasteur",
+   "Robert Koch"
+  ],
+  "dogru": 0,
+  "aciklama": "Akşemseddin (1389-1459), mikroorganizmaların hastalıklardaki rolünü ilk ortaya koyan tabip kabul edilir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 18"
+ },
+ {
+  "id": "s9-003",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "kan",
+  "konu": "Biyolojideki dönüm noktaları",
+  "soru": "İlk antibiyotik olan penisilini kim buldu?",
+  "secenekler": [
+   "Alexander Fleming",
+   "Louis Pasteur",
+   "Robert Hooke",
+   "Gregor Mendel"
+  ],
+  "dogru": 0,
+  "aciklama": "Penisilin 1928'de keşfedildi ve bakteriyel enfeksiyonların tedavisinde çığır açtı.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 18"
+ },
+ {
+  "id": "s9-004",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Biyolojideki dönüm noktaları",
+  "soru": "DNA'nın çift sarmal yapısı hangi yıl keşfedildi?",
+  "secenekler": [
+   "1953",
+   "1928",
+   "1985",
+   "1996"
+  ],
+  "dogru": 0,
+  "aciklama": "1953'te DNA'nın kendi etrafında dönen çift sarmal yapıda olduğu belirlendi.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 18"
+ },
+ {
+  "id": "s9-005",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Biyolojideki dönüm noktaları",
+  "soru": "Klonlanan ilk memeli olan koyunun adı nedir?",
+  "secenekler": [
+   "Dolly",
+   "Molly",
+   "Daisy",
+   "Lucy"
+  ],
+  "dogru": 0,
+  "aciklama": "1996'da Dolly adlı koyunun klonlanmasıyla genetik olarak aynı kopyaların üretilmesi mümkün oldu.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 19"
+ },
+ {
+  "id": "s9-006",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Biyolojideki dönüm noktaları",
+  "soru": "\"Micrographia\" adlı eserde hücreyi ilk tanımlayan kimdir?",
+  "secenekler": [
+   "Robert Hooke",
+   "Rudolf Virchow",
+   "Matthias Schleiden",
+   "Theodor Schwann"
+  ],
+  "dogru": 0,
+  "aciklama": "Robert Hooke 1665'te Micrographia'yı yayımladı; mikroskopla gözlediği canlıları çizdi.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 21"
+ },
+ {
+  "id": "s9-007",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Bilimsel araştırma süreci",
+  "soru": "Kendiliğinden oluşum fikrini deneyleriyle çürüten bilim insanı kimdir?",
+  "secenekler": [
+   "Louis Pasteur",
+   "Alexander Fleming",
+   "Gregor Mendel",
+   "Robert Hooke"
+  ],
+  "dogru": 0,
+  "aciklama": "Redi ve Pasteur'ün deneyleri, canlıların başka canlıların bulaşmasıyla oluştuğunu gösterdi.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 23"
+ },
+ {
+  "id": "s9-008",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Bilimsel araştırma süreci",
+  "soru": "Bilimsel araştırmanın ilk aşaması hangisidir?",
+  "secenekler": [
+   "Gözlem",
+   "Hipotez",
+   "Deney",
+   "Sonuç"
+  ],
+  "dogru": 0,
+  "aciklama": "Gözlem ilk aşamadır; gözlemler soru sorulmasını ve hipotez kurulmasını sağlar.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 26"
+ },
+ {
+  "id": "s9-009",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Bilimsel araştırma süreci",
+  "soru": "Deneyde araştırmacının değiştirdiği değişkene ne denir?",
+  "secenekler": [
+   "Bağımsız değişken",
+   "Bağımlı değişken",
+   "Kontrol değişkeni",
+   "Sabit değişken"
+  ],
+  "dogru": 0,
+  "aciklama": "Araştırmacının değiştirdiği değişken bağımsız, ona bağlı olarak değişen ise bağımlı değişkendir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 27"
+ },
+ {
+  "id": "s9-010",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Bilimsel araştırma süreci",
+  "soru": "Hipotezden akıl yürütmeyle çıkarılan sonuçlara ne denir?",
+  "secenekler": [
+   "Tahmin",
+   "Kanıt",
+   "Çıkarım",
+   "Gözlem"
+  ],
+  "dogru": 0,
+  "aciklama": "Hipotez test edilmeden ondan akıl yürütmeyle çıkarılan sonuçlara tahmin denir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 26"
+ },
+ {
+  "id": "s9-011",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Bilimsel araştırma süreci",
+  "soru": "Deneyde elde edilen verilerin yorumlanmasına ne denir?",
+  "secenekler": [
+   "Çıkarım",
+   "Tahmin",
+   "Hipotez",
+   "Gözlem"
+  ],
+  "dogru": 0,
+  "aciklama": "Bilimsel çalışmada verilerin yorumlanması çıkarımdır; tahmin ise hipotezden yapılan akıl yürütmedir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 27"
+ },
+ {
+  "id": "s9-012",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Bilim etiği",
+  "soru": "Aynı araştırma sonucunu birden fazla yerde yayımlamak neyin ihlalidir?",
+  "secenekler": [
+   "Bilim etiği",
+   "Bilimsel yöntem",
+   "Hipotez kurma",
+   "Gözlem yapma"
+  ],
+  "dogru": 0,
+  "aciklama": "Etik, araştırmacıların ahlaki ilkelerini ve sorumluluklarını belirleyen kurallardır; mükerrer yayın etik ihlaldir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 31"
+ },
+ {
+  "id": "s9-013",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Canlıların ortak özellikleri",
+  "soru": "Bütün organizmaların ortak yapı birimi nedir?",
+  "secenekler": [
+   "Hücre",
+   "Doku",
+   "Organ",
+   "Organel"
+  ],
+  "dogru": 0,
+  "aciklama": "Tüm organizmalar bir veya daha fazla hücreden oluşur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 35"
+ },
+ {
+  "id": "s9-014",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Canlıların ortak özellikleri",
+  "soru": "Büyük moleküllerin küçük bileşenlerine ayrışmasına ne denir?",
+  "secenekler": [
+   "Katabolizma",
+   "Anabolizma",
+   "Homeostazi",
+   "Adaptasyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Katabolizma yıkım sürecidir; anabolizma ise küçük moleküllerden büyüklerinin yapımıdır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 37"
+ },
+ {
+  "id": "s9-015",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "bosaltim",
+  "konu": "Canlıların ortak özellikleri",
+  "soru": "İnsanda idrar hangi organda süzülür?",
+  "secenekler": [
+   "Böbrek",
+   "Akciğer",
+   "Karaciğer",
+   "Mide"
+  ],
+  "dogru": 0,
+  "aciklama": "İnsanda boşaltım böbreklerde idrarın süzülmesiyle gerçekleşir; CO₂ akciğerlerden atılır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 37"
+ },
+ {
+  "id": "s9-016",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Canlıların ortak özellikleri",
+  "soru": "Tek hücrelilerde büyüme neyin artışıdır?",
+  "secenekler": [
+   "Sitoplazma hacmi",
+   "Hücre sayısı",
+   "Doku sayısı",
+   "Organ sayısı"
+  ],
+  "dogru": 0,
+  "aciklama": "Tek hücrelilerde büyüme sitoplazma hacmi ve kütlesinin artışıdır; çok hücrelilerde hücre sayısı da artar.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 38"
+ },
+ {
+  "id": "s9-017",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Canlıların ortak özellikleri",
+  "soru": "Yapıların zamanla görev yapma olgunluğuna erişmesine ne denir?",
+  "secenekler": [
+   "Gelişme",
+   "Büyüme",
+   "Üreme",
+   "Varyasyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Gelişme hücrelerin farklılaşmasını ve özel görevli doku ve organların oluşmasını içerir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 38"
+ },
+ {
+  "id": "s9-018",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Canlıların ortak özellikleri",
+  "soru": "Aynı türün bireyleri arasındaki farklılıklara ne denir?",
+  "secenekler": [
+   "Varyasyon",
+   "Adaptasyon",
+   "Homeostazi",
+   "Metabolizma"
+  ],
+  "dogru": 0,
+  "aciklama": "Genetik ve çevrenin etkisiyle aynı tür bireyleri arasında görülen farklılıklara varyasyon denir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 39"
+ },
+ {
+  "id": "s9-019",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Canlıların ortak özellikleri",
+  "soru": "Döllenme olmadan tek atadan yavru oluşmasına ne denir?",
+  "secenekler": [
+   "Eşeysiz üreme",
+   "Eşeyli üreme",
+   "Büyüme",
+   "Gelişme"
+  ],
+  "dogru": 0,
+  "aciklama": "Eşeysiz üremede tek ata bireyden döllenme olmaksızın yeni yavrular oluşur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 38"
+ },
+ {
+  "id": "s9-020",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Canlıların ortak özellikleri",
+  "soru": "Eşeyli üremede yavrular neden farklı özellikler taşır?",
+  "secenekler": [
+   "Üreme hücreleri birleşir",
+   "Tek ata bireyden oluşur",
+   "Döllenme olmaz",
+   "Mitozla oluşur"
+  ],
+  "dogru": 0,
+  "aciklama": "Eşeyli üremede dişi ve erkek üreme hücreleri döllenmeyle birleşir ve farklı özellikte yavrular oluşur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 38"
+ },
+ {
+  "id": "s9-021",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Sınıflandırma",
+  "soru": "Canlıları sınıflandırma ilke ve ölçütlerini belirleyen bilim dalı hangisidir?",
+  "secenekler": [
+   "Taksonomi",
+   "Ekoloji",
+   "Genetik",
+   "Sitoloji"
+  ],
+  "dogru": 0,
+  "aciklama": "Taksonomi canlıyı ilk önce tanımlayan ve tanıtan bilim dalıdır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 45"
+ },
+ {
+  "id": "s9-022",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Sınıflandırma",
+  "soru": "Ortak özellikli canlıların oluşturduğu sınıflandırma grubuna ne denir?",
+  "secenekler": [
+   "Takson",
+   "Popülasyon",
+   "Komünite",
+   "Ekosistem"
+  ],
+  "dogru": 0,
+  "aciklama": "Her sınıflandırma kategorisindeki ortak özellikli canlı grubuna takson denir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 45"
+ },
+ {
+  "id": "s9-023",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Sınıflandırma",
+  "soru": "İkili adlandırmada tür adının ilk kelimesi neyi gösterir?",
+  "secenekler": [
+   "Cins adını",
+   "Aile adını",
+   "Âlem adını",
+   "Takım adını"
+  ],
+  "dogru": 0,
+  "aciklama": "Tür adı iki kelimedir; ilki cins adıdır ve büyük harfle başlar.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 45"
+ },
+ {
+  "id": "s9-024",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Sınıflandırma",
+  "soru": "Birbirine yakın türlerin oluşturduğu kategoriye ne denir?",
+  "secenekler": [
+   "Cins",
+   "Aile",
+   "Takım",
+   "Şube"
+  ],
+  "dogru": 0,
+  "aciklama": "Birbirine yakın türlerin bir araya gelmesiyle oluşan kategori cinstir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 46"
+ },
+ {
+  "id": "s9-025",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Sınıflandırma",
+  "soru": "Âlemden türe doğru hangisi artar?",
+  "secenekler": [
+   "Akrabalık",
+   "Birey sayısı",
+   "Çeşitlilik",
+   "Farklı gen sayısı"
+  ],
+  "dogru": 0,
+  "aciklama": "Âlemden türe gidildikçe birey sayısı ve çeşitlilik azalır; gen benzerliği ve akrabalık artar.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 46"
+ },
+ {
+  "id": "s9-026",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Sınıflandırma",
+  "soru": "Kaplan sınıflandırmada hangi aileye aittir?",
+  "secenekler": [
+   "Kedigiller",
+   "Köpekgiller",
+   "Ayıgiller",
+   "Sansargiller"
+  ],
+  "dogru": 0,
+  "aciklama": "Kaplan (Panthera tigris) Etçiller takımında, Kedigiller (Felidae) ailesindedir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 46"
+ },
+ {
+  "id": "s9-027",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Dünyada yaklaşık kaç canlı türü keşfedilmiştir?",
+  "secenekler": [
+   "1,2 milyon",
+   "12 bin",
+   "120 bin",
+   "12 milyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Yaklaşık 1,2 milyon tür keşfedilmiştir ve her yıl yeni türler bulunmaktadır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 44"
+ },
+ {
+  "id": "s9-028",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Prokaryot hücre yapısındaki iki domain hangileridir?",
+  "secenekler": [
+   "Bakteriler ve arkeler",
+   "Arkeler ve ökaryotlar",
+   "Bakteriler ve protistler",
+   "Mantarlar ve bakteriler"
+  ],
+  "dogru": 0,
+  "aciklama": "Bakteriler ve arkeler prokaryottur; üçüncü domain ökaryotlardır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 51"
+ },
+ {
+  "id": "s9-029",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Moleküler düzeyde ökaryotlara daha çok benzeyen prokaryotlar hangileridir?",
+  "secenekler": [
+   "Arkeler",
+   "Bakteriler",
+   "Protistler",
+   "Algler"
+  ],
+  "dogru": 0,
+  "aciklama": "Arkeler prokaryot olmasına karşın moleküler düzeyde bakterilerden çok ökaryotlara benzer.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 52"
+ },
+ {
+  "id": "s9-030",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Ökaryotlarda DNA'nın sarıldığı proteinlere ne denir?",
+  "secenekler": [
+   "Histon",
+   "Aktin",
+   "Keratin",
+   "Hemoglobin"
+  ],
+  "dogru": 0,
+  "aciklama": "Ökaryot DNA'sı histon proteinlerine sarılarak bölünme sırasında sıkıca paketlenir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 51"
+ },
+ {
+  "id": "s9-031",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Bakterilerin genetik materyali nasıl bir yapıdadır?",
+  "secenekler": [
+   "Halkasal tek kromozom",
+   "Doğrusal çok kromozom",
+   "Çekirdek zarıyla çevrili",
+   "Histonlara sarılı"
+  ],
+  "dogru": 0,
+  "aciklama": "Bakterilerde genetik materyal halkasal yapıda büyük ve tek bir kromozomal DNA'dır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 51"
+ },
+ {
+  "id": "s9-032",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Amip hangi yapıyla hareket eder?",
+  "secenekler": [
+   "Yalancı ayak",
+   "Kamçı",
+   "Sil",
+   "Yüzgeç"
+  ],
+  "dogru": 0,
+  "aciklama": "Bazı protistler yalancı ayak, sil ya da kamçı adı verilen zar uzantılarıyla hareket eder.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 55"
+ },
+ {
+  "id": "s9-033",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Mantar hiflerinin oluşturduğu ağsı yapıya ne denir?",
+  "secenekler": [
+   "Miselyum",
+   "Spor",
+   "Liken",
+   "Kök"
+  ],
+  "dogru": 0,
+  "aciklama": "Hiflerin bir araya gelmesiyle oluşan ağsı yapıya miselyum denir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 57"
+ },
+ {
+  "id": "s9-034",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Kapalı tohumlularda embriyoyu besleyen depo dokuya ne denir?",
+  "secenekler": [
+   "Endosperm",
+   "Embriyo",
+   "İletim demeti",
+   "Miselyum"
+  ],
+  "dogru": 0,
+  "aciklama": "Tohum, embriyo ve onu besleyen endospermle kaplı yapıdır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 56"
+ },
+ {
+  "id": "s9-035",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Sinir sistemi ve ağız yapısının ilk görüldüğü hayvan grubu hangisidir?",
+  "secenekler": [
+   "Sölenterler",
+   "Süngerler",
+   "Solucanlar",
+   "Yumuşakçalar"
+  ],
+  "dogru": 0,
+  "aciklama": "Sölenterler hayvanlarda sinir sistemi ve ağız yapısının görüldüğü ilk gruptur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 58"
+ },
+ {
+  "id": "s9-036",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Hayvanlar âleminin en kalabalık grubu hangisidir?",
+  "secenekler": [
+   "Eklem bacaklılar",
+   "Yumuşakçalar",
+   "Derisi dikenliler",
+   "Süngerler"
+  ],
+  "dogru": 0,
+  "aciklama": "Eklem bacaklılar en kalabalık ve çeşidi en fazla olan hayvan gruplarındandır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 59"
+ },
+ {
+  "id": "s9-037",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Süngerler besinlerini nasıl alır?",
+  "secenekler": [
+   "Suyu süzerek",
+   "Avlanarak",
+   "Fotosentezle",
+   "Parazit olarak"
+  ],
+  "dogru": 0,
+  "aciklama": "Süngerler delikleriyle sudan plankton ve küçük canlıları süzerek beslenir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 58"
+ },
+ {
+  "id": "s9-038",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "kan",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Omurgalılarda oksijen taşıyan hemoglobin nerede bulunur?",
+  "secenekler": [
+   "Alyuvarlarda",
+   "Kan plazmasında",
+   "Akyuvarlarda",
+   "Lenf sıvısında"
+  ],
+  "dogru": 0,
+  "aciklama": "Kapalı dolaşımlı omurgalılarda hemoglobin alyuvarların içinde bulunur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 60"
+ },
+ {
+  "id": "s9-039",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "kan",
+  "konu": "Üç üst âlem sistemi",
+  "soru": "Memelilerde anne ile yavru arasında madde geçişini hangi yapı sağlar?",
+  "secenekler": [
+   "Plasenta",
+   "Embriyonik zar",
+   "Yumurta kabuğu",
+   "Göbek kordonu dışı"
+  ],
+  "dogru": 0,
+  "aciklama": "Plasenta yavru ile anne arasında besin ve atık geçişini sağlar.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 62"
+ },
+ {
+  "id": "s9-040",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Biyoçeşitlilik",
+  "soru": "Antalya semenderini keşfeden bilim insanı kimdir?",
+  "secenekler": [
+   "Muhtar Başoğlu",
+   "Bahtiye Mursaloğlu",
+   "Aziz Sancar",
+   "Akşemseddin"
+  ],
+  "dogru": 0,
+  "aciklama": "Muhtar Başoğlu Antalya semenderini, Bahtiye Mursaloğlu Konya avurtlağını bulmuştur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 67"
+ },
+ {
+  "id": "s9-041",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Biyoçeşitlilik",
+  "soru": "Türk hamsteri olarak da bilinen tür hangisidir?",
+  "secenekler": [
+   "Konya avurtlağı",
+   "Antalya semenderi",
+   "Van kedisi",
+   "Ankara keçisi"
+  ],
+  "dogru": 0,
+  "aciklama": "Prof. Bahtiye Mursaloğlu'nun bulduğu Konya avurtlağı Türk hamsteri olarak da bilinir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 67"
+ },
+ {
+  "id": "s9-042",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "İnorganik moleküller",
+  "soru": "Canlıların yapısında en çok bulunan inorganik madde hangisidir?",
+  "secenekler": [
+   "Su",
+   "Tuz",
+   "Mineral",
+   "Karbondioksit"
+  ],
+  "dogru": 0,
+  "aciklama": "Su doğada ve organizmaların yapısında en çok bulunan, hayati bir moleküldür.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 82"
+ },
+ {
+  "id": "s9-043",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "İnorganik moleküller",
+  "soru": "Su moleküllerinin birbirine tutunmasına ne denir?",
+  "secenekler": [
+   "Kohezyon",
+   "Adezyon",
+   "Ozmoz",
+   "Difüzyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Kohezyon su moleküllerinin bir arada kalmasını, adezyon başka yüzeylere tutunmasını sağlar.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 83"
+ },
+ {
+  "id": "s9-044",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "İnorganik moleküller",
+  "soru": "Bazı böceklerin su üstünde yürümesini sağlayan özellik hangisidir?",
+  "secenekler": [
+   "Yüzey gerilimi",
+   "Adezyon",
+   "Ozmotik basınç",
+   "Turgor"
+  ],
+  "dogru": 0,
+  "aciklama": "Su yüzeyindeki moleküllerin birbirine sıkıca tutunması yüzey gerilimini oluşturur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 87"
+ },
+ {
+  "id": "s9-045",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "İnorganik moleküller",
+  "soru": "Su molekülünün asimetrik yük dağılımına ne denir?",
+  "secenekler": [
+   "Polarite",
+   "Kohezyon",
+   "Hidroliz",
+   "Dehidrasyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Suyun asimetrik yapısı (polarite) diğer moleküllerle etkileşimini belirler.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 83"
+ },
+ {
+  "id": "s9-046",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "kan",
+  "konu": "İnorganik moleküller",
+  "soru": "Kanda oksijen taşınmasında görevli mineral hangisidir?",
+  "secenekler": [
+   "Demir",
+   "Kalsiyum",
+   "İyot",
+   "Flor"
+  ],
+  "dogru": 0,
+  "aciklama": "Demir hemoglobinin yapısında bulunur ve oksijen taşınmasında görev alır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 89"
+ },
+ {
+  "id": "s9-047",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Karbonhidratlar",
+  "soru": "Beş karbonlu monosakkaritlere ne ad verilir?",
+  "secenekler": [
+   "Pentoz",
+   "Heksoz",
+   "Disakkarit",
+   "Polisakkarit"
+  ],
+  "dogru": 0,
+  "aciklama": "Beş karbonlu monosakkaritler pentoz, altı karbonlular heksozdur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 92"
+ },
+ {
+  "id": "s9-048",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Karbonhidratlar",
+  "soru": "DNA'nın yapısındaki şeker hangisidir?",
+  "secenekler": [
+   "Deoksiriboz",
+   "Riboz",
+   "Glikoz",
+   "Fruktoz"
+  ],
+  "dogru": 0,
+  "aciklama": "Deoksiriboz DNA'nın, riboz ise RNA'nın yapısında bulunur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 93"
+ },
+ {
+  "id": "s9-049",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Karbonhidratlar",
+  "soru": "Balda ve meyvelerde doğal olarak bulunan heksoz hangisidir?",
+  "secenekler": [
+   "Fruktoz",
+   "Galaktoz",
+   "Riboz",
+   "Laktoz"
+  ],
+  "dogru": 0,
+  "aciklama": "Fruktoz meyvelerde, balda ve bazı sebzelerde doğal olarak bulunur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 93"
+ },
+ {
+  "id": "s9-050",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Karbonhidratlar",
+  "soru": "İki monosakkariti birleştiren bağın adı nedir?",
+  "secenekler": [
+   "Glikozit bağı",
+   "Peptit bağı",
+   "Ester bağı",
+   "Hidrojen bağı"
+  ],
+  "dogru": 0,
+  "aciklama": "Disakkaritler iki monosakkaridin glikozit bağıyla birleşmesiyle oluşur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 93"
+ },
+ {
+  "id": "s9-051",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Karbonhidratlar",
+  "soru": "Monomerler birleşirken su çıkmasına ne ad verilir?",
+  "secenekler": [
+   "Dehidrasyon",
+   "Hidroliz",
+   "Denatürasyon",
+   "Oksidasyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Monomerler polimer oluştururken genellikle su çıkar; bu sürece dehidrasyon denir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 92"
+ },
+ {
+  "id": "s9-052",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Karbonhidratlar",
+  "soru": "Bitki hücre duvarına destek sağlayan polisakkarit hangisidir?",
+  "secenekler": [
+   "Selüloz",
+   "Glikojen",
+   "Nişasta",
+   "Kitin"
+  ],
+  "dogru": 0,
+  "aciklama": "Selüloz glikoz polimerlerinden oluşan lifli yapıda bir polisakkarittir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 95"
+ },
+ {
+  "id": "s9-053",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Karbonhidratlar",
+  "soru": "Yapısal polisakkaritlere hangi ikisi örnektir?",
+  "secenekler": [
+   "Selüloz ve kitin",
+   "Glikojen ve nişasta",
+   "Nişasta ve selüloz",
+   "Glikojen ve kitin"
+  ],
+  "dogru": 0,
+  "aciklama": "Glikojen ve nişasta depo; selüloz ve kitin yapısal polisakkarittir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 94"
+ },
+ {
+  "id": "s9-054",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Lipitler",
+  "soru": "Karbonları arasında çift bağ bulunan yağ asidine ne denir?",
+  "secenekler": [
+   "Doymamış yağ asidi",
+   "Doymuş yağ asidi",
+   "Trigliserit",
+   "Steroit"
+  ],
+  "dogru": 0,
+  "aciklama": "Çift bağ içeren yağ asitleri yeterli hidrojen içermez ve doymamış olarak adlandırılır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 96"
+ },
+ {
+  "id": "s9-055",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Lipitler",
+  "soru": "Trigliseritin yapısında gliserole kaç yağ asidi bağlıdır?",
+  "secenekler": [
+   "Üç",
+   "Bir",
+   "İki",
+   "Dört"
+  ],
+  "dogru": 0,
+  "aciklama": "Trigliseritler gliserole bağlı üç yağ asidinden oluşur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 97"
+ },
+ {
+  "id": "s9-056",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Lipitler",
+  "soru": "Hücre zarının temel yapısını oluşturan lipit hangisidir?",
+  "secenekler": [
+   "Fosfolipit",
+   "Trigliserit",
+   "Kolesterol",
+   "Mum"
+  ],
+  "dogru": 0,
+  "aciklama": "Fosfolipitler hidrofilik baş ve hidrofobik kuyruklarıyla zarın çift katmanını oluşturur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 91"
+ },
+ {
+  "id": "s9-057",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Lipitler",
+  "soru": "Hücre zarında kolesterol artarsa ne olur?",
+  "secenekler": [
+   "Akışkanlık azalır",
+   "Akışkanlık artar",
+   "Zar yırtılır",
+   "Geçirgenlik artar"
+  ],
+  "dogru": 0,
+  "aciklama": "Zardaki kolesterol miktarı arttığında zarın akışkanlığı azalır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 97"
+ },
+ {
+  "id": "s9-058",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Proteinler",
+  "soru": "Amino asitler arasında kurulan bağa ne ad verilir?",
+  "secenekler": [
+   "Peptit bağı",
+   "Glikozit bağı",
+   "Ester bağı",
+   "Fosfodiester bağı"
+  ],
+  "dogru": 0,
+  "aciklama": "Amino asitler polimerleşirken aralarında peptit bağı oluşur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 98"
+ },
+ {
+  "id": "s9-059",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Proteinler",
+  "soru": "Amino asitleri birleştirerek protein sentezleyen yapı hangisidir?",
+  "secenekler": [
+   "Ribozom",
+   "Lizozom",
+   "Golgi aygıtı",
+   "Sentrozom"
+  ],
+  "dogru": 0,
+  "aciklama": "Ribozomlar amino asitleri peptit bağıyla bağlayarak polipeptit zincirleri oluşturur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 98"
+ },
+ {
+  "id": "s9-060",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Proteinler",
+  "soru": "Bozulan proteinin yeniden üç boyutlu yapı kazanmasına ne denir?",
+  "secenekler": [
+   "Renatürasyon",
+   "Denatürasyon",
+   "Dehidrasyon",
+   "Hidroliz"
+  ],
+  "dogru": 0,
+  "aciklama": "Proteinin bozulmuş yapısını yeniden kazanması renatürasyondur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 98"
+ },
+ {
+  "id": "s9-061",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Enzimler",
+  "soru": "Tepkimeyi hızlandırıp kendisi değişmeyen maddeye ne denir?",
+  "secenekler": [
+   "Katalizör",
+   "Substrat",
+   "Ürün",
+   "İnhibitör"
+  ],
+  "dogru": 0,
+  "aciklama": "Katalizör tepkime hızını artırır, tepkime sonunda yapısı değişmez.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 99"
+ },
+ {
+  "id": "s9-062",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Enzimler",
+  "soru": "Enzimlerin şekil değiştirerek substrata uymasına ne denir?",
+  "secenekler": [
+   "İndüklenmiş uyum",
+   "Anahtar-kilit",
+   "Denatürasyon",
+   "Geri bildirim"
+  ],
+  "dogru": 0,
+  "aciklama": "Enzim üç boyutlu yapısını değiştirip substrata uyarsa indüklenmiş uyum modeli geçerlidir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 99"
+ },
+ {
+  "id": "s9-063",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Enzimler",
+  "soru": "Organik yapılı kofaktöre ne ad verilir?",
+  "secenekler": [
+   "Koenzim",
+   "Apoenzim",
+   "Substrat",
+   "Holoenzim"
+  ],
+  "dogru": 0,
+  "aciklama": "Kofaktör organik bir molekülse koenzim olarak adlandırılır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 100"
+ },
+ {
+  "id": "s9-064",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Enzimler",
+  "soru": "Enzimler tepkimelerin neyini düşürür?",
+  "secenekler": [
+   "Aktivasyon enerjisini",
+   "Sıcaklığını",
+   "Ürün miktarını",
+   "pH değerini"
+  ],
+  "dogru": 0,
+  "aciklama": "Enzimler aktivasyon enerjisini düşürerek tepkimeleri hızlandırır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 101"
+ },
+ {
+  "id": "s9-065",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Enzimler",
+  "soru": "Metabolik yolda son ürün fazlası genellikle hangi enzimi baskılar?",
+  "secenekler": [
+   "İlk enzimi",
+   "Son enzimi",
+   "Ortadaki enzimi",
+   "Bütün enzimleri"
+  ],
+  "dogru": 0,
+  "aciklama": "Negatif geri bildirimde aşırı son ürün genellikle yolun ilk enzimini baskılar.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 101"
+ },
+ {
+  "id": "s9-066",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Enzimler",
+  "soru": "Enzimin en aktif olduğu sıcaklığa ne denir?",
+  "secenekler": [
+   "Optimum sıcaklık",
+   "Kaynama noktası",
+   "Donma noktası",
+   "Aktivasyon sıcaklığı"
+  ],
+  "dogru": 0,
+  "aciklama": "Optimum sıcaklıktan sonra protein yapılı enzim denatüre olur ve aktivitesi düşer.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 102"
+ },
+ {
+  "id": "s9-067",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Enzimler",
+  "soru": "Hücre içi enzimlerin çoğunun optimum pH aralığı nedir?",
+  "secenekler": [
+   "6-8",
+   "1-3",
+   "10-12",
+   "3-5"
+  ],
+  "dogru": 0,
+  "aciklama": "Hücre içindeki birçok enzimin optimum pH değeri 6-8 arasındadır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 102"
+ },
+ {
+  "id": "s9-068",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Nükleik asitler",
+  "soru": "DNA'da bulunup RNA'da bulunmayan baz hangisidir?",
+  "secenekler": [
+   "Timin",
+   "Adenin",
+   "Guanin",
+   "Sitozin"
+  ],
+  "dogru": 0,
+  "aciklama": "Timin yalnızca DNA'da, urasil yalnızca RNA'da bulunur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 104"
+ },
+ {
+  "id": "s9-069",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Nükleik asitler",
+  "soru": "DNA'da guanin ile sitozin arasında kaç hidrojen bağı vardır?",
+  "secenekler": [
+   "Üç",
+   "İki",
+   "Bir",
+   "Dört"
+  ],
+  "dogru": 0,
+  "aciklama": "A ile T arasında iki, G ile C arasında üç hidrojen bağı bulunur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 105"
+ },
+ {
+  "id": "s9-070",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Nükleik asitler",
+  "soru": "Çift sarmal DNA'da pürin sayısı neye eşittir?",
+  "secenekler": [
+   "Pirimidin sayısına",
+   "Şeker sayısının yarısına",
+   "Fosfat sayısının yarısına",
+   "Urasil sayısına"
+  ],
+  "dogru": 0,
+  "aciklama": "Komplementer eşleşme nedeniyle A+G toplamı C+T toplamına eşittir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 105"
+ },
+ {
+  "id": "s9-071",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Vitaminler",
+  "soru": "İnsanların üretemediği askorbik asit hangi vitamindir?",
+  "secenekler": [
+   "C vitamini",
+   "A vitamini",
+   "D vitamini",
+   "K vitamini"
+  ],
+  "dogru": 0,
+  "aciklama": "C vitamini (askorbik asit) insanlar tarafından üretilemez.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 106"
+ },
+ {
+  "id": "s9-072",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Vitaminler",
+  "soru": "Görme pigmentinin yapısına katılan vitamin hangisidir?",
+  "secenekler": [
+   "A vitamini",
+   "C vitamini",
+   "K vitamini",
+   "B vitamini"
+  ],
+  "dogru": 0,
+  "aciklama": "A vitamini türevi retinoidler gözde ışığın algılanmasında görev alır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 106"
+ },
+ {
+  "id": "s9-073",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Vitaminler",
+  "soru": "Kolajen sentezinde görev alan vitamin hangisidir?",
+  "secenekler": [
+   "C vitamini",
+   "D vitamini",
+   "K vitamini",
+   "A vitamini"
+  ],
+  "dogru": 0,
+  "aciklama": "C vitamini cilt, kemik ve dişlerin yapısal proteini kolajenin sentezinde görev alır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 107"
+ },
+ {
+  "id": "s9-074",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Organik moleküllerin tayini",
+  "soru": "Nişasta hangi ayıraçla mavi-mor renk verir?",
+  "secenekler": [
+   "Lugol",
+   "Biüret",
+   "Sudan III",
+   "Benedict"
+  ],
+  "dogru": 0,
+  "aciklama": "İyot çözeltisi (Lugol) nişastayla mavi-mor renk oluşturur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 110"
+ },
+ {
+  "id": "s9-075",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Organik moleküllerin tayini",
+  "soru": "Proteinlerin tayininde kullanılan ayıraç hangisidir?",
+  "secenekler": [
+   "Biüret",
+   "Lugol",
+   "Benedict",
+   "Sudan III"
+  ],
+  "dogru": 0,
+  "aciklama": "Biüret ayıracı proteinlerle mor renk verir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 109"
+ },
+ {
+  "id": "s9-076",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Organik moleküllerin tayini",
+  "soru": "Glikoz Benedict çözeltisiyle hangi rengi verir?",
+  "secenekler": [
+   "Kiremit kırmızısı",
+   "Mavi-mor",
+   "Siyah",
+   "Açık mavi"
+  ],
+  "dogru": 0,
+  "aciklama": "Benedict ve Fehling çözeltileri glikoz ve fruktozla kiremit kırmızısı renk verir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 110"
+ },
+ {
+  "id": "s9-077",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Organik moleküllerin tayini",
+  "soru": "Yağların tayininde kullanılan ayıraç hangisidir?",
+  "secenekler": [
+   "Sudan III",
+   "Biüret",
+   "Lugol",
+   "Benedict"
+  ],
+  "dogru": 0,
+  "aciklama": "Sudan III ve Sudan IV yağlarla kırmızı ya da turuncu renk verir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 110"
+ },
+ {
+  "id": "s9-078",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Organik moleküllerin tayini",
+  "soru": "Glikojen Lugol ile hangi rengi verir?",
+  "secenekler": [
+   "Kahverengi-kırmızı",
+   "Mavi-mor",
+   "Sarı",
+   "Siyah"
+  ],
+  "dogru": 0,
+  "aciklama": "Lugol nişastayla mavi-mor, glikojenle kahverengi-kırmızı renk verir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 110"
+ },
+ {
+  "id": "s9-079",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Hücre ve alt birimleri",
+  "soru": "Prokaryot ve ökaryotların ortak organeli hangisidir?",
+  "secenekler": [
+   "Ribozom",
+   "Mitokondri",
+   "Golgi aygıtı",
+   "Lizozom"
+  ],
+  "dogru": 0,
+  "aciklama": "Ribozomlar bütün hücrelerde bulunur ve protein sentezler.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 123"
+ },
+ {
+  "id": "s9-080",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Hücre ve alt birimleri",
+  "soru": "Hayvan hücrelerinde zara bağlı karbohidratların görevi nedir?",
+  "secenekler": [
+   "Hücrelerin tanınması",
+   "Enerji üretimi",
+   "Protein sentezi",
+   "Madde depolama"
+  ],
+  "dogru": 0,
+  "aciklama": "Zardaki proteinlere ve lipitlere bağlı karbohidratlar hücrelerin birbirini tanımasını sağlar.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 124"
+ },
+ {
+  "id": "s9-081",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Hücre ve alt birimleri",
+  "soru": "Ribozomun yapısında hangi iki molekül bulunur?",
+  "secenekler": [
+   "RNA ve protein",
+   "DNA ve lipit",
+   "Glikojen ve protein",
+   "DNA ve RNA"
+  ],
+  "dogru": 0,
+  "aciklama": "Ribozomlar RNA ve protein içerikli iki alt birimden oluşur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 125"
+ },
+ {
+  "id": "s9-082",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Hücre ve alt birimleri",
+  "soru": "Ribozom yapım merkezi olarak bilinen yapı hangisidir?",
+  "secenekler": [
+   "Çekirdekçik",
+   "Çekirdek zarfı",
+   "Nükleoplazma",
+   "Kromatin"
+  ],
+  "dogru": 0,
+  "aciklama": "Çekirdekçik çekirdek içinde yoğun yapıdaki ribozom yapım merkezidir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 126"
+ },
+ {
+  "id": "s9-083",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Hücre ve alt birimleri",
+  "soru": "Hücrenin zar fabrikası olarak görev yapan yapı hangisidir?",
+  "secenekler": [
+   "Granüllü ER",
+   "Golgi aygıtı",
+   "Lizozom",
+   "Peroksizom"
+  ],
+  "dogru": 0,
+  "aciklama": "GER salgı proteinleri yapar ve hücrenin zar fabrikası olarak görev yapar.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 126"
+ },
+ {
+  "id": "s9-084",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Hücre ve alt birimleri",
+  "soru": "Salgı yapan hücrelerde bol bulunan, paketleme yapan organel hangisidir?",
+  "secenekler": [
+   "Golgi aygıtı",
+   "Lizozom",
+   "Mitokondri",
+   "Sentrozom"
+  ],
+  "dogru": 0,
+  "aciklama": "Golgi aygıtı ER'de üretilen maddeleri işler, depolar ve dağıtır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 127"
+ },
+ {
+  "id": "s9-085",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Hücre ve alt birimleri",
+  "soru": "Hidrojen peroksit oluşan oksidasyonlarda görevli organel hangisidir?",
+  "secenekler": [
+   "Peroksizom",
+   "Lizozom",
+   "Ribozom",
+   "Koful"
+  ],
+  "dogru": 0,
+  "aciklama": "Peroksizomlar yağ asitlerinin oksidasyonunda görev alır; bu sırada hidrojen peroksit oluşur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 128"
+ },
+ {
+  "id": "s9-086",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Hücre ve alt birimleri",
+  "soru": "Mitokondri iç zarının kıvrımlarına ne denir?",
+  "secenekler": [
+   "Krista",
+   "Matriks",
+   "Granum",
+   "Stroma"
+  ],
+  "dogru": 0,
+  "aciklama": "İç zarın kıvrımlı yapısına krista denir; burada ATP sentezleyen proteinler bulunur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 129"
+ },
+ {
+  "id": "s9-087",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Hücre ve alt birimleri",
+  "soru": "Mitokondrinin ana görevi nedir?",
+  "secenekler": [
+   "ATP üretmek",
+   "Protein sentezi",
+   "Fotosentez",
+   "Hücre bölünmesi"
+  ],
+  "dogru": 0,
+  "aciklama": "Mitokondrinin ana görevi ATP üretmektir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 129"
+ },
+ {
+  "id": "s9-088",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Hücre ve alt birimleri",
+  "soru": "Kloroplastın içini dolduran sıvıya ne denir?",
+  "secenekler": [
+   "Stroma",
+   "Matriks",
+   "Sitoplazma",
+   "Nükleoplazma"
+  ],
+  "dogru": 0,
+  "aciklama": "Kloroplastın içini dolduran sıvı stroma, mitokondrininki matrikstir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 130"
+ },
+ {
+  "id": "s9-089",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Hücre ve alt birimleri",
+  "soru": "Tilakoitlerin üst üste dizilmesiyle oluşan yapıya ne denir?",
+  "secenekler": [
+   "Granum",
+   "Krista",
+   "Stroma",
+   "Matriks"
+  ],
+  "dogru": 0,
+  "aciklama": "Tilakoitlerin sütunlar hâlinde dizilmesiyle granumlar oluşur.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 130"
+ },
+ {
+  "id": "s9-090",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Hücre zarından madde geçişleri",
+  "soru": "Hangi madde geçişinde ATP harcanır?",
+  "secenekler": [
+   "Aktif taşıma",
+   "Difüzyon",
+   "Ozmoz",
+   "Kolaylaştırılmış difüzyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Aktif taşımada maddeler az yoğundan çok yoğuna ATP ve pompa proteinleriyle taşınır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 135"
+ },
+ {
+  "id": "s9-091",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Hücre zarından madde geçişleri",
+  "soru": "Hangi madde geçişi cansız ortamlarda da gerçekleşir?",
+  "secenekler": [
+   "Difüzyon",
+   "Aktif taşıma",
+   "Endositoz",
+   "Ekzositoz"
+  ],
+  "dogru": 0,
+  "aciklama": "Pasif taşıma enerji gerektirmediği için canlı ve cansız ortamlarda gerçekleşir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 136"
+ },
+ {
+  "id": "s9-092",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Hücre zarından madde geçişleri",
+  "soru": "Ozmozda su hangi yöne hareket eder?",
+  "secenekler": [
+   "Az yoğundan çok yoğuna",
+   "Çok yoğundan az yoğuna",
+   "Hücre dışına daima",
+   "Hücre içine daima"
+  ],
+  "dogru": 0,
+  "aciklama": "Ozmozda su, çözünen madde yoğunluğu az olan ortamdan çok olana geçer.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 138"
+ },
+ {
+  "id": "s9-093",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Hücre zarından madde geçişleri",
+  "soru": "Hipertonik ortamda hücrenin su kaybetmesine ne denir?",
+  "secenekler": [
+   "Plazmoliz",
+   "Turgor",
+   "Deplazmoliz",
+   "Hemoliz"
+  ],
+  "dogru": 0,
+  "aciklama": "Hipertonik ortamdaki hücre su kaybeder ve büzüşür; buna plazmoliz denir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 138"
+ },
+ {
+  "id": "s9-094",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Hücre zarından madde geçişleri",
+  "soru": "Hipotonik ortamda su alarak şişen hücrenin durumu nedir?",
+  "secenekler": [
+   "Turgor",
+   "Plazmoliz",
+   "Ozmotik denge",
+   "Büzülme"
+  ],
+  "dogru": 0,
+  "aciklama": "Hipotonik çözeltideki hücre su alarak şişer ve turgor durumuna geçer.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 139"
+ },
+ {
+  "id": "s9-095",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Hücre zarından madde geçişleri",
+  "soru": "Hücreyle aynı madde yoğunluğundaki çözeltiye ne denir?",
+  "secenekler": [
+   "İzotonik",
+   "Hipertonik",
+   "Hipotonik",
+   "Ozmotik"
+  ],
+  "dogru": 0,
+  "aciklama": "Hücre içi sıvıyla eş yoğunluktaki çözelti izotonik çözeltidir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 138"
+ },
+ {
+  "id": "s9-096",
+  "sinif": 9,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Hücre zarından madde geçişleri",
+  "soru": "Amipin beslenmesi hangi yolla gerçekleşir?",
+  "secenekler": [
+   "Endositoz",
+   "Ekzositoz",
+   "Ozmoz",
+   "Difüzyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Amip besinlerini zarıyla sararak endositozla hücre içine alır.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 140"
+ },
+ {
+  "id": "s9-097",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Hücre zarından madde geçişleri",
+  "soru": "Ekzositozda hücre zarının yüzeyine ne olur?",
+  "secenekler": [
+   "Büyür",
+   "Küçülür",
+   "Değişmez",
+   "Yırtılır"
+  ],
+  "dogru": 0,
+  "aciklama": "Ekzositozda zarlı keseler hücre zarıyla birleştiği için zar yüzeyi büyür.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 140"
+ },
+ {
+  "id": "s9-098",
+  "sinif": 9,
+  "zorluk": "zor",
+  "bolge": "bosaltim",
+  "konu": "Hücre zarından madde geçişleri",
+  "soru": "Böbrekte yararlı maddelerin kana geri emilimi hangi yolla olur?",
+  "secenekler": [
+   "Aktif taşıma",
+   "Ozmoz",
+   "Difüzyon",
+   "Ekzositoz"
+  ],
+  "dogru": 0,
+  "aciklama": "Böbrekten süzülen yararlı moleküllerin kana geri emilimi aktif taşımayla gerçekleşir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 139"
+ },
+ {
+  "id": "s9-099",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Hücre, doku, organ ve sistemler",
+  "soru": "Aynı görev için bir araya gelmiş hücre topluluğuna ne denir?",
+  "secenekler": [
+   "Doku",
+   "Organ",
+   "Sistem",
+   "Organizma"
+  ],
+  "dogru": 0,
+  "aciklama": "Belirli bir görevi yapmak üzere bir araya gelmiş hücrelerin oluşturduğu yapıya doku denir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 150"
+ },
+ {
+  "id": "s9-100",
+  "sinif": 9,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Hücre, doku, organ ve sistemler",
+  "soru": "Organizma düzeyinde organizasyonun ilk basamağı hangisidir?",
+  "secenekler": [
+   "Hücre",
+   "Doku",
+   "Organ",
+   "Molekül"
+  ],
+  "dogru": 0,
+  "aciklama": "Organizma düzeyinde organizasyonun ilk basamağı hücredir.",
+  "kaynak": "9. sınıf Biyoloji ders kitabı (MEB), s. 150"
+ },
+ {
+  "id": "s10-001",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Canlılık için enerji ve ATP",
+  "soru": "ATP'nin yapısında kaç fosfat grubu bulunur?",
+  "secenekler": [
+   "Üç",
+   "Bir",
+   "İki",
+   "Dört"
+  ],
+  "dogru": 0,
+  "aciklama": "ATP adenin, riboz ve üç fosfat grubundan oluşur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 18"
+ },
+ {
+  "id": "s10-002",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Canlılık için enerji ve ATP",
+  "soru": "ATP'nin yapısındaki şeker hangisidir?",
+  "secenekler": [
+   "Riboz",
+   "Deoksiriboz",
+   "Glikoz",
+   "Fruktoz"
+  ],
+  "dogru": 0,
+  "aciklama": "ATP adenin bazı, bir riboz şekeri ve üç fosfattan oluşan bir nükleotittir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 18"
+ },
+ {
+  "id": "s10-003",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Canlılık için enerji ve ATP",
+  "soru": "ATP'de riboz ile fosfat arasındaki bağ hangisidir?",
+  "secenekler": [
+   "Ester bağı",
+   "Glikozit bağı",
+   "Peptit bağı",
+   "Hidrojen bağı"
+  ],
+  "dogru": 0,
+  "aciklama": "Adenin ile riboz arasında glikozit, riboz ile fosfat arasında ester bağı bulunur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 18"
+ },
+ {
+  "id": "s10-004",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Canlılık için enerji ve ATP",
+  "soru": "Enerjinin açığa çıktığı tepkimelere ne ad verilir?",
+  "secenekler": [
+   "Ekzergonik",
+   "Endergonik",
+   "Fosforilasyon",
+   "Anabolik"
+  ],
+  "dogru": 0,
+  "aciklama": "Enerji veren tepkimeler ekzergonik, enerji alan tepkimeler endergoniktir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 19"
+ },
+ {
+  "id": "s10-005",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Canlılık için enerji ve ATP",
+  "soru": "ADP'ye fosfat eklenerek ATP sentezlenmesine ne denir?",
+  "secenekler": [
+   "Fosforilasyon",
+   "Defosforilasyon",
+   "Hidroliz",
+   "Fotoliz"
+  ],
+  "dogru": 0,
+  "aciklama": "ADP'ye enerji ve inorganik fosfat eklenmesiyle ATP sentezi fosforilasyondur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 19"
+ },
+ {
+  "id": "s10-006",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Canlılık için enerji ve ATP",
+  "soru": "ATP'nin hidrolizinde hangi ürünler oluşur?",
+  "secenekler": [
+   "ADP ve inorganik fosfat",
+   "AMP ve adenin",
+   "Adenozin ve riboz",
+   "Glikoz ve fosfat"
+  ],
+  "dogru": 0,
+  "aciklama": "Bir ATP hidrolizinde ADP, inorganik fosfat ve serbest enerji açığa çıkar.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 19"
+ },
+ {
+  "id": "s10-007",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Canlılık için enerji ve ATP",
+  "soru": "ATP hücreler arasında aktarılabilir mi?",
+  "secenekler": [
+   "Hayır, aktarılamaz",
+   "Evet, kanla taşınır",
+   "Evet, lenfle taşınır",
+   "Yalnız bitkilerde aktarılır"
+  ],
+  "dogru": 0,
+  "aciklama": "ATP depolanamaz ve bir hücreden diğerine aktarılamaz; her hücre kendi ATP'sini üretir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 20"
+ },
+ {
+  "id": "s10-008",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Işık enerjisiyle inorganik maddelerden organik madde üretimine ne denir?",
+  "secenekler": [
+   "Fotosentez",
+   "Kemosentez",
+   "Fermantasyon",
+   "Solunum"
+  ],
+  "dogru": 0,
+  "aciklama": "Işık enerjisiyle CO₂ ve sudan organik madde sentezi fotosentezdir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 23"
+ },
+ {
+  "id": "s10-009",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Enerjiyi ışıktan sağlayarak besin üreten canlılara ne denir?",
+  "secenekler": [
+   "Fotoototrof",
+   "Kemoototrof",
+   "Heterotrof",
+   "Ayrıştırıcı"
+  ],
+  "dogru": 0,
+  "aciklama": "Organik madde sentezinde enerjisini ışıktan sağlayan canlılar fotoototroftur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 23"
+ },
+ {
+  "id": "s10-010",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Fotosentezde görev yapan temel pigment hangisidir?",
+  "secenekler": [
+   "Klorofil",
+   "Karoten",
+   "Likopen",
+   "Hemoglobin"
+  ],
+  "dogru": 0,
+  "aciklama": "Temel pigment klorofildir; yardımcı pigmentler de ışık soğurur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 24"
+ },
+ {
+  "id": "s10-011",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Suyun ışıkla parçalanmasına ne ad verilir?",
+  "secenekler": [
+   "Fotoliz",
+   "Hidroliz",
+   "Fosforilasyon",
+   "Glikoliz"
+  ],
+  "dogru": 0,
+  "aciklama": "Fotolizde su; elektron, hidrojen iyonu ve oksijene ayrılır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 25"
+ },
+ {
+  "id": "s10-012",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Fotosentezde açığa çıkan oksijenin kaynağı nedir?",
+  "secenekler": [
+   "Su",
+   "Karbondioksit",
+   "Glikoz",
+   "Klorofil"
+  ],
+  "dogru": 0,
+  "aciklama": "Fotolizde su moleküllerinden oksijen açığa çıkar.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 25"
+ },
+ {
+  "id": "s10-013",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Işığa bağlı evrede NADP⁺ neye dönüşür?",
+  "secenekler": [
+   "NADPH",
+   "NAD⁺",
+   "FADH₂",
+   "ATP"
+  ],
+  "dogru": 0,
+  "aciklama": "Sudan serbest kalan elektronlar NADP⁺'yı indirgeyerek NADPH'a dönüştürür.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 25"
+ },
+ {
+  "id": "s10-014",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Calvin döngüsü kloroplastın neresinde gerçekleşir?",
+  "secenekler": [
+   "Stroma",
+   "Granum",
+   "Krista",
+   "Matriks"
+  ],
+  "dogru": 0,
+  "aciklama": "Işıktan bağımsız evre ökaryotlarda kloroplastın stromasında gerçekleşir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 26"
+ },
+ {
+  "id": "s10-015",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Calvin döngüsü ışığa bağlı evrenin hangi ürünlerini kullanır?",
+  "secenekler": [
+   "ATP ve NADPH",
+   "Oksijen ve su",
+   "Klorofil ve ETS",
+   "Glikoz ve oksijen"
+  ],
+  "dogru": 0,
+  "aciklama": "Işığa bağlı evrede üretilen ATP ve NADPH, CO₂ ile birleşerek organik madde sentezinde kullanılır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 26"
+ },
+ {
+  "id": "s10-016",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Prokaryotlarda ışıktan bağımsız evre nerede gerçekleşir?",
+  "secenekler": [
+   "Sitoplazmada",
+   "Stromada",
+   "Mitokondride",
+   "Çekirdekte"
+  ],
+  "dogru": 0,
+  "aciklama": "Prokaryotlarda kloroplast olmadığı için Calvin döngüsü sitoplazmada gerçekleşir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 26"
+ },
+ {
+  "id": "s10-017",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Lipitlerin sentezine katılan fotosentez ara ürünü hangisidir?",
+  "secenekler": [
+   "PGAL",
+   "NADPH",
+   "ATP",
+   "Oksijen"
+  ],
+  "dogru": 0,
+  "aciklama": "PGAL yağ asidi ve gliserol oluşumuna katılır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 27"
+ },
+ {
+  "id": "s10-018",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Fotosentez en düşük hızda hangi ışıkta gerçekleşir?",
+  "secenekler": [
+   "Yeşil",
+   "Kırmızı",
+   "Mavi",
+   "Mor"
+  ],
+  "dogru": 0,
+  "aciklama": "Klorofil yeşil ışığı çok az soğurduğundan fotosentez yeşil ışıkta en yavaştır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 28"
+ },
+ {
+  "id": "s10-019",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Engelmann deneyinde bakteriler hangi ışıklarda kümelendi?",
+  "secenekler": [
+   "Mor, mavi ve kırmızı",
+   "Yeşil ve sarı",
+   "Yalnız yeşil",
+   "Turuncu ve sarı"
+  ],
+  "dogru": 0,
+  "aciklama": "Oksijenli solunum yapan bakteriler, fotosentezin hızlı olduğu mor, mavi ve kırmızı ışıkta kümelendi.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 29"
+ },
+ {
+  "id": "s10-020",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "CO₂ arttıkça fotosentez hızı nasıl değişir?",
+  "secenekler": [
+   "Bir değere kadar artar",
+   "Sürekli artar",
+   "Hemen azalır",
+   "Hiç değişmez"
+  ],
+  "dogru": 0,
+  "aciklama": "CO₂ arttıkça hız belirli bir değere kadar artar, sonra sabit kalır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 29"
+ },
+ {
+  "id": "s10-021",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Klorofilin yapısında bulunan mineral hangisidir?",
+  "secenekler": [
+   "Magnezyum",
+   "Demir",
+   "Kükürt",
+   "Potasyum"
+  ],
+  "dogru": 0,
+  "aciklama": "Magnezyum klorofilin yapısındadır; demir klorofil sentezinde rol oynar.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 30"
+ },
+ {
+  "id": "s10-022",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Bitkilerin havaya oksijen verdiğini ilk gözlemleyen kimdir?",
+  "secenekler": [
+   "Priestley",
+   "Ingenhousz",
+   "Engelmann",
+   "Calvin"
+  ],
+  "dogru": 0,
+  "aciklama": "Priestley kirlenen havanın bitkilerle temizlendiğini gösterdi.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 33"
+ },
+ {
+  "id": "s10-023",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Fotosentez",
+  "soru": "Fotosentez için ışığın gerektiğini gösteren bilim insanı kimdir?",
+  "secenekler": [
+   "Jan Ingenhousz",
+   "Joseph Priestley",
+   "Theodor Engelmann",
+   "Melvin Calvin"
+  ],
+  "dogru": 0,
+  "aciklama": "Ingenhousz yalnız yeşil kısımların ışıkta fotosentez yaptığını gösterdi.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 34"
+ },
+ {
+  "id": "s10-024",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Kemosentez",
+  "soru": "İnorganik madde oksidasyonundan enerji alarak besin üretmeye ne denir?",
+  "secenekler": [
+   "Kemosentez",
+   "Fotosentez",
+   "Fermantasyon",
+   "Sindirim"
+  ],
+  "dogru": 0,
+  "aciklama": "Bazı prokaryotlar inorganik maddeleri oksitleyerek elde ettikleri enerjiyle organik madde üretir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 39"
+ },
+ {
+  "id": "s10-025",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Kemosentez",
+  "soru": "Besinini kemosentezle üreten canlılara ne denir?",
+  "secenekler": [
+   "Kemoototrof",
+   "Fotoototrof",
+   "Heterotrof",
+   "Parazit"
+  ],
+  "dogru": 0,
+  "aciklama": "Besinlerini kemosentezle üreten canlılar kemoototroftur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 39"
+ },
+ {
+  "id": "s10-026",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Kemosentez",
+  "soru": "Kemosentez yapan canlılar hangi gruptadır?",
+  "secenekler": [
+   "Bazı prokaryotlar",
+   "Bütün bitkiler",
+   "Mantarlar",
+   "Hayvanlar"
+  ],
+  "dogru": 0,
+  "aciklama": "Kemosentezi yalnızca bazı prokaryot canlılar yapar.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 39"
+ },
+ {
+  "id": "s10-027",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Kemosentez",
+  "soru": "Okyanus tabanında kemosentetik canlıların yaşadığı yerlere ne denir?",
+  "secenekler": [
+   "Hidrotermal baca",
+   "Mercan resifi",
+   "Sulak alan",
+   "Haliç"
+  ],
+  "dogru": 0,
+  "aciklama": "Hidrotermal bacalar 1977'de Galapagos açıklarında okyanus tabanında keşfedildi.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 37"
+ },
+ {
+  "id": "s10-028",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "agiz",
+  "konu": "Sindirim",
+  "soru": "Büyük besinlerin yapı taşlarına parçalanmasına ne denir?",
+  "secenekler": [
+   "Sindirim",
+   "Emilim",
+   "Boşaltım",
+   "Solunum"
+  ],
+  "dogru": 0,
+  "aciklama": "Sindirimle besinler hücre zarından geçebilecek yapı taşlarına ayrılır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 44"
+ },
+ {
+  "id": "s10-029",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "mide",
+  "konu": "Sindirim",
+  "soru": "Geviş getirenlerde selülozu sindiren enzimleri kim üretir?",
+  "secenekler": [
+   "Mikroorganizmalar",
+   "Mide bezleri",
+   "Pankreas",
+   "Tükürük bezleri"
+  ],
+  "dogru": 0,
+  "aciklama": "Midede yaşayan mikroorganizmaların enzimleri selülozu sindirir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 40"
+ },
+ {
+  "id": "s10-030",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "agiz",
+  "konu": "İnsanda sindirim",
+  "soru": "Yetişkin bir insanda kaç diş bulunur?",
+  "secenekler": [
+   "32",
+   "28",
+   "20",
+   "36"
+  ],
+  "dogru": 0,
+  "aciklama": "Yetişkin bir insanın ağzında toplam 32 diş bulunur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 45"
+ },
+ {
+  "id": "s10-031",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "kalinbagirsak",
+  "konu": "Sindirim",
+  "soru": "Otçullarda sindirim kanalının uzun olmasının yararı nedir?",
+  "secenekler": [
+   "Emilim yüzeyi artar",
+   "Sindirim hızlanır",
+   "Enzim azalır",
+   "Dişler küçülür"
+  ],
+  "dogru": 0,
+  "aciklama": "Uzun sindirim kanalı sindirime zaman ve emilime geniş yüzey sağlar.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 47"
+ },
+ {
+  "id": "s10-032",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "agiz",
+  "konu": "İnsanda sindirim",
+  "soru": "Karbohidratların sindirimi nerede başlar?",
+  "secenekler": [
+   "Ağızda",
+   "Midede",
+   "İnce bağırsakta",
+   "Kalın bağırsakta"
+  ],
+  "dogru": 0,
+  "aciklama": "Karbohidrat sindirimi ağızda tükürükle başlar.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 50"
+ },
+ {
+  "id": "s10-033",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "mide",
+  "konu": "İnsanda sindirim",
+  "soru": "Proteinlerin kimyasal sindirimi nerede başlar?",
+  "secenekler": [
+   "Midede",
+   "Ağızda",
+   "İnce bağırsakta",
+   "Kalın bağırsakta"
+  ],
+  "dogru": 0,
+  "aciklama": "Protein sindirimi midede başlar, ince bağırsakta tamamlanır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 51"
+ },
+ {
+  "id": "s10-034",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "incebagirsak",
+  "konu": "İnsanda sindirim",
+  "soru": "Yağların sindirimi nerede başlar?",
+  "secenekler": [
+   "İnce bağırsakta",
+   "Midede",
+   "Ağızda",
+   "Kalın bağırsakta"
+  ],
+  "dogru": 0,
+  "aciklama": "Yağ sindirimi ince bağırsakta safrayla başlar ve orada tamamlanır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 52"
+ },
+ {
+  "id": "s10-035",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "karaciger",
+  "konu": "İnsanda sindirim",
+  "soru": "Safra hangi organda üretilir?",
+  "secenekler": [
+   "Karaciğer",
+   "Safra kesesi",
+   "Pankreas",
+   "Mide"
+  ],
+  "dogru": 0,
+  "aciklama": "Safra karaciğerde üretilir, safra kesesinde depolanır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 50"
+ },
+ {
+  "id": "s10-036",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "karaciger",
+  "konu": "İnsanda sindirim",
+  "soru": "Safra nerede depolanır?",
+  "secenekler": [
+   "Safra kesesi",
+   "Karaciğer",
+   "Pankreas",
+   "Mide"
+  ],
+  "dogru": 0,
+  "aciklama": "Karaciğerde üretilen safra, safra kesesinde depolanır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 51"
+ },
+ {
+  "id": "s10-037",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "karaciger",
+  "konu": "İnsanda sindirim",
+  "soru": "Safra tuzlarının görevi nedir?",
+  "secenekler": [
+   "Yağları damlacıklara ayırmak",
+   "Proteinleri parçalamak",
+   "Nişastayı sindirmek",
+   "Asidi artırmak"
+  ],
+  "dogru": 0,
+  "aciklama": "Safra tuzları yağları küçük damlacıklara ayırarak enzimlerin etki yüzeyini artırır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 51"
+ },
+ {
+  "id": "s10-038",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "pankreas",
+  "konu": "İnsanda sindirim",
+  "soru": "Pankreas öz suyu mideden gelen asidi neyle nötralize eder?",
+  "secenekler": [
+   "Bikarbonat",
+   "Safra tuzu",
+   "Mukus",
+   "HCl"
+  ],
+  "dogru": 0,
+  "aciklama": "Pankreas salgıları bikarbonattan zengindir ve asitli mide içeriğini nötralize eder.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 51"
+ },
+ {
+  "id": "s10-039",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "mide",
+  "konu": "İnsanda sindirim",
+  "soru": "Mide neden kendi asidiyle sindirilmez?",
+  "secenekler": [
+   "Mukus tabakası korur",
+   "Asit zayıftır",
+   "Enzim yoktur",
+   "Bikarbonat salgılar"
+  ],
+  "dogru": 0,
+  "aciklama": "Mide iç duvarındaki hücrelerin salgıladığı mukus duvarın sindirilmesini engeller.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 52"
+ },
+ {
+  "id": "s10-040",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "mide",
+  "konu": "İnsanda sindirim",
+  "soru": "Midede proteinleri denatüre eden madde hangisidir?",
+  "secenekler": [
+   "HCl",
+   "Safra",
+   "Bikarbonat",
+   "Mukus"
+  ],
+  "dogru": 0,
+  "aciklama": "HCl pH'yi düşürür, proteinleri denatüre eder ve protein sindirim enzimini aktifleştirir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 51"
+ },
+ {
+  "id": "s10-041",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "mide",
+  "konu": "İnsanda sindirim",
+  "soru": "Karbohidratlar midede neden sindirilmez?",
+  "secenekler": [
+   "Asit ortam enzimi durdurur",
+   "Midede su yoktur",
+   "Mide çok soğuktur",
+   "Karbohidrat midede emilir"
+  ],
+  "dogru": 0,
+  "aciklama": "Midenin asidik ortamı tükürükle gelen enzimin aktivitesini durdurur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 51"
+ },
+ {
+  "id": "s10-042",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "agiz",
+  "konu": "İnsanda sindirim",
+  "soru": "Tükürük enzimi nişastayı hangi disakkarite parçalar?",
+  "secenekler": [
+   "Maltoz",
+   "Laktoz",
+   "Sakkaroz",
+   "Fruktoz"
+  ],
+  "dogru": 0,
+  "aciklama": "Tükürük enzimi nişasta ve glikojeni küçük polisakkaritlere ve maltoza parçalar.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 51"
+ },
+ {
+  "id": "s10-043",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "incebagirsak",
+  "konu": "İnsanda sindirim",
+  "soru": "Kimyasal sindirimin büyük kısmı nerede gerçekleşir?",
+  "secenekler": [
+   "İnce bağırsak",
+   "Mide",
+   "Ağız",
+   "Kalın bağırsak"
+  ],
+  "dogru": 0,
+  "aciklama": "Kimyasal sindirimin büyük kısmı ve emilim ince bağırsakta gerçekleşir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 50"
+ },
+ {
+  "id": "s10-044",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "kalinbagirsak",
+  "konu": "İnsanda sindirim",
+  "soru": "Kalın bağırsak bakterileri hangi vitaminleri sentezler?",
+  "secenekler": [
+   "B ve K",
+   "A ve D",
+   "C ve E",
+   "A ve C"
+  ],
+  "dogru": 0,
+  "aciklama": "Kalın bağırsaktaki bakterilerin ürettiği B ve K vitaminleri burada emilir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 50"
+ },
+ {
+  "id": "s10-045",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "kalinbagirsak",
+  "konu": "İnsanda sindirim",
+  "soru": "Kalın bağırsakta en çok hangi madde emilir?",
+  "secenekler": [
+   "Su",
+   "Glikoz",
+   "Amino asit",
+   "Yağ asidi"
+  ],
+  "dogru": 0,
+  "aciklama": "Kalın bağırsakta suyun büyük kısmı geri emilir; sindirim gerçekleşmez.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 50"
+ },
+ {
+  "id": "s10-046",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "incebagirsak",
+  "konu": "İnsanda emilim",
+  "soru": "Sindirilmiş besinlerin kana geçişine ne denir?",
+  "secenekler": [
+   "Emilim",
+   "Sindirim",
+   "Boşaltım",
+   "Salgılama"
+  ],
+  "dogru": 0,
+  "aciklama": "Sindirilmiş besinlerin sindirim kanalından kana geçişi emilimdir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 53"
+ },
+ {
+  "id": "s10-047",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "incebagirsak",
+  "konu": "İnsanda emilim",
+  "soru": "İnce bağırsakta yüzeyi artıran parmak şeklindeki çıkıntılara ne denir?",
+  "secenekler": [
+   "Villus",
+   "Alveol",
+   "Nefron",
+   "Krista"
+  ],
+  "dogru": 0,
+  "aciklama": "Villuslar emilim yüzeyini artırır; içlerinde kan ve lenf kılcalları bulunur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 53"
+ },
+ {
+  "id": "s10-048",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "incebagirsak",
+  "konu": "İnsanda emilim",
+  "soru": "Villus hücrelerindeki fırça şeklindeki uzantılara ne denir?",
+  "secenekler": [
+   "Mikrovillus",
+   "Sil",
+   "Kamçı",
+   "Krista"
+  ],
+  "dogru": 0,
+  "aciklama": "Villus hücrelerinin bağırsak boşluğuna bakan fırça şeklindeki uzantıları mikrovillustur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 53"
+ },
+ {
+  "id": "s10-049",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "incebagirsak",
+  "konu": "İnsanda emilim",
+  "soru": "Trigliseritlerin protein ve kolesterolle kaplanmasıyla oluşan yapı hangisidir?",
+  "secenekler": [
+   "Şilomikron",
+   "Villus",
+   "Miselyum",
+   "Lizozom"
+  ],
+  "dogru": 0,
+  "aciklama": "Şilomikronlar önce lenf kılcallarına, sonra kana katılır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 54"
+ },
+ {
+  "id": "s10-050",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "incebagirsak",
+  "konu": "İnsanda emilim",
+  "soru": "Yağda çözünen vitaminler hangi yolla taşınır?",
+  "secenekler": [
+   "Lenf",
+   "Safra",
+   "Tükürük",
+   "İdrar"
+  ],
+  "dogru": 0,
+  "aciklama": "A, D, E ve K vitaminleri ince bağırsaktan emilerek lenfle taşınır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 54"
+ },
+ {
+  "id": "s10-051",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "karaciger",
+  "konu": "İnsanda emilim",
+  "soru": "Bağırsak kılcallarına emilen besinler önce hangi organa gider?",
+  "secenekler": [
+   "Karaciğer",
+   "Kalp",
+   "Böbrek",
+   "Akciğer"
+  ],
+  "dogru": 0,
+  "aciklama": "Kanla emilen besinler vücuda dağılmadan önce karaciğere gider.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 54"
+ },
+ {
+  "id": "s10-052",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "akciger",
+  "konu": "Hücresel solunum",
+  "soru": "Hücrenin enerji santrali olarak bilinen organel hangisidir?",
+  "secenekler": [
+   "Mitokondri",
+   "Kloroplast",
+   "Ribozom",
+   "Golgi"
+  ],
+  "dogru": 0,
+  "aciklama": "Mitokondri hücresel solunumun merkezidir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 60"
+ },
+ {
+  "id": "s10-053",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "akciger",
+  "konu": "Hücresel solunum",
+  "soru": "Oksijenli solunumun ilk evresi hangisidir?",
+  "secenekler": [
+   "Glikoliz",
+   "Krebs döngüsü",
+   "ETS",
+   "Calvin döngüsü"
+  ],
+  "dogru": 0,
+  "aciklama": "Glikoliz sitoplazmada gerçekleşir ve solunumla fermantasyonun ortak basamağıdır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 58"
+ },
+ {
+  "id": "s10-054",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "akciger",
+  "konu": "Hücresel solunum",
+  "soru": "Ökaryotlarda oksijenli solunum nerede tamamlanır?",
+  "secenekler": [
+   "Mitokondride",
+   "Sitoplazmada",
+   "Çekirdekte",
+   "Ribozomda"
+  ],
+  "dogru": 0,
+  "aciklama": "Oksijenli solunum sitoplazmada başlar, mitokondride tamamlanır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 59"
+ },
+ {
+  "id": "s10-055",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "akciger",
+  "konu": "Hücresel solunum",
+  "soru": "Piruvat mitokondride hangi moleküle dönüşür?",
+  "secenekler": [
+   "Asetil-CoA",
+   "Laktik asit",
+   "Etil alkol",
+   "PGAL"
+  ],
+  "dogru": 0,
+  "aciklama": "Piruvatın oksidasyonu glikolizi Krebs döngüsüne bağlar ve Asetil-CoA oluşur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 60"
+ },
+ {
+  "id": "s10-056",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "akciger",
+  "konu": "Hücresel solunum",
+  "soru": "Bir glikoz için Krebs döngüsü kaç kez gerçekleşir?",
+  "secenekler": [
+   "İki",
+   "Bir",
+   "Üç",
+   "Dört"
+  ],
+  "dogru": 0,
+  "aciklama": "Bir glikozdan iki piruvat, dolayısıyla iki Asetil-CoA oluşur; Krebs iki kez döner.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 61"
+ },
+ {
+  "id": "s10-057",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "akciger",
+  "konu": "Hücresel solunum",
+  "soru": "Ökaryotlarda ETS nerede bulunur?",
+  "secenekler": [
+   "Mitokondri kristaları",
+   "Kloroplast stroması",
+   "Sitoplazma",
+   "Hücre zarı dışı"
+  ],
+  "dogru": 0,
+  "aciklama": "ETS ökaryotlarda kristalarda, prokaryotlarda hücre zarının iç yüzeyindedir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 61"
+ },
+ {
+  "id": "s10-058",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "akciger",
+  "konu": "Hücresel solunum",
+  "soru": "Oksijenli solunumda son elektron alıcısı hangisidir?",
+  "secenekler": [
+   "Oksijen",
+   "NAD⁺",
+   "Karbondioksit",
+   "Su"
+  ],
+  "dogru": 0,
+  "aciklama": "Oksijen enerjisi düşmüş elektronları ETS'nin son molekülünden alır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 61"
+ },
+ {
+  "id": "s10-059",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "akciger",
+  "konu": "Hücresel solunum",
+  "soru": "Oksijenli solunumun son ürünleri hangileridir?",
+  "secenekler": [
+   "CO₂ ve H₂O",
+   "Laktik asit",
+   "Etil alkol ve CO₂",
+   "Glikoz ve O₂"
+  ],
+  "dogru": 0,
+  "aciklama": "Organik moleküller CO₂ ve suya kadar parçalanır, ATP üretilir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 58"
+ },
+ {
+  "id": "s10-060",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Besinlerin solunuma katılması",
+  "soru": "Amino asit yıkımında fazladan oluşan atık hangisidir?",
+  "secenekler": [
+   "Azotlu atık",
+   "Glikoz",
+   "Gliserol",
+   "Oksijen"
+  ],
+  "dogru": 0,
+  "aciklama": "Amino asitlerin yıkımında CO₂, su ve ATP'ye ek olarak azotlu atıklar oluşur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 66"
+ },
+ {
+  "id": "s10-061",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Besinlerin solunuma katılması",
+  "soru": "Gliserol solunuma hangi evreden katılır?",
+  "secenekler": [
+   "Glikoliz",
+   "Krebs döngüsü",
+   "ETS",
+   "Calvin döngüsü"
+  ],
+  "dogru": 0,
+  "aciklama": "Gliserol glikolizin ara basamaklarından tepkimeye girer.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 66"
+ },
+ {
+  "id": "s10-062",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Fermantasyon",
+  "soru": "Piruvatın oksijensiz ortamda laktik asit ya da alkole dönüşmesine ne denir?",
+  "secenekler": [
+   "Fermantasyon",
+   "Fotosentez",
+   "Kemosentez",
+   "Sindirim"
+  ],
+  "dogru": 0,
+  "aciklama": "Fermantasyon oksijen ve ETS kullanılmadan sitoplazmada gerçekleşir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 69"
+ },
+ {
+  "id": "s10-063",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Fermantasyon",
+  "soru": "Fermantasyon hücrenin neresinde gerçekleşir?",
+  "secenekler": [
+   "Sitoplazma",
+   "Mitokondri",
+   "Kloroplast",
+   "Çekirdek"
+  ],
+  "dogru": 0,
+  "aciklama": "Fermantasyon ökaryot ve prokaryotların sitoplazmasında gerçekleşir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 69"
+ },
+ {
+  "id": "s10-064",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Fermantasyon",
+  "soru": "Hamurun kabarmasını sağlayan gaz hangisidir?",
+  "secenekler": [
+   "Karbondioksit",
+   "Oksijen",
+   "Azot",
+   "Hidrojen"
+  ],
+  "dogru": 0,
+  "aciklama": "Etil alkol fermantasyonunda oluşan CO₂ mayalanan hamuru kabartır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 69"
+ },
+ {
+  "id": "s10-065",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Fermantasyon",
+  "soru": "Etil alkol fermantasyonunda piruvattan CO₂ çıkınca ne oluşur?",
+  "secenekler": [
+   "Asetaldehit",
+   "Laktik asit",
+   "Asetil-CoA",
+   "Gliserol"
+  ],
+  "dogru": 0,
+  "aciklama": "Piruvattan CO₂ uzaklaşınca iki karbonlu asetaldehit oluşur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 69"
+ },
+ {
+  "id": "s10-066",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Fermantasyon",
+  "soru": "Fermantasyonda NAD⁺ yenilenmesinin önemi nedir?",
+  "secenekler": [
+   "Glikoliz devam eder",
+   "ETS çalışır",
+   "Oksijen üretilir",
+   "Krebs hızlanır"
+  ],
+  "dogru": 0,
+  "aciklama": "NADH'deki hidrojenlerin aktarılmasıyla NAD⁺ oluşur ve glikoliz ile ATP üretimi sürer.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 69"
+ },
+ {
+  "id": "s10-067",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "besin",
+  "konu": "Fermantasyon",
+  "soru": "Glikoliz sonunda net olarak ne oluşur?",
+  "secenekler": [
+   "2 ATP, 2 NADH, 2 piruvat",
+   "36 ATP",
+   "2 CO₂ ve 2 su",
+   "6 NADH"
+  ],
+  "dogru": 0,
+  "aciklama": "Glikolizde 2 NADH, 2 ATP ve 2 piruvat oluşur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 70"
+ },
+ {
+  "id": "s10-068",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "besin",
+  "konu": "Enerji ve metabolizma",
+  "soru": "Basit moleküllerden karmaşık moleküllerin sentezine ne denir?",
+  "secenekler": [
+   "Anabolizma",
+   "Katabolizma",
+   "Fermantasyon",
+   "Hidroliz"
+  ],
+  "dogru": 0,
+  "aciklama": "Yapım tepkimeleri anabolizma, yıkım tepkimeleri katabolizmadır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 74"
+ },
+ {
+  "id": "s10-069",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "besin",
+  "konu": "Enerji ve metabolizma",
+  "soru": "1 gram yağ yaklaşık kaç kcal enerji verir?",
+  "secenekler": [
+   "9",
+   "4",
+   "2",
+   "12"
+  ],
+  "dogru": 0,
+  "aciklama": "Yağlar 9 kcal/g, karbonhidrat ve proteinler 4 kcal/g enerji verir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 74"
+ },
+ {
+  "id": "s10-070",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Ekosistemin bileşenleri",
+  "soru": "Canlıların birbirleri ve çevreleriyle ilişkisini inceleyen bilim dalı hangisidir?",
+  "secenekler": [
+   "Ekoloji",
+   "Taksonomi",
+   "Sitoloji",
+   "Genetik"
+  ],
+  "dogru": 0,
+  "aciklama": "Ekoloji canlıların birbirleri ve çevreleriyle ilişkilerini inceler.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 102"
+ },
+ {
+  "id": "s10-071",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Ekosistemin bileşenleri",
+  "soru": "Bir bölgede uzun yıllar hüküm süren hava koşullarının ortalamasına ne denir?",
+  "secenekler": [
+   "İklim",
+   "Hava durumu",
+   "Habitat",
+   "Ekosistem"
+  ],
+  "dogru": 0,
+  "aciklama": "İklim uzun yıllık hava koşullarının ortalamasıdır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 102"
+ },
+ {
+  "id": "s10-072",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Ekosistemin bileşenleri",
+  "soru": "Toprağın organik kısmını oluşturan çürümüş maddeye ne denir?",
+  "secenekler": [
+   "Humus",
+   "Kil",
+   "Mineral",
+   "Kum"
+  ],
+  "dogru": 0,
+  "aciklama": "Toprağın organik kısmı mikroorganizmaların ayrıştırdığı humustan oluşur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 104"
+ },
+ {
+  "id": "s10-073",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Popülasyon ve komünite",
+  "soru": "Bir canlının doğal yaşama ortamına ne denir?",
+  "secenekler": [
+   "Habitat",
+   "Niş",
+   "Komünite",
+   "Biyom"
+  ],
+  "dogru": 0,
+  "aciklama": "Bir organizmanın ya da türün doğal yaşama ortamı habitattır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 113"
+ },
+ {
+  "id": "s10-074",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Popülasyon ve komünite",
+  "soru": "Bir alandaki etkileşim hâlindeki tüm türlerin topluluğuna ne denir?",
+  "secenekler": [
+   "Komünite",
+   "Popülasyon",
+   "Ekosistem",
+   "Habitat"
+  ],
+  "dogru": 0,
+  "aciklama": "Komünite belirli bir alandaki etkileşim hâlindeki tüm türlerdir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 111"
+ },
+ {
+  "id": "s10-075",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Popülasyon ve komünite",
+  "soru": "Aynı türün bireyleri arasındaki rekabete ne denir?",
+  "secenekler": [
+   "Tür içi rekabet",
+   "Türler arası rekabet",
+   "Mutualizm",
+   "Parazitizm"
+  ],
+  "dogru": 0,
+  "aciklama": "Birey sayısı arttıkça aynı tür bireyleri arasındaki rekabet artar.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 112"
+ },
+ {
+  "id": "s10-076",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Popülasyon ve komünite",
+  "soru": "Gause deneyi hangi etkileşimi gösterir?",
+  "secenekler": [
+   "Türler arası rekabet",
+   "Tür içi rekabet",
+   "Mutualizm",
+   "Kommensalizm"
+  ],
+  "dogru": 0,
+  "aciklama": "P. aurelia ve P. caudatum aynı ortamda kaynak için rekabet etmiştir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 113"
+ },
+ {
+  "id": "s10-077",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Popülasyon ve komünite",
+  "soru": "Vaşak sayısı artınca kar tavşanı sayısı nasıl değişir?",
+  "secenekler": [
+   "Azalır",
+   "Artar",
+   "Değişmez",
+   "İkiye katlanır"
+  ],
+  "dogru": 0,
+  "aciklama": "Avcı sayısı artarsa zamanla av sayısı azalır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 107"
+ },
+ {
+  "id": "s10-078",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "kalinbagirsak",
+  "konu": "Popülasyon ve komünite",
+  "soru": "İnsan ile kalın bağırsak bakterileri arasındaki ilişki hangisidir?",
+  "secenekler": [
+   "Mutualizm",
+   "Parazitizm",
+   "Kommensalizm",
+   "Amensalizm"
+  ],
+  "dogru": 0,
+  "aciklama": "Bakteriler barınak ve besin bulur, insan K ve B vitaminlerinden yararlanır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 114"
+ },
+ {
+  "id": "s10-079",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Popülasyon ve komünite",
+  "soru": "Baklagil köklerinde azot bakterilerinin oluşturduğu yapıya ne denir?",
+  "secenekler": [
+   "Nodül",
+   "Miselyum",
+   "Liken",
+   "Rizom"
+  ],
+  "dogru": 0,
+  "aciklama": "Azot bakterileri baklagil köklerine yerleşerek nodülleri oluşturur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 114"
+ },
+ {
+  "id": "s10-080",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Popülasyon ve komünite",
+  "soru": "Remora balığı ile köpek balığı arasındaki ilişki hangisidir?",
+  "secenekler": [
+   "Kommensalizm",
+   "Mutualizm",
+   "Parazitizm",
+   "Avcılık"
+  ],
+  "dogru": 0,
+  "aciklama": "Remora fayda sağlar, köpek balığı ne fayda görür ne zarar.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 115"
+ },
+ {
+  "id": "s10-081",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Popülasyon ve komünite",
+  "soru": "Ökse otu ile üzerinde yaşadığı ağaç arasındaki ilişki hangisidir?",
+  "secenekler": [
+   "Parazitizm",
+   "Mutualizm",
+   "Kommensalizm",
+   "Rekabet"
+  ],
+  "dogru": 0,
+  "aciklama": "Ökse otu ağaçtan yararlanır, ağaç zarar görür.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 116"
+ },
+ {
+  "id": "s10-082",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Popülasyon ve komünite",
+  "soru": "Parazitizmde zarar gören türe ne ad verilir?",
+  "secenekler": [
+   "Konak",
+   "Av",
+   "Avcı",
+   "Öncü tür"
+  ],
+  "dogru": 0,
+  "aciklama": "Fayda sağlayan tür parazit, zarar gören tür konaktır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 116"
+ },
+ {
+  "id": "s10-083",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Süksesyon",
+  "soru": "Çıplak kayalara ilk yerleşen canlılar hangileridir?",
+  "secenekler": [
+   "Likenler",
+   "Ağaçlar",
+   "Otsu bitkiler",
+   "Çalılar"
+  ],
+  "dogru": 0,
+  "aciklama": "Toprak içermeyen bölgelere ilk önce likenler yerleşir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 118"
+ },
+ {
+  "id": "s10-084",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Süksesyon",
+  "soru": "Türlerin zamanla sıralı olarak birbirinin yerini almasına ne denir?",
+  "secenekler": [
+   "Süksesyon",
+   "Adaptasyon",
+   "Göç",
+   "Biyolojik birikim"
+  ],
+  "dogru": 0,
+  "aciklama": "Bir bölgedeki türlerin zaman içinde sıralı yer değiştirmesi süksesyondur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 118"
+ },
+ {
+  "id": "s10-085",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Popülasyon dinamiği",
+  "soru": "Birim alandaki birey sayısına ne denir?",
+  "secenekler": [
+   "Popülasyon yoğunluğu",
+   "Taşıma kapasitesi",
+   "Çevre direnci",
+   "Biyokütle"
+  ],
+  "dogru": 0,
+  "aciklama": "Birim alan ya da hacimdeki birey sayısı popülasyon yoğunluğudur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 120"
+ },
+ {
+  "id": "s10-086",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Popülasyon dinamiği",
+  "soru": "Bir alanda bulunabilecek en fazla birey sayısına ne denir?",
+  "secenekler": [
+   "Taşıma kapasitesi",
+   "Popülasyon yoğunluğu",
+   "Çevre direnci",
+   "Doğum oranı"
+  ],
+  "dogru": 0,
+  "aciklama": "Birim alanda bulunabilecek maksimum birey sayısı taşıma kapasitesidir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 121"
+ },
+ {
+  "id": "s10-087",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Popülasyon dinamiği",
+  "soru": "Popülasyonun büyümesini engelleyen etkenlerin tümüne ne denir?",
+  "secenekler": [
+   "Çevre direnci",
+   "Taşıma kapasitesi",
+   "İçe göç",
+   "Süksesyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Büyümeyi engelleyen biyotik ve abiyotik faktörlerin tümü çevre direncidir.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 121"
+ },
+ {
+  "id": "s10-088",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Madde ve enerji akışı",
+  "soru": "Besin zincirinde biyokütlesi en fazla olan basamak hangisidir?",
+  "secenekler": [
+   "Üreticiler",
+   "Otçullar",
+   "Etçiller",
+   "Ayrıştırıcılar"
+  ],
+  "dogru": 0,
+  "aciklama": "Birinci trofik basamaktaki üreticilerin biyokütlesi en fazladır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 130"
+ },
+ {
+  "id": "s10-089",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Madde ve enerji akışı",
+  "soru": "Birbirine bağlı besin zincirlerinin oluşturduğu yapıya ne denir?",
+  "secenekler": [
+   "Besin ağı",
+   "Besin piramidi",
+   "Trofik basamak",
+   "Ekosistem"
+  ],
+  "dogru": 0,
+  "aciklama": "Farklı besin zincirlerinin birbirine bağlanmasıyla besin ağı oluşur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 129"
+ },
+ {
+  "id": "s10-090",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Madde ve enerji akışı",
+  "soru": "Zehirli maddelerin üst basamaklarda daha çok birikmesine ne denir?",
+  "secenekler": [
+   "Biyolojik birikim",
+   "Ötrofikasyon",
+   "Süksesyon",
+   "Erozyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Piramidin üst basamaklarına çıkıldıkça canlılarda biriken zehirli madde artar.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 125"
+ },
+ {
+  "id": "s10-091",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Madde ve enerji akışı",
+  "soru": "İtai itai hastalığı hangi ağır metalle ilişkilidir?",
+  "secenekler": [
+   "Kadmiyum",
+   "Cıva",
+   "Kurşun",
+   "Arsenik"
+  ],
+  "dogru": 0,
+  "aciklama": "İtai itai hastalığı Japonya'da kadmiyum zehirlenmesiyle ortaya çıkmıştır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 126"
+ },
+ {
+  "id": "s10-092",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Madde döngüleri",
+  "soru": "Atmosferdeki azotun kullanılabilir forma dönüşmesine ne denir?",
+  "secenekler": [
+   "Azot fiksasyonu",
+   "Denitrifikasyon",
+   "Ötrofikasyon",
+   "Fotoliz"
+  ],
+  "dogru": 0,
+  "aciklama": "Havadaki azotun organik bileşik yapımında kullanılan formlara dönüşmesi azot fiksasyonudur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 137"
+ },
+ {
+  "id": "s10-093",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Madde döngüleri",
+  "soru": "Azotun topraktan atmosfere dönmesine ne denir?",
+  "secenekler": [
+   "Denitrifikasyon",
+   "Azot fiksasyonu",
+   "Amonyaklaşma",
+   "Fotosentez"
+  ],
+  "dogru": 0,
+  "aciklama": "Azotun topraktan tekrar atmosfere geçmesi denitrifikasyondur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 137"
+ },
+ {
+  "id": "s10-094",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Madde döngüleri",
+  "soru": "Fosil yakıtlar nasıl oluşur?",
+  "secenekler": [
+   "Canlı atıkları toprak altında kalır",
+   "Volkanik patlamalarla",
+   "Yağmur sularıyla",
+   "Güneş ışığıyla"
+  ],
+  "dogru": 0,
+  "aciklama": "Hayvansal ve bitkisel atıklar uzun süre toprak altında kalınca fosil yakıtlar oluşur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 138"
+ },
+ {
+  "id": "s10-095",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Sürdürülebilirlik",
+  "soru": "Göllerde besin tuzu artışıyla algların aşırı çoğalmasına ne denir?",
+  "secenekler": [
+   "Ötrofikasyon",
+   "Biyoremediasyon",
+   "Erozyon",
+   "Süksesyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Besin tuzları artınca algler çoğalır, oksijen azalır ve tür çeşitliliği düşer.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 149"
+ },
+ {
+  "id": "s10-096",
+  "sinif": 10,
+  "zorluk": "zor",
+  "bolge": "cevre",
+  "konu": "Sürdürülebilirlik",
+  "soru": "Kirleticilerin canlılar kullanılarak temizlenmesine ne denir?",
+  "secenekler": [
+   "Biyoremediasyon",
+   "Biyolojik birikim",
+   "Ötrofikasyon",
+   "Kompost"
+  ],
+  "dogru": 0,
+  "aciklama": "Kirleticileri canlı organizmalarla uzaklaştırma yöntemi biyoremediasyondur.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 145"
+ },
+ {
+  "id": "s10-097",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Sürdürülebilirlik",
+  "soru": "Ozon tabakası incelirse yeryüzüne ne artar?",
+  "secenekler": [
+   "Morötesi ışık",
+   "Kızılötesi ışık",
+   "Görünür ışık",
+   "Radyo dalgası"
+  ],
+  "dogru": 0,
+  "aciklama": "Ozon tabakasının incelmesiyle yeryüzüne ulaşan morötesi ışık artar.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 148"
+ },
+ {
+  "id": "s10-098",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Ekolojik ayak izi",
+  "soru": "Kaynakları yenilemek için gereken alanın ölçüsüne ne denir?",
+  "secenekler": [
+   "Ekolojik ayak izi",
+   "Biyokapasite",
+   "Taşıma kapasitesi",
+   "Karbon döngüsü"
+  ],
+  "dogru": 0,
+  "aciklama": "Ekolojik ayak izi tüketimin karşılanması ve atıkların etkisizleştirilmesi için gereken alandır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 158"
+ },
+ {
+  "id": "s10-099",
+  "sinif": 10,
+  "zorluk": "orta",
+  "bolge": "cevre",
+  "konu": "Biyoçeşitliliğin korunması",
+  "soru": "Amik Gölü kurutulunca Türkiye'de nesli tükenen kuş hangisidir?",
+  "secenekler": [
+   "Yılanboyun kuşu",
+   "Kelaynak",
+   "Flamingo",
+   "Turna"
+  ],
+  "dogru": 0,
+  "aciklama": "Yılanboyun kuşu Amik Gölü'nün kurutulmasıyla Türkiye'de nesli tükenen canlılardandır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 160"
+ },
+ {
+  "id": "s10-100",
+  "sinif": 10,
+  "zorluk": "kolay",
+  "bolge": "cevre",
+  "konu": "Atık yönetimi",
+  "soru": "Organik atıkların ayrışmasıyla oluşan gübreye ne denir?",
+  "secenekler": [
+   "Kompost",
+   "Humus",
+   "Biyogaz",
+   "Fosil yakıt"
+  ],
+  "dogru": 0,
+  "aciklama": "Organik atıklardan elde edilen kompost toprağın verimini artırır.",
+  "kaynak": "10. sınıf Biyoloji ders kitabı (MEB, fen lisesi), s. 156"
+ },
+ {
+  "id": "s11-001",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Bitkisel hormonlar",
+  "soru": "Bitkilerde büyüme hormonu olarak adlandırılan hormon hangisidir?",
+  "secenekler": [
+   "Oksin",
+   "Etilen",
+   "Absisik asit",
+   "Sitokinin"
+  ],
+  "dogru": 0,
+  "aciklama": "Oksin hücre bölünmesi ve boyca uzamayı sağladığı için büyüme hormonu olarak adlandırılır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 24"
+ },
+ {
+  "id": "s11-002",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Bitkisel hormonlar",
+  "soru": "Çilekteki akenler hangi hormonu üreterek meyve büyümesini sağlar?",
+  "secenekler": [
+   "Oksin",
+   "Giberellin",
+   "Etilen",
+   "Absisik asit"
+  ],
+  "dogru": 0,
+  "aciklama": "Akenler oksin üretir; akenleri alınan çilek normal gelişemez.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 24"
+ },
+ {
+  "id": "s11-003",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Bitkisel hormonlar",
+  "soru": "Çiçekçilerin kesme çiçeklerin raf ömrünü uzatmak için kullandığı hormon hangisidir?",
+  "secenekler": [
+   "Sitokinin",
+   "Etilen",
+   "Absisik asit",
+   "Oksin"
+  ],
+  "dogru": 0,
+  "aciklama": "Sitokinin yaprak ve çiçeklerin yaşlanmasını geciktirir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 25"
+ },
+ {
+  "id": "s11-004",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Bitkisel hormonlar",
+  "soru": "Üst tomurcuk kesilince yan tomurcukların büyümesini hangi hormon sağlar?",
+  "secenekler": [
+   "Sitokinin",
+   "Absisik asit",
+   "Etilen",
+   "Giberellin"
+  ],
+  "dogru": 0,
+  "aciklama": "Üst tomurcuk kesilince sitokinin etkisiyle yan tomurcuklar büyür ve dallanma artar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 25"
+ },
+ {
+  "id": "s11-005",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Bitkisel hormonlar",
+  "soru": "Eksikliğinde bitkilerin cüce kaldığı hormon hangisidir?",
+  "secenekler": [
+   "Giberellin",
+   "Etilen",
+   "Absisik asit",
+   "Sitokinin"
+  ],
+  "dogru": 0,
+  "aciklama": "Giberellin gövde boyunun uzamasını sağlar; eksikliğinde bitki cüce kalır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 25"
+ },
+ {
+  "id": "s11-006",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Bitkisel hormonlar",
+  "soru": "Tohumun uyku hâlini (dormansi) ortadan kaldıran hormon hangisidir?",
+  "secenekler": [
+   "Giberellin",
+   "Absisik asit",
+   "Etilen",
+   "Sitokinin"
+  ],
+  "dogru": 0,
+  "aciklama": "Giberellin dormansiyi kaldırıp çimlenmeyi sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 25"
+ },
+ {
+  "id": "s11-007",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Bitkisel hormonlar",
+  "soru": "Kuraklıkta stomaları kapatarak su kaybını önleyen hormon hangisidir?",
+  "secenekler": [
+   "Absisik asit",
+   "Oksin",
+   "Giberellin",
+   "Sitokinin"
+  ],
+  "dogru": 0,
+  "aciklama": "Su stresinde absisik asit artar ve stomaların kapanmasını sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 26"
+ },
+ {
+  "id": "s11-008",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Bitkisel hormonlar",
+  "soru": "Meyvelerin olgunlaşmasını sağlayan gaz hâlindeki hormon hangisidir?",
+  "secenekler": [
+   "Etilen",
+   "Oksin",
+   "Sitokinin",
+   "Giberellin"
+  ],
+  "dogru": 0,
+  "aciklama": "Etilen gaz hâlindedir; olgunlaşmayı ve tatlanmayı sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 26"
+ },
+ {
+  "id": "s11-009",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Bitkisel hormonlar",
+  "soru": "Olgunlaşan bir meyve yanındaki meyveleri nasıl etkiler?",
+  "secenekler": [
+   "Olgunlaşmalarını hızlandırır",
+   "Olgunlaşmayı durdurur",
+   "Büyümelerini sağlar",
+   "Çimlenmelerini başlatır"
+  ],
+  "dogru": 0,
+  "aciklama": "Etilen gaz olduğu için difüzyonla yayılır ve yakındaki meyvelerin olgunlaşmasını hızlandırır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 26"
+ },
+ {
+  "id": "s11-010",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Tropizma ve nasti",
+  "soru": "Bitki köklerinin gübreye doğru yönelmesine ne denir?",
+  "secenekler": [
+   "Pozitif kemotropizma",
+   "Negatif kemotropizma",
+   "Fototropizma",
+   "Sismonasti"
+  ],
+  "dogru": 0,
+  "aciklama": "Köklerin yararlı bileşiklere yönelmesi pozitif, zararlılardan uzaklaşması negatif kemotropizmadır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 32"
+ },
+ {
+  "id": "s11-011",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Tropizma ve nasti",
+  "soru": "Uyaranın yönüne doğru olan yönelim hareketine ne denir?",
+  "secenekler": [
+   "Pozitif tropizma",
+   "Negatif tropizma",
+   "Nasti",
+   "Taksi"
+  ],
+  "dogru": 0,
+  "aciklama": "Uyaranın yönüne doğru yönelim pozitif, tersine yönelim negatif tropizmadır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 32"
+ },
+ {
+  "id": "s11-012",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Tropizma ve nasti",
+  "soru": "Küstümotunun dokununca yapraklarını kapatması hangi harekettir?",
+  "secenekler": [
+   "Sismonasti",
+   "Fotonasti",
+   "Termonasti",
+   "Fototropizma"
+  ],
+  "dogru": 0,
+  "aciklama": "Sarsıntı ve dokunma ile gerçekleşen nasti hareketi sismonastidir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 33"
+ },
+ {
+  "id": "s11-013",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Tropizma ve nasti",
+  "soru": "Nasti hareketleri hangi mekanizmayla gerçekleşir?",
+  "secenekler": [
+   "Ani turgor değişimi",
+   "Kök büyümesi",
+   "Hormonla uzama",
+   "Yer değiştirme"
+  ],
+  "dogru": 0,
+  "aciklama": "Nastiler hücrelerde ani turgor değişimi ve hızlı büyüme asimetrisiyle gerçekleşir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 32"
+ },
+ {
+  "id": "s11-014",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Bitkilerde yönelme hareketleri",
+  "soru": "Kökün aşağı, gövdenin yukarı yönelmesini sağlayan uyaran hangisidir?",
+  "secenekler": [
+   "Yer çekimi",
+   "Işık",
+   "Sıcaklık",
+   "Dokunma"
+  ],
+  "dogru": 0,
+  "aciklama": "Kök ve sürgünler yer çekimine duyarlıdır; tepki çimlenmeyle başlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 39"
+ },
+ {
+  "id": "s11-015",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Bitkilerde yönelme hareketleri",
+  "soru": "Gövdenin ışığa yönelmesi hangi hormonun dağılımıyla açıklanır?",
+  "secenekler": [
+   "Oksin",
+   "Etilen",
+   "Absisik asit",
+   "Sitokinin"
+  ],
+  "dogru": 0,
+  "aciklama": "Oksinin bulunduğu taraftaki hücreler daha çok uzar ve gövde ışığa yönelir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 39"
+ },
+ {
+  "id": "s11-016",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Duyu reseptörleri",
+  "soru": "Doku hasarına duyarlı reseptörlere ne ad verilir?",
+  "secenekler": [
+   "Nosiseptör",
+   "Termoreseptör",
+   "Fotoreseptör",
+   "Kemoreseptör"
+  ],
+  "dogru": 0,
+  "aciklama": "Ağrı reseptörleri (nosiseptörler) serbest sinir uçlarıdır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 48"
+ },
+ {
+  "id": "s11-017",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Duyu reseptörleri",
+  "soru": "Reseptörleri epitel yapısında olan duyu organları hangileridir?",
+  "secenekler": [
+   "Dil ve kulak",
+   "Göz ve burun",
+   "Deri ve göz",
+   "Burun ve deri"
+  ],
+  "dogru": 0,
+  "aciklama": "Dil ve kulaktaki reseptörler epitel, diğer duyu organlarındakiler nöron yapısındadır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 49"
+ },
+ {
+  "id": "s11-018",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Nöronların yapısı",
+  "soru": "Aksonun dallanarak sonlandığı bölgeye ne denir?",
+  "secenekler": [
+   "Akson ucu",
+   "Dendrit",
+   "Ranvier boğumu",
+   "Hücre gövdesi"
+  ],
+  "dogru": 0,
+  "aciklama": "Aksonların sonlandığı ve dallandığı bölgeye akson ucu denir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 46"
+ },
+ {
+  "id": "s11-019",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Nöronların yapısı",
+  "soru": "Miyelin kılıfın kesintiye uğradığı yere ne denir?",
+  "secenekler": [
+   "Ranvier boğumu",
+   "Akson ucu",
+   "Sinaps",
+   "Dendrit"
+  ],
+  "dogru": 0,
+  "aciklama": "Miyelin kılıfın kesintiye uğradığı yer Ranvier boğumudur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 49"
+ },
+ {
+  "id": "s11-020",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Nöronların yapısı",
+  "soru": "Miyelinli sinirlerde aksiyon potansiyeli nerede oluşur?",
+  "secenekler": [
+   "Ranvier boğumlarında",
+   "Bütün akson boyunca",
+   "Yalnız dendritte",
+   "Hücre gövdesinde"
+  ],
+  "dogru": 0,
+  "aciklama": "Miyelinli sinirlerde aksiyon potansiyeli yalnızca Ranvier boğumlarında oluşur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 51"
+ },
+ {
+  "id": "s11-021",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Nöronların yapısı",
+  "soru": "Tek sinir hücresine uyaran şiddeti artınca ne artar?",
+  "secenekler": [
+   "Birim zamandaki uyartı sayısı",
+   "Uyartı hızı",
+   "Uyartı şiddeti",
+   "Tepki şiddeti"
+  ],
+  "dogru": 0,
+  "aciklama": "Tek nöronda uyaran şiddeti artınca hız ve şiddet değişmez, uyartı sayısı artar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 50"
+ },
+ {
+  "id": "s11-022",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Nöronların yapısı",
+  "soru": "Nöronların birbiriyle iletişim kurduğu bağlantı noktasına ne denir?",
+  "secenekler": [
+   "Sinaps",
+   "Akson",
+   "Dendrit",
+   "Miyelin"
+  ],
+  "dogru": 0,
+  "aciklama": "Nöronların birbiriyle ya da alıcı hücrelerle bağlantı noktası sinapstır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 51"
+ },
+ {
+  "id": "s11-023",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "Göze rengini veren yapı hangisidir?",
+  "secenekler": [
+   "İris",
+   "Kornea",
+   "Retina",
+   "Mercek"
+  ],
+  "dogru": 0,
+  "aciklama": "İris düz kaslardan oluşur ve göze renk veren pigmentler içerir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 53"
+ },
+ {
+  "id": "s11-024",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "Göz bebeği fazla ışıkta nasıl değişir?",
+  "secenekler": [
+   "Daralır",
+   "Genişler",
+   "Değişmez",
+   "Kapanır"
+  ],
+  "dogru": 0,
+  "aciklama": "İris kasları sayesinde göz bebeği fazla ışıkta daralır, az ışıkta genişler.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 53"
+ },
+ {
+  "id": "s11-025",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "Göz merceği ile retina arasındaki en büyük boşlukta ne bulunur?",
+  "secenekler": [
+   "Camsı sıvı",
+   "Hava",
+   "Kan",
+   "Lenf"
+  ],
+  "dogru": 0,
+  "aciklama": "Camsı sıvı göz küresinin iç basıncını ayarlar ve şeklini korur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 52"
+ },
+ {
+  "id": "s11-026",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "Görme sinirlerinin retinadan çıktığı noktaya ne denir?",
+  "secenekler": [
+   "Kör nokta",
+   "Sarı benek",
+   "Göz bebeği",
+   "Ön oda"
+  ],
+  "dogru": 0,
+  "aciklama": "Kör noktada fotoreseptör bulunmaz.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 52"
+ },
+ {
+  "id": "s11-027",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "Retinadaki fotoreseptörler şekillerine göre hangi adları alır?",
+  "secenekler": [
+   "Çubuk ve koni",
+   "Kök ve dal",
+   "Halka ve disk",
+   "Top ve küp"
+  ],
+  "dogru": 0,
+  "aciklama": "Ağ tabakada çubuk ve koni olmak üzere iki tip fotoreseptör bulunur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 53"
+ },
+ {
+  "id": "s11-028",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "Damar tabakadaki koyu pigmentlerin görevi nedir?",
+  "secenekler": [
+   "Göz içi yansımayı önler",
+   "Işığı kırar",
+   "Görüntüyü odaklar",
+   "Gözü nemli tutar"
+  ],
+  "dogru": 0,
+  "aciklama": "Koyu pigmentler ışığın çoğunu emer, yansımayı önleyerek net görüntü sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 53"
+ },
+ {
+  "id": "s11-029",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "Ses dalgalarını titreşimlere dönüştüren yapı hangisidir?",
+  "secenekler": [
+   "Kulak zarı",
+   "Kulak kepçesi",
+   "Östaki borusu",
+   "Salyangoz"
+  ],
+  "dogru": 0,
+  "aciklama": "Kulak yolunun sonundaki kulak zarı ses dalgalarını titreşime çevirir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 55"
+ },
+ {
+  "id": "s11-030",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "İşitme reseptörlerinin bulunduğu Corti organı nerededir?",
+  "secenekler": [
+   "Salyangoz",
+   "Yarım daire kanalları",
+   "Orta kulak",
+   "Kulak yolu"
+  ],
+  "dogru": 0,
+  "aciklama": "Corti organı salyangozdaki kohlear kanalın tabanındaki temel zar üzerindedir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 56"
+ },
+ {
+  "id": "s11-031",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "Dengeyle ilgili tüylü duyu hücreleri iç kulağın neresinde bulunur?",
+  "secenekler": [
+   "Yarım daire kanalları",
+   "Kulak zarı",
+   "Çekiç",
+   "Kulak yolu"
+  ],
+  "dogru": 0,
+  "aciklama": "Yarım daire kanallarının ampulla kısmında tüylü duyu hücreleri bulunur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 56"
+ },
+ {
+  "id": "s11-032",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "Nezle olunca tat alma duyusu neden azalır?",
+  "secenekler": [
+   "Koku alma etkilenir",
+   "Dil şişer",
+   "Tükürük azalır",
+   "Dişler ağrır"
+  ],
+  "dogru": 0,
+  "aciklama": "Koku alma duyusu etkilenirse tat alma duyusu da azalır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 59"
+ },
+ {
+  "id": "s11-033",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "Derinin dış tabakasına ne ad verilir?",
+  "secenekler": [
+   "Epidermis",
+   "Dermis",
+   "Hipodermis",
+   "Periost"
+  ],
+  "dogru": 0,
+  "aciklama": "Deri üst deri (epidermis) ve alt deri (dermis) olmak üzere iki tabakadır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 59"
+ },
+ {
+  "id": "s11-034",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Duyu organları",
+  "soru": "Dokunma reseptörleri en fazla nerede bulunur?",
+  "secenekler": [
+   "Parmak uçları ve dudak",
+   "Sırt ve karın",
+   "Topuk ve diz",
+   "Kulak ve burun"
+  ],
+  "dogru": 0,
+  "aciklama": "Dokunma reseptörleri en fazla parmak uçlarında ve dudakta bulunur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 60"
+ },
+ {
+  "id": "s11-035",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Hayvanlarda sinir sistemi",
+  "soru": "Eklem bacaklılardaki sinir sistemi tipine ne denir?",
+  "secenekler": [
+   "İp merdiven",
+   "Ağ tipi",
+   "Merkezi",
+   "Halka tipi"
+  ],
+  "dogru": 0,
+  "aciklama": "Omurgasızlarda karın bölgesinden geçen sinir şeridi ip merdiven sinir sistemidir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 66"
+ },
+ {
+  "id": "s11-036",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Hayvanlarda sinir sistemi",
+  "soru": "Omurgalılarda omurilik vücudun hangi tarafındadır?",
+  "secenekler": [
+   "Sırt tarafında",
+   "Karın tarafında",
+   "Yan tarafta",
+   "Sindirim kanalının önünde"
+  ],
+  "dogru": 0,
+  "aciklama": "Omurgalılarda sinir şeridi sindirim kanalının arkasında, sırt tarafındadır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 70"
+ },
+ {
+  "id": "s11-037",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "İnsan sinir sistemi",
+  "soru": "Merkezi sinir sistemi hangi yapılardan oluşur?",
+  "secenekler": [
+   "Beyin ve omurilik",
+   "Beyin ve sinirler",
+   "Omurilik ve sinirler",
+   "Gangliyonlar"
+  ],
+  "dogru": 0,
+  "aciklama": "Merkezi sinir sistemi beyin ve omurilikten oluşur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 74"
+ },
+ {
+  "id": "s11-038",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "İnsan sinir sistemi",
+  "soru": "Düşünme ve karar verme hangi nöronlarda gerçekleşir?",
+  "secenekler": [
+   "Ara nöron",
+   "Duyu nöronu",
+   "Motor nöron",
+   "Reseptör"
+  ],
+  "dogru": 0,
+  "aciklama": "Ara nöronlarda düşünme, karar verme ve bilgi depolama işlevi gerçekleşir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 76"
+ },
+ {
+  "id": "s11-039",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kas",
+  "konu": "İnsan sinir sistemi",
+  "soru": "Tepkinin gözlendiği kas ya da bez gibi organlara ne denir?",
+  "secenekler": [
+   "Efektör organ",
+   "Reseptör",
+   "Ara nöron",
+   "Gangliyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Tepkinin gözlendiği salgı bezi ve kas efektör (tepki) organdır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 77"
+ },
+ {
+  "id": "s11-040",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "İnsan sinir sistemi",
+  "soru": "Beyni saran üç katlı zara ne ad verilir?",
+  "secenekler": [
+   "Meninges",
+   "Plevra",
+   "Perikart",
+   "Periost"
+  ],
+  "dogru": 0,
+  "aciklama": "Kafatası kemiklerinin altında meninges adı verilen üç kat zar bulunur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 78"
+ },
+ {
+  "id": "s11-041",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "İnsan sinir sistemi",
+  "soru": "Denge kontrolünü sağlayan beyin bölümü hangisidir?",
+  "secenekler": [
+   "Beyincik",
+   "Omurilik soğanı",
+   "Pons",
+   "Hipotalamus"
+  ],
+  "dogru": 0,
+  "aciklama": "Beyincik göz ve iç kulaktan gelen sinyallerle dengeyi sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 80"
+ },
+ {
+  "id": "s11-042",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "İnsan sinir sistemi",
+  "soru": "Omurga kaç omurdan oluşur?",
+  "secenekler": [
+   "33",
+   "31",
+   "24",
+   "12"
+  ],
+  "dogru": 0,
+  "aciklama": "Omurga 33 omurdan oluşur; omurilikten 31 çift sinir çıkar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 81"
+ },
+ {
+  "id": "s11-043",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "İnsan sinir sistemi",
+  "soru": "İstemli hareketleri kontrol eden sinir sistemi bölümü hangisidir?",
+  "secenekler": [
+   "Somatik sinir sistemi",
+   "Otonom sinir sistemi",
+   "Sempatik sistem",
+   "Parasempatik sistem"
+  ],
+  "dogru": 0,
+  "aciklama": "Somatik sinir sistemi bireyin isteğiyle gerçekleşen hareketleri kontrol eder.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 82"
+ },
+ {
+  "id": "s11-044",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Refleks mekanizması",
+  "soru": "Refleks sırasında uyartının izlediği yola ne denir?",
+  "secenekler": [
+   "Refleks yayı",
+   "Sinaps",
+   "Akson",
+   "Ranvier boğumu"
+  ],
+  "dogru": 0,
+  "aciklama": "Uyaranın refleks sırasında izlediği sinirsel ileti yolu refleks yayıdır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 77"
+ },
+ {
+  "id": "s11-045",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Refleks mekanizması",
+  "soru": "Diz kapağı refleksinde hangi iki nöron görev alır?",
+  "secenekler": [
+   "Duyu ve motor nöron",
+   "Ara ve motor nöron",
+   "İki ara nöron",
+   "Duyu ve ara nöron"
+  ],
+  "dogru": 0,
+  "aciklama": "İki nöronlu refleks yayında duyu nöronu ve motor nöron görev yapar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 77"
+ },
+ {
+  "id": "s11-046",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Refleks mekanizması",
+  "soru": "Elini sıcak bir yüzeyden çekme refleksinin merkezi neresidir?",
+  "secenekler": [
+   "Omurilik",
+   "Beyin kabuğu",
+   "Beyincik",
+   "Hipotalamus"
+  ],
+  "dogru": 0,
+  "aciklama": "Refleks süreci kaslar ve omurilik arasında gerçekleşir; acı hissi sonra beyinde oluşur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 87"
+ },
+ {
+  "id": "s11-047",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kas",
+  "konu": "Kemik, eklem ve kaslar",
+  "soru": "Kemik hücrelerine ne ad verilir?",
+  "secenekler": [
+   "Osteosit",
+   "Kondrosit",
+   "Miyosit",
+   "Nöron"
+  ],
+  "dogru": 0,
+  "aciklama": "Kemik dokudaki lakünlerde osteositler bulunur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 90"
+ },
+ {
+  "id": "s11-048",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kas",
+  "konu": "Kemik, eklem ve kaslar",
+  "soru": "Kemiğin kalınlaşması ve onarılmasında görevli dış zar hangisidir?",
+  "secenekler": [
+   "Periost",
+   "Meninges",
+   "Plevra",
+   "Perikart"
+  ],
+  "dogru": 0,
+  "aciklama": "Periost yeni kemik hücrelerinin üretimini ve kemiğin onarımını sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 91"
+ },
+ {
+  "id": "s11-049",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "kas",
+  "konu": "Kemik, eklem ve kaslar",
+  "soru": "Uzun kemiklerin ilik boşluğunda hangi ilik bulunur?",
+  "secenekler": [
+   "Sarı kemik iliği",
+   "Kırmızı kemik iliği",
+   "Omurilik",
+   "Kıkırdak"
+  ],
+  "dogru": 0,
+  "aciklama": "Uzun kemiklerin orta kısmındaki ilik boşluğunda sarı kemik iliği bulunur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 91"
+ },
+ {
+  "id": "s11-050",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Kemik, eklem ve kaslar",
+  "soru": "Yetişkin insanda yaklaşık kaç kemik bulunur?",
+  "secenekler": [
+   "206-213",
+   "100-120",
+   "300-320",
+   "50-60"
+  ],
+  "dogru": 0,
+  "aciklama": "Yetişkin bir insanda toplam 206-213 kemik bulunur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 92"
+ },
+ {
+  "id": "s11-051",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "kas",
+  "konu": "Kemik, eklem ve kaslar",
+  "soru": "Burun ucu ve soluk borusunda hangi kıkırdak bulunur?",
+  "secenekler": [
+   "Hiyalin kıkırdak",
+   "Elastik kıkırdak",
+   "Lifli kıkırdak",
+   "Sert kemik"
+  ],
+  "dogru": 0,
+  "aciklama": "Eklem yüzeyleri, kaburga uçları, burun ucu ve soluk borusunda hiyalin kıkırdak bulunur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 93"
+ },
+ {
+  "id": "s11-052",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Kemik, eklem ve kaslar",
+  "soru": "Kemiklerin birbirine bağlandığı noktalara ne denir?",
+  "secenekler": [
+   "Eklem",
+   "Kas",
+   "Kiriş",
+   "Disk"
+  ],
+  "dogru": 0,
+  "aciklama": "Kemiklerin birbirine bağlandığı noktalar eklemdir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 94"
+ },
+ {
+  "id": "s11-053",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kas",
+  "konu": "Kemik, eklem ve kaslar",
+  "soru": "Oynar eklemlerde kemikleri birbirine bağlayan yapılara ne denir?",
+  "secenekler": [
+   "Ligament",
+   "Tendon",
+   "Periost",
+   "Kıkırdak"
+  ],
+  "dogru": 0,
+  "aciklama": "Ligamentler eklemlere sağlamlık kazandırır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 94"
+ },
+ {
+  "id": "s11-054",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kas",
+  "konu": "Kemik, eklem ve kaslar",
+  "soru": "Kas hücresinin zarına ne ad verilir?",
+  "secenekler": [
+   "Sarkolemma",
+   "Sarkoplazma",
+   "Miyofibril",
+   "Sarkomer"
+  ],
+  "dogru": 0,
+  "aciklama": "Kas hücresinin zarı sarkolemma, sitoplazması sarkoplazmadır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 95"
+ },
+ {
+  "id": "s11-055",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kas",
+  "konu": "Kemik, eklem ve kaslar",
+  "soru": "Birbirine zıt çalışan kaslara ne ad verilir?",
+  "secenekler": [
+   "Antagonist kaslar",
+   "Sinerjist kaslar",
+   "Düz kaslar",
+   "Kalp kasları"
+  ],
+  "dogru": 0,
+  "aciklama": "Zıt çalışan kaslar antagonist, aynı yönde çalışanlar sinerjisttir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 96"
+ },
+ {
+  "id": "s11-056",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "kas",
+  "konu": "Kemik, eklem ve kaslar",
+  "soru": "Aynı anda kasılıp gevşeyen kaslara ne denir?",
+  "secenekler": [
+   "Sinerjist kaslar",
+   "Antagonist kaslar",
+   "Düz kaslar",
+   "Tonik kaslar"
+  ],
+  "dogru": 0,
+  "aciklama": "Aynı yönde çalışan ve birlikte kasılıp gevşeyen kaslar sinerjisttir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 97"
+ },
+ {
+  "id": "s11-057",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Kemik, eklem ve kaslar",
+  "soru": "Bantlaşma görülmeyen ve iç organlarda bulunan kas hangisidir?",
+  "secenekler": [
+   "Düz kas",
+   "Çizgili kas",
+   "Kalp kası",
+   "İskelet kası"
+  ],
+  "dogru": 0,
+  "aciklama": "Düz kaslar sindirim organları ve damarların yapısında bulunur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 95"
+ },
+ {
+  "id": "s11-058",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kas",
+  "konu": "Kas kasılması",
+  "soru": "Kasların en küçük kasılma birimi hangisidir?",
+  "secenekler": [
+   "Sarkomer",
+   "Miyofibril",
+   "Kas lifi",
+   "Aktin"
+  ],
+  "dogru": 0,
+  "aciklama": "İki Z çizgisi arasındaki bölüm sarkomerdir ve en küçük kasılma birimidir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 104"
+ },
+ {
+  "id": "s11-059",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Kas kasılması",
+  "soru": "Miyofibriller hangi iki proteinden oluşur?",
+  "secenekler": [
+   "Aktin ve miyozin",
+   "Keratin ve kolajen",
+   "Hemoglobin ve miyoglobin",
+   "Albümin ve globülin"
+  ],
+  "dogru": 0,
+  "aciklama": "Miyofibriller aktin ve miyozin ipliklerinden oluşur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 95"
+ },
+ {
+  "id": "s11-060",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "kas",
+  "konu": "Kas kasılması",
+  "soru": "Kasılmada aktin ile miyozinin bağlanmasını sağlayan iyon hangisidir?",
+  "secenekler": [
+   "Kalsiyum",
+   "Sodyum",
+   "Potasyum",
+   "Demir"
+  ],
+  "dogru": 0,
+  "aciklama": "Sarkoplazmik retikulumdan serbest kalan Ca²⁺ aktin ve miyozinin bağlanmasını sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 105"
+ },
+ {
+  "id": "s11-061",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "kas",
+  "konu": "Kas kasılması",
+  "soru": "Kas telinin kasılması için gereken en küçük uyartı şiddetine ne denir?",
+  "secenekler": [
+   "Eşik değer",
+   "Kas tonusu",
+   "Tetanos",
+   "Kas sarsı"
+  ],
+  "dogru": 0,
+  "aciklama": "En küçük uyartı şiddeti eşik değerdir; ya hep ya hiç prensibi geçerlidir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 103"
+ },
+ {
+  "id": "s11-062",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kas",
+  "konu": "Kas kasılması",
+  "soru": "Kasın sürekli kasılı kalma durumuna ne denir?",
+  "secenekler": [
+   "Fizyolojik tetanus",
+   "Kas sarsı",
+   "Kas tonusu",
+   "Eşik değer"
+  ],
+  "dogru": 0,
+  "aciklama": "Art arda uyarılarla kasın kasılı kalması fizyolojik tetanustur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 103"
+ },
+ {
+  "id": "s11-063",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Bağışıklık sistemi",
+  "soru": "Patojenlerin vücuda girip çoğalmasına ne denir?",
+  "secenekler": [
+   "Enfeksiyon",
+   "Alerji",
+   "Aşılama",
+   "Bağışıklık"
+  ],
+  "dogru": 0,
+  "aciklama": "Hastalık etkenlerinin vücuda girip çoğalması enfeksiyondur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 110"
+ },
+ {
+  "id": "s11-064",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Bağışıklık sistemi",
+  "soru": "Bağışıklık sistemini inceleyen bilim dalı hangisidir?",
+  "secenekler": [
+   "İmmünoloji",
+   "Nöroloji",
+   "Ekoloji",
+   "Histoloji"
+  ],
+  "dogru": 0,
+  "aciklama": "Bağışıklık sistemini araştıran bilim dalı immünolojidir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 110"
+ },
+ {
+  "id": "s11-065",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kas",
+  "konu": "Bağışıklık sistemi",
+  "soru": "Çok hücreli parazitlerle savaşan akyuvar hangisidir?",
+  "secenekler": [
+   "Eozinofil",
+   "Lenfosit",
+   "Trombosit",
+   "Eritrosit"
+  ],
+  "dogru": 0,
+  "aciklama": "Eozinofiller çok hücreli parazitlerle savaşarak doğal bağışıklığa katkıda bulunur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 111"
+ },
+ {
+  "id": "s11-066",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "kas",
+  "konu": "Bağışıklık sistemi",
+  "soru": "Virüs bulaşmamış hücreleri koruyan glikoprotein hangisidir?",
+  "secenekler": [
+   "İnterferon",
+   "Histamin",
+   "Hemoglobin",
+   "İnsülin"
+  ],
+  "dogru": 0,
+  "aciklama": "İnterferon virüs bulaşmamış hücrelerin reseptörlerine bağlanır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 111"
+ },
+ {
+  "id": "s11-067",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "kas",
+  "konu": "Bağışıklık sistemi",
+  "soru": "Aynı antijenle ikinci karşılaşmadaki hızlı yanıta ne denir?",
+  "secenekler": [
+   "İkincil bağışıklık",
+   "Birincil bağışıklık",
+   "Pasif bağışıklık",
+   "Alerji"
+  ],
+  "dogru": 0,
+  "aciklama": "Hafıza hücreleri antijeni tanır ve antikor üretimi daha kısa sürede gerçekleşir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 113"
+ },
+ {
+  "id": "s11-068",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Bağışıklık sistemi",
+  "soru": "Dünyada kullanılan ilk aşı hangisidir?",
+  "secenekler": [
+   "Çiçek aşısı",
+   "Kuduz aşısı",
+   "Kızamık aşısı",
+   "Grip aşısı"
+  ],
+  "dogru": 0,
+  "aciklama": "İlk aşı olan çiçek aşısını 1796'da Edward Jenner üretmiştir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 114"
+ },
+ {
+  "id": "s11-069",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kas",
+  "konu": "Bağışıklık sistemi",
+  "soru": "Çiçek aşısını ilk üreten bilim insanı kimdir?",
+  "secenekler": [
+   "Edward Jenner",
+   "Louis Pasteur",
+   "Alexander Fleming",
+   "Robert Koch"
+  ],
+  "dogru": 0,
+  "aciklama": "Edward Jenner 1796'da çiçek aşısını üretti; aşı 1801'de İstanbul'da da üretildi.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 114"
+ },
+ {
+  "id": "s11-070",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Alerjik tepkiler",
+  "soru": "Bağışıklık sisteminin aşırı tepki göstermesine ne denir?",
+  "secenekler": [
+   "Alerji",
+   "Enfeksiyon",
+   "Aşılama",
+   "Tolerans"
+  ],
+  "dogru": 0,
+  "aciklama": "Aşırı bağışıklık tepkisi alerji, buna yol açan etkenler alerjendir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 118"
+ },
+ {
+  "id": "s11-071",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kas",
+  "konu": "Alerjik tepkiler",
+  "soru": "Alerjik tepkiye yol açan maddeye ne ad verilir?",
+  "secenekler": [
+   "Alerjen",
+   "Antikor",
+   "Histamin",
+   "İnterferon"
+  ],
+  "dogru": 0,
+  "aciklama": "Alerjik reaksiyonlara yol açan etkenlere alerjen denir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 118"
+ },
+ {
+  "id": "s11-072",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "kas",
+  "konu": "Alerjik tepkiler",
+  "soru": "Alerjide mast hücrelerinin salgıladığı molekül hangisidir?",
+  "secenekler": [
+   "Histamin",
+   "İnsülin",
+   "Glukagon",
+   "Adrenalin"
+  ],
+  "dogru": 0,
+  "aciklama": "Mast hücrelerinin salgıladığı histamin hapşırma, kaşıntı gibi belirtilere yol açar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 111"
+ },
+ {
+  "id": "s11-073",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "akciger",
+  "konu": "Alerjik tepkiler",
+  "soru": "Astım alerjik tepkisi hangi yapıda görülür?",
+  "secenekler": [
+   "Bronşlar",
+   "Deri",
+   "Burun zarı",
+   "Mide"
+  ],
+  "dogru": 0,
+  "aciklama": "Alerjik rinit burun zarında, astım bronşlarda, egzama deride görülür.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 119"
+ },
+ {
+  "id": "s11-074",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "hucre",
+  "konu": "Homeostazi",
+  "soru": "Protistlerde fazla suyu hücre dışına atan yapı hangisidir?",
+  "secenekler": [
+   "Kontraktil koful",
+   "Besin kofulu",
+   "Lizozom",
+   "Ribozom"
+  ],
+  "dogru": 0,
+  "aciklama": "Kontraktil koful hücre içine giren fazla suyu atarak su dengesini sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 147"
+ },
+ {
+  "id": "s11-075",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "hucre",
+  "konu": "Homeostazi",
+  "soru": "Yaprak kenarında fazla suyu dışarı atan açıklıklara ne denir?",
+  "secenekler": [
+   "Hidatot",
+   "Stoma",
+   "Lentisel",
+   "Kütikula"
+  ],
+  "dogru": 0,
+  "aciklama": "Muz gibi bitkilerde yaprak kenarındaki hidatotlar fazla suyu dışarı atar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 145"
+ },
+ {
+  "id": "s11-076",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Homeostazi",
+  "soru": "Vücut sıcaklığını düzenleyen merkez beynin neresindedir?",
+  "secenekler": [
+   "Hipotalamus",
+   "Beyincik",
+   "Pons",
+   "Omurilik soğanı"
+  ],
+  "dogru": 0,
+  "aciklama": "Hipotalamustaki ısı düzenleme merkezi vücut sıcaklığını dar aralıkta tutar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 154"
+ },
+ {
+  "id": "s11-077",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kan",
+  "konu": "Pozitif ve negatif geri bildirim",
+  "soru": "Kan pıhtılaşması hangi geri bildirim türüne örnektir?",
+  "secenekler": [
+   "Pozitif geri bildirim",
+   "Negatif geri bildirim",
+   "Refleks",
+   "Homeostazi kaybı"
+  ],
+  "dogru": 0,
+  "aciklama": "Pozitif geri bildirimde etki kendini pekiştirir; pıhtılaşma bunun örneğidir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 159"
+ },
+ {
+  "id": "s11-078",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "akciger",
+  "konu": "Pozitif ve negatif geri bildirim",
+  "soru": "Kanda CO₂ artınca solunum merkezi ne yapar?",
+  "secenekler": [
+   "Solunumu hızlandırır",
+   "Solunumu yavaşlatır",
+   "Kalbi durdurur",
+   "Terlemeyi artırır"
+  ],
+  "dogru": 0,
+  "aciklama": "CO₂ artışı pH'yi düşürür; solunum merkezi solunumu hızlandırarak CO₂'yi atar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 160"
+ },
+ {
+  "id": "s11-079",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "hucre",
+  "konu": "Sinir sistemi ve homeostazi",
+  "soru": "Hayat düğümü olarak bilinen beyin bölümü hangisidir?",
+  "secenekler": [
+   "Omurilik soğanı",
+   "Beyincik",
+   "Hipotalamus",
+   "Uç beyin"
+  ],
+  "dogru": 0,
+  "aciklama": "Omurilik soğanı dolaşım, solunum ve sindirim gibi yaşamsal faaliyetleri düzenler.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 165"
+ },
+ {
+  "id": "s11-080",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "pankreas",
+  "konu": "Endokrin sistem",
+  "soru": "Sinir sistemi ile endokrin sistem arasında koordinasyonu sağlayan bez hangisidir?",
+  "secenekler": [
+   "Hipofiz",
+   "Tiroit",
+   "Pankreas",
+   "Böbrek üstü"
+  ],
+  "dogru": 0,
+  "aciklama": "Hipofiz bezi sinir sistemi ile endokrin sistem arasında koordinasyonu sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 173"
+ },
+ {
+  "id": "s11-081",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "pankreas",
+  "konu": "Endokrin sistem",
+  "soru": "Doğumda rahim kasılmalarını başlatan hormon hangisidir?",
+  "secenekler": [
+   "Oksitosin",
+   "Testosteron",
+   "Glukagon",
+   "Aldosteron"
+  ],
+  "dogru": 0,
+  "aciklama": "Oksitosin doğumda uterus kasılmalarını başlatır ve süt salınımını sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 174"
+ },
+ {
+  "id": "s11-082",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "pankreas",
+  "konu": "Endokrin sistem",
+  "soru": "Kalsiyum dengesinde görevli parathormon hangi bezde üretilir?",
+  "secenekler": [
+   "Paratiroit",
+   "Tiroit",
+   "Hipofiz",
+   "Pankreas"
+  ],
+  "dogru": 0,
+  "aciklama": "Tiroidin arka yüzündeki paratiroit bezleri parathormon üretir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 170"
+ },
+ {
+  "id": "s11-083",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "pankreas",
+  "konu": "Endokrin sistem",
+  "soru": "Karaciğerde glikojeni glikoza parçalatan pankreas hormonu hangisidir?",
+  "secenekler": [
+   "Glukagon",
+   "İnsülin",
+   "Oksitosin",
+   "Aldosteron"
+  ],
+  "dogru": 0,
+  "aciklama": "Glukagon karaciğeri uyararak glikojenin glikoza parçalanmasını sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 176"
+ },
+ {
+  "id": "s11-084",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "bosaltim",
+  "konu": "Endokrin sistem",
+  "soru": "Böbreklerden sodyum emilimini artırıp potasyum atılımını sağlayan hormon hangisidir?",
+  "secenekler": [
+   "Aldosteron",
+   "Kortizol",
+   "Glukagon",
+   "Oksitosin"
+  ],
+  "dogru": 0,
+  "aciklama": "Aldosteron sodyum ve klor emilimini artırır, potasyum atılmasını sağlar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 177"
+ },
+ {
+  "id": "s11-085",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kan",
+  "konu": "Dolaşım sistemi",
+  "soru": "Kalp kasını içeren tabaka hangisidir?",
+  "secenekler": [
+   "Miyokart",
+   "Perikart",
+   "Endokart",
+   "Plevra"
+  ],
+  "dogru": 0,
+  "aciklama": "Kalp dıştan içe perikart, miyokart ve endokart tabakalarından oluşur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 186"
+ },
+ {
+  "id": "s11-086",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kan",
+  "konu": "Dolaşım sistemi",
+  "soru": "Kan plazmasının yaklaşık yüzde kaçı sudur?",
+  "secenekler": [
+   "90",
+   "50",
+   "70",
+   "99"
+  ],
+  "dogru": 0,
+  "aciklama": "Kan plazmasının %90'ı sudur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 187"
+ },
+ {
+  "id": "s11-087",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kan",
+  "konu": "Dolaşım sistemi",
+  "soru": "Kanın pıhtılaşmasında görevli hücre parçaları hangileridir?",
+  "secenekler": [
+   "Trombositler",
+   "Eritrositler",
+   "Lökositler",
+   "Lenfositler"
+  ],
+  "dogru": 0,
+  "aciklama": "Trombositler kemik iliği hücrelerinden kopan parçalardır ve pıhtılaşmada görev alır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 187"
+ },
+ {
+  "id": "s11-088",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "kan",
+  "konu": "Dolaşım sistemi",
+  "soru": "Doku sıvısını toplayıp kana geri kazandıran sistem hangisidir?",
+  "secenekler": [
+   "Lenf sistemi",
+   "Sindirim sistemi",
+   "Sinir sistemi",
+   "Boşaltım sistemi"
+  ],
+  "dogru": 0,
+  "aciklama": "Lenf sistemi doku sıvısını toplayarak kan dolaşımına geri kazandırır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 110"
+ },
+ {
+  "id": "s11-089",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "akciger",
+  "konu": "Solunum sistemi",
+  "soru": "Alveollerle kan arasındaki gaz değişimine ne denir?",
+  "secenekler": [
+   "Dış solunum",
+   "İç solunum",
+   "Hücresel solunum",
+   "Fermantasyon"
+  ],
+  "dogru": 0,
+  "aciklama": "Alveollerle akciğer kılcalları arasındaki gaz değişimi dış solunumdur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 193"
+ },
+ {
+  "id": "s11-090",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "akciger",
+  "konu": "Solunum sistemi",
+  "soru": "Soluk borusunun kapanmasını önleyen yapı hangisidir?",
+  "secenekler": [
+   "C şeklinde kıkırdak halkalar",
+   "Plevra zarı",
+   "Diyafram",
+   "Alveoller"
+  ],
+  "dogru": 0,
+  "aciklama": "Soluk borusunda düz kas ve C şeklinde kıkırdak halkalar bulunur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 194"
+ },
+ {
+  "id": "s11-091",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "akciger",
+  "konu": "Solunum sistemi",
+  "soru": "Soluk alıp verme hızını en çok etkileyen etken hangisidir?",
+  "secenekler": [
+   "Kandaki CO₂ basıncı",
+   "Kandaki O₂ basıncı",
+   "Vücut ağırlığı",
+   "Kan şekeri"
+  ],
+  "dogru": 0,
+  "aciklama": "PCO₂'nin solunum hızına etkisi PO₂'ye göre daha fazladır.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 196"
+ },
+ {
+  "id": "s11-092",
+  "sinif": 11,
+  "zorluk": "kolay",
+  "bolge": "bosaltim",
+  "konu": "Boşaltım sistemi",
+  "soru": "Böbreğin yapı ve görev birimi hangisidir?",
+  "secenekler": [
+   "Nefron",
+   "Alveol",
+   "Villus",
+   "Nöron"
+  ],
+  "dogru": 0,
+  "aciklama": "Nefron Bowman kapsülü, proksimal tüp, Henle kulpu ve distal tüpten oluşur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 201"
+ },
+ {
+  "id": "s11-093",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "bosaltim",
+  "konu": "Boşaltım sistemi",
+  "soru": "Bowman kapsülü ve glomerulusun oluşturduğu yapıya ne denir?",
+  "secenekler": [
+   "Malpigi cisimciği",
+   "Henle kulpu",
+   "Distal tüp",
+   "Toplama kanalı"
+  ],
+  "dogru": 0,
+  "aciklama": "Bowman kapsülü ile glomerulus Malpigi cisimciğini oluşturur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 201"
+ },
+ {
+  "id": "s11-094",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "bosaltim",
+  "konu": "Boşaltım sistemi",
+  "soru": "Geri emilimin büyük kısmı nefronun neresinde gerçekleşir?",
+  "secenekler": [
+   "Proksimal tüp",
+   "Distal tüp",
+   "Henle kulpu",
+   "Bowman kapsülü"
+  ],
+  "dogru": 0,
+  "aciklama": "Geri emilimin büyük kısmı proksimal tüpte gerçekleşir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 202"
+ },
+ {
+  "id": "s11-095",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "bosaltim",
+  "konu": "Boşaltım sistemi",
+  "soru": "Kurak bölge memelilerinde Henle kulpu nasıldır?",
+  "secenekler": [
+   "Uzundur",
+   "Kısadır",
+   "Yoktur",
+   "Kapalıdır"
+  ],
+  "dogru": 0,
+  "aciklama": "Uzun Henle kulpu suyun geri emilimini artırır ve konsantre idrar oluşur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 202"
+ },
+ {
+  "id": "s11-096",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "bosaltim",
+  "konu": "Boşaltım sistemi",
+  "soru": "Kan basıncı artınca süzülme hızı nasıl değişir?",
+  "secenekler": [
+   "Artar",
+   "Azalır",
+   "Değişmez",
+   "Durur"
+  ],
+  "dogru": 0,
+  "aciklama": "Kan basıncı arttığında süzülme hızı ve oluşan idrar miktarı artar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 202"
+ },
+ {
+  "id": "s11-097",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "bosaltim",
+  "konu": "Diabetes insipidus",
+  "soru": "ADH eksikliğinde idrar miktarı nasıl değişir?",
+  "secenekler": [
+   "Artar",
+   "Azalır",
+   "Değişmez",
+   "Durur"
+  ],
+  "dogru": 0,
+  "aciklama": "ADH eksikliği suyun geri emilimini azaltır ve aşırı idrar üretimine yol açar.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 214"
+ },
+ {
+  "id": "s11-098",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "pankreas",
+  "konu": "Diyabet",
+  "soru": "Hücrelerin insüline yanıtının azalmasına ne denir?",
+  "secenekler": [
+   "İnsülin direnci",
+   "İnsülin fazlalığı",
+   "Glikojen depolama",
+   "Hipoglisemi"
+  ],
+  "dogru": 0,
+  "aciklama": "Tip 2 diyabette hücreler insüline direnç geliştirir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 213"
+ },
+ {
+  "id": "s11-099",
+  "sinif": 11,
+  "zorluk": "orta",
+  "bolge": "kan",
+  "konu": "Kan basıncı anormallikleri",
+  "soru": "Büyük tansiyonun 140 mmHg ve üzerinde olmasına ne denir?",
+  "secenekler": [
+   "Hipertansiyon",
+   "Hipotansiyon",
+   "Hipotermi",
+   "Hipertermi"
+  ],
+  "dogru": 0,
+  "aciklama": "Erişkinde büyük tansiyon 140 ya da küçük tansiyon 90 mmHg ve üzerindeyse hipertansiyondur.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 215"
+ },
+ {
+  "id": "s11-100",
+  "sinif": 11,
+  "zorluk": "zor",
+  "bolge": "kan",
+  "konu": "Sistemlerin eş güdümü",
+  "soru": "Vücut sıcaklığının düşmesine ne ad verilir?",
+  "secenekler": [
+   "Hipotermi",
+   "Hipertermi",
+   "Hipertansiyon",
+   "Hipoglisemi"
+  ],
+  "dogru": 0,
+  "aciklama": "Sıcaklığın düşmesi hipotermi, yükselmesi hipertermidir.",
+  "kaynak": "11. sınıf Biyoloji ders kitabı (MEB), s. 208"
+ }
+]

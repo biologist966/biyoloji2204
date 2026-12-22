@@ -21,7 +21,7 @@
 ## 3. Günlük soru sistemi ✓0.23 (ilk bölüm)
 - Yapıldı: her gece Gemini her sınıf için 20 soru yazar ve kontrol eder; ortak havuz büyür; ana ekranda **Günün soruları**.
 - Yapıldı: öğretmen odasında ortak havuz yok; öğretmen kendi sorularından seçer.
-- Mevcut 51 kitap sorusu silindi (git geçmişinde duruyor).
+- Eski 51 soru silindi; yerine ders kitaplarından sayfa kaynaklı 300 soru yazıldı (sınıf başına 100, zorluk dengeli).
 - Sonra: puanın sunucuda hesaplanması (dereceli modun temeli); oyunda "Bu soru hatalı" bildirme düğmesi.
 
 ## 4. Dereceli mod
