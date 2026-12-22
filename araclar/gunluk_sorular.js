@@ -18,7 +18,7 @@ const ANAHTAR = process.env.GEMINI_API_KEY || '';
 const ADET = Math.max(1, Math.min(200, Number(process.env.GUNLUK_ADET) || 20));
 const SINIFLAR = [9, 10, 11];
 const KONU_SAYISI = Math.max(4, Math.ceil(ADET / 5));  // her gün her sınıfta kaç konu (çok soru istenirse daha çok konu)
-const EN_FAZLA_DENEME = Math.ceil(ADET / 25) + 3;  // eksik kalırsa kaç kez daha yazdırılsın
+const EN_FAZLA_DENEME = Math.ceil(ADET / 40) + 2;  // eksik kalırsa kaç kez daha yazdırılsın
 const BENZERLIK = 0.7;      // ortak kelime kökü oranı bunu geçen soru elenir
 
 const BOLGE = {hucre:'hücre, hücre bölünmesi, kalıtım, DNA, sinir sistemi, homeostazi', kas:'destek ve hareket, kas, iskelet, bağışıklık', agiz:'ağızda sindirim, dişler, tükürük', besin:'besinler, enzimler, fotosentez, solunum ve enerji, ATP', akciger:'solunum sistemi, gaz değişimi', kan:'kan, dolaşım sistemi, kalp, damarlar', karaciger:'karaciğer, safra', mide:'mide, midede sindirim', pankreas:'pankreas, hormonlar, endokrin sistem', incebagirsak:'ince bağırsak, emilim', kalinbagirsak:'kalın bağırsak', bosaltim:'boşaltım sistemi, böbrek, idrar oluşumu, idrar kesesi', cevre:'ekosistem, ekoloji, canlıların sınıflandırılması, biyoçeşitlilik, çevre'};
@@ -141,7 +141,7 @@ async function sinifIcin(model, sinif, konular, mevcut){
     .map(q => `- Soru: ${q.soru} | Doğru: ${q.secenekler[0]} | Yanlışlar: ${q.secenekler.slice(1).join(', ')} | Açıklama: ${q.aciklama}`).join('\n');
   const kabul = [];
   for (let deneme = 0; deneme <= EN_FAZLA_DENEME && kabul.length < ADET; deneme++){
-    const eksik = ADET - kabul.length, iste = Math.min(30, eksik + Math.ceil(eksik / 4) + 2);
+    const eksik = ADET - kabul.length, iste = Math.min(50, eksik + Math.ceil(eksik / 4) + 2);  // tek istekte en fazla 50: kullanım sınırını az harcar
     const h = hedefler(ADET), say = t => kabul.filter(q => q.zorluk === t).length;
     const hedef = {kolay:Math.max(0, h.kolay - say('kolay')), zor:Math.max(0, h.zor - say('zor'))};
     // Benzememesi için Gemini'ye aynı konulardaki mevcut sorular gösterilir
