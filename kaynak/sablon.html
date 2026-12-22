@@ -152,6 +152,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .rkap{display:grid;gap:6px;align-content:start}
 .rkap .rcard{height:100%}
+.rcard.secili{outline:4px solid var(--accent);outline-offset:2px}
 .mutbtn{background:none;box-shadow:none;border:2px dashed var(--line);color:var(--ink);font-size:16px;padding:5px 8px;min-height:0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px}
 .mutbtn svg{width:18px;height:18px;flex:none}
 .mutkart{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:13;width:min(440px,calc(100% - 24px));background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 8px 24px #4a2c1f44;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 12px;align-items:start;border:3px solid var(--mk);animation:mutGel .4s cubic-bezier(.3,1.5,.5,1)}
@@ -1758,7 +1759,10 @@ async function odaAc(){
 }
 const alertYok = m => { $('banner').innerHTML = `<div><small>Bağlantı</small><h2>Sorun var</h2><p>${esc(m)}</p><button class="go" id="b-ok">Tamam</button></div>`; $('banner').classList.remove('hide'); $('b-ok').onclick = () => $('banner').classList.add('hide'); };
 const doluRoller = () => [...Object.values(Ag.oyuncular).map(o => o.rol), ...(Ag.arkadas && Ag.benRol ? [Ag.benRol] : [])];
-function lobiYay(kime){ yayin({tip:'lobi', dolu:doluRoller(), grup:A.grup, mut:!!A.mutasyon}, kime); }
+const grupSiniri = () => Ag.arkadas ? 4 : A.grup;
+// Kurucu başka uygulamadan oyuna dönünce bekleyen telefonlara rol listesini yeniden gönder
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Ag.mod === 'tahta' && (!S || S.faz === 'basla')) lobiYay(); });
+function lobiYay(kime){ yayin({tip:'lobi', dolu:doluRoller(), grup:grupSiniri(), mut:!!A.mutasyon}, kime); }
 function lobiCiz(){
   $('l-kod').textContent = Ag.kod;
   if (Ag.bulut){
@@ -1830,11 +1834,12 @@ function tahtaIsle(m){
     else { lobiCiz(); lobiYay(); }
     return;
   }
+  if (m.tip === 'lobiiste'){ if (!S || S.faz === 'basla') lobiYay(m.kim); return; }
   if (m.tip === 'rolsec'){
     if (S && S.faz !== 'basla') return yayin({tip:'red', neden:'Oyun başladı.'}, m.kim);
     const dolu = doluRoller().filter(r => r !== Ag.oyuncular[m.kim]?.rol);
     if (!R[m.rol] || dolu.includes(m.rol)) return yayin({tip:'red', neden:'Bu rolü başka bir grup aldı.'}, m.kim);
-    if (!Ag.oyuncular[m.kim] && dolu.length >= A.grup) return yayin({tip:'red', neden:'Oda dolu.'}, m.kim);
+    if (!Ag.oyuncular[m.kim] && dolu.length >= grupSiniri()) return yayin({tip:'red', neden:'Oda dolu.'}, m.kim);
     Ag.oyuncular[m.kim] = {rol:m.rol, ad:String(m.ad || '').slice(0, 20)};
     yayin({tip:'kabul', rol:m.rol}, m.kim); lobiCiz(); lobiYay();
     return;
@@ -1879,12 +1884,31 @@ $('f-katil').addEventListener('submit', async e => {
   try {
     const r = await agPost('/api/katil', {kod});
     if (r.hata) { $('k-hata').textContent = r.hata; return; }
-    Object.assign(Ag, {mod:'oyuncu', kod:r.kod, id:r.id});
+    Object.assign(Ag, {mod:'oyuncu', kod:r.kod, id:r.id, benim:null});
     dinle(oyuncuIsle);
     $('f-katil').classList.add('hide'); $('k-rol').classList.remove('hide');
+    rolBekle();
   } catch { baglantiHatasi(navigator.onLine === false ? 'internet' : 'oda', tekrar); }
 });
-$('k-rgrid').onclick = e => { const c = e.target.closest('.rcard'); if (!c || c.disabled) return; tahtaya({tip:'rolsec', rol:c.dataset.r, ad:$('ad').value.trim()}); };
+// Rol listesi oda kurucusunun cihazından gelir. Kurucunun ekranı kapalıysa (ör. kodu paylaşmak için başka uygulamaya geçtiyse)
+// liste gecikebilir: kartlar hemen gösterilir, liste birkaç saniyede bir istenir, seçim onaylanana kadar yeniden gönderilir.
+let lobiGeldi = false, rolZaman = null, rolDeneme = null;
+function rolBekle(){
+  lobiGeldi = false; clearInterval(rolZaman);
+  if (!$('k-rgrid').children.length) rolKartlari([], 4);
+  let n = 0;
+  const iste = () => { if (lobiGeldi || Ag.mod !== 'oyuncu' || S) return clearInterval(rolZaman); tahtaya({tip:'lobiiste'});
+    if (++n === 3) $('k-hata').textContent = 'Oda kurucusuna ulaşılmayı bekliyor… Kurucunun telefonunda oyun ekranı açık olmalı.'; };
+  iste(); rolZaman = setInterval(iste, 3000);
+}
+$('k-rgrid').onclick = e => {
+  const c = e.target.closest('.rcard'); if (!c || c.disabled) return;
+  const msg = {tip:'rolsec', rol:c.dataset.r, ad:$('ad').value.trim()};
+  $('k-rgrid').querySelectorAll('.rcard').forEach(x => x.classList.toggle('secili', x === c));
+  $('k-hata').textContent = `${R[msg.rol].ad} seçildi, onay bekleniyor…`;
+  clearInterval(rolDeneme); let n = 0;
+  tahtaya(msg); rolDeneme = setInterval(() => { if (Ag.benim || ++n > 20 || S) return clearInterval(rolDeneme); tahtaya(msg); }, 3000);
+};
 function rolKartlari(dolu, grup){
   const tam = dolu.length >= grup && !dolu.includes(Ag.benim);
   $('k-rgrid').innerHTML = ROLLER.map(r => rolKap(`<button class="rcard" data-r="${r.id}" style="border-color:${r.hex}" ${(dolu.includes(r.id) && r.id !== Ag.benim) || tam ? 'disabled' : ''}>${ICON[r.id]()}<b>${r.ad}</b><span>${dolu.includes(r.id) && r.id !== Ag.benim ? 'Başka bir grup aldı' : r.bilgi}</span></button>`, r.id, A.mutasyon)).join('');
@@ -1898,9 +1922,9 @@ function oyuncuIsle(m){
     case 'durak': durakAyarla(!!m.acik); durakEkrani(!!m.acik, false); break;
     case 'mutkart': mutKart(m.rol, m.id, m.ek, false); break;
     case 'mutsor': mutSorGoster(m.mut, false).then(evet => tahtaya({tip:'mutcevap', evet})); break;
-    case 'lobi': if (!S){ A.mutasyon = !!m.mut; rolKartlari(m.dolu, m.grup); } break;
-    case 'kabul': oturumYaz(m.rol); Ag.benim = m.rol; $('k-rol').classList.add('hide'); $('k-ikon').innerHTML = ICON[m.rol](); $('k-bekle').classList.remove('hide'); Ses.efekt('dogru'); break;
-    case 'red': $('k-hata').textContent = m.neden; break;
+    case 'lobi': if (!S){ lobiGeldi = true; A.mutasyon = !!m.mut; if (/ulaşılmayı bekliyor/.test($('k-hata').textContent)) $('k-hata').textContent = ''; rolKartlari(m.dolu, m.grup); } break;
+    case 'kabul': clearInterval(rolDeneme); clearInterval(rolZaman); $('k-hata').textContent = ''; oturumYaz(m.rol); Ag.benim = m.rol; $('k-rol').classList.add('hide'); $('k-ikon').innerHTML = ICON[m.rol](); $('k-bekle').classList.remove('hide'); Ses.efekt('dogru'); break;
+    case 'red': clearInterval(rolDeneme); $('k-rgrid').querySelectorAll('.rcard').forEach(x => x.classList.remove('secili')); $('k-hata').textContent = m.neden; break;
     case 'basla':
       if (m.ben) Ag.benim = m.ben;
       A = {...A, ...m.A}; S = {...yeni(), ...m.S, ben:Ag.benim, uzak:m.uzak};
