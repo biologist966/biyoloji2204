@@ -254,6 +254,16 @@ body.durakvar .top{padding-right:236px}
 #s-map .status{flex:none;max-height:30vh;overflow:hidden}
 #map,#ust{width:100%;height:100%;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #ust{pointer-events:none;will-change:transform}
+#uc{grid-area:1/1;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#uc:active{cursor:grabbing}
+#uc-ipucu{grid-area:1/1;align-self:start;justify-self:center;margin-top:8px;background:#ffffff26;color:#fff;font-size:16px;padding:4px 14px;border-radius:99px;pointer-events:none;transition:opacity .6s}
+#uc-ipucu.git{opacity:0}
+#uc-dug{grid-area:1/1;align-self:center;justify-self:end;display:flex;flex-direction:column;gap:8px;margin-right:8px}
+#uc-dug button{width:52px;min-height:46px;border-radius:14px;background:#ffffffe8;font-size:22px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:0 2px 0 #0004;line-height:1}
+#uc-dug button svg{width:22px;height:22px}
+#uc-dug button span{font-size:12px;font-family:var(--duz)}
+#uc-dug button[aria-pressed="false"]{opacity:.55}
+#uc-dug .ara{height:10px}
 .secili{animation:hl2 1.2s ease-in-out infinite}
 @keyframes hl2{0%,100%{fill-opacity:.08}50%{fill-opacity:.38}}
 body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
@@ -787,10 +797,13 @@ const DUZEN = {
   }
 };
 let AD, HAVUZ, KOMSU, IDS, UCLAR, SERI_UCLAR, M;
+// n: 12, 24 (2D) ya da '3d' (3D görünüm, bölgeler 12 bölgeli düzenle aynı)
 function vucutKur(n){
   const d = DUZEN[n] || DUZEN[12], b = BEDEN['D' + (DUZEN[n] ? n : 12)];
   ({AD, HAVUZ, KOMSU, UCLAR} = d); SERI_UCLAR = d.SERI; IDS = Object.keys(AD);
-  BEDEN.ALAN = b.ALAN; BEDEN.MERKEZ = b.MERKEZ; M = BEDEN.MERKEZ;
+  BEDEN.ALAN = b.ALAN; BEDEN.MERKEZ = b.MERKEZ;
+  // 3D'de organ merkezleri her karede yeniden hesaplanır; 2D verisi bozulmasın diye kopya kullanılır
+  M = n === '3d' ? JSON.parse(JSON.stringify(b.MERKEZ)) : BEDEN.MERKEZ;
 }
 
 /* ---------- Kurulum ---------- */
@@ -803,7 +816,7 @@ const SECENEK = {
 const SABIT = {hedef:4, kule:2, saldiri:30}; // saldiri: yayılmanın üst sınırı (tur); oyun normalde bütün vücut alınınca biter
 let A = {sinif:[10], zorluk:'karisik', grup:3, sure:15, savunma:false, vucut:12, mutasyon:false, ...SABIT};
 try { const k = JSON.parse(localStorage.getItem('vs-ayar8') || 'null'); if (k && Array.isArray(k.sinif)) { A = {...A, ...k, ...SABIT}; A.sinif.sort((x,y) => x-y); } } catch {}
-if (![12, 24].includes(A.vucut)) A.vucut = 12;
+if (![12, 24, '3d'].includes(A.vucut)) A.vucut = 12;
 vucutKur(A.vucut);
 const PUAN = {odak:1000, yerlesme:200, yayilma:400, koruma:100};
 const BOT_DOGRU = {kolay:.75, orta:.6, zor:.45};
@@ -827,7 +840,7 @@ function kurulumCiz(){
   }
   $('a-savunma').innerHTML = [['kapali','Kapalı','tek soru, hızlı olan alır'],['acik','Açık','3 soruluk karşılaşma']].map(([v, ad, alt]) => `<button data-k="savunma" data-v="${v}" aria-pressed="${A.savunma === (v === 'acik')}">${ad}<small>${alt}</small></button>`).join('');
   $('a-mutasyon').innerHTML = [['kapali','Kapalı','sade oyun'],['acik','Açık','roller güç kazanır']].map(([v, ad, alt]) => `<button data-k="mutasyon" data-v="${v}" aria-pressed="${A.mutasyon === (v === 'acik')}">${ad}<small>${alt}</small></button>`).join('');
-  $('a-vucut').innerHTML = [[12,'12 bölge','büyük bölgeler'],[24,'24 bölge','ayrıntılı vücut']].map(([v, ad, alt]) => `<button data-k="vucut" data-v="${v}" aria-pressed="${A.vucut === v}">${ad}<small>${alt}</small></button>`).join('');
+  $('a-vucut').innerHTML = [[12,'2D · 12 bölge','büyük bölgeler'],[24,'2D · 24 bölge','ayrıntılı vücut'],['3d','3D · 12 bölge','çevirerek seç']].map(([v, ad, alt]) => `<button data-k="vucut" data-v="${v}" aria-pressed="${A.vucut === v}">${ad}<small>${alt}</small></button>`).join('');
   const konular = konuListesi();
   A.konu = (A.konu || []).filter(k => konular.some(([x]) => x === k));
   $('a-konu').innerHTML = `<button data-k="konu" data-v="" aria-pressed="${!A.konu.length}">Hepsi<small>${konular.reduce((t, [, n]) => t + n, 0)} soru</small></button>`
@@ -836,7 +849,7 @@ function kurulumCiz(){
   $('a-osecim-k').classList.toggle('hide', !ogr);
   if (ogr) osecimCiz();
   const n = havuzAyar().length, ihtiyac = 8 + A.grup * 10;
-  $('ozet').innerHTML = `<b>${A.vucut} bölgeli vücut</b>, savunma ${A.savunma ? 'açık' : 'kapalı'}, mutasyonlar ${A.mutasyon ? 'açık' : 'kapalı'}, <b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>${A.konu.length ? `, konu: <b>${A.konu.map(esc).join(', ')}</b>` : ''}, zorluk: <b>${SECENEK.zorluk.find(z => z[0] === A.zorluk)[1]}</b>, <b>${A.grup} grup</b>, soru başına <b>${A.sure} sn</b>. ${ogr ? `<b>${n} soru seçili</b>; oyunda yalnızca bunlar sorulur` : `Bu seçimde ${n} soru var`}${ogr ? '' : (() => { const h = havuzAyar(), o = h.filter(q => q.ogretmen).length, y = h.filter(q => q.yz).length; const p = [o ? `${o} tanesi senin sorun` : '', y ? `${y} tanesi yapay zekâ sorusu` : ''].filter(Boolean); return p.length ? ` (${p.join(', ')})` : ''; })()}.`
+  $('ozet').innerHTML = `<b>${A.vucut === '3d' ? '3D vücut (12 bölge)' : `2D vücut (${A.vucut} bölge)`}</b>, savunma ${A.savunma ? 'açık' : 'kapalı'}, mutasyonlar ${A.mutasyon ? 'açık' : 'kapalı'}, <b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>${A.konu.length ? `, konu: <b>${A.konu.map(esc).join(', ')}</b>` : ''}, zorluk: <b>${SECENEK.zorluk.find(z => z[0] === A.zorluk)[1]}</b>, <b>${A.grup} grup</b>, soru başına <b>${A.sure} sn</b>. ${ogr ? `<b>${n} soru seçili</b>; oyunda yalnızca bunlar sorulur` : `Bu seçimde ${n} soru var`}${ogr ? '' : (() => { const h = havuzAyar(), o = h.filter(q => q.ogretmen).length, y = h.filter(q => q.yz).length; const p = [o ? `${o} tanesi senin sorun` : '', y ? `${y} tanesi yapay zekâ sorusu` : ''].filter(Boolean); return p.length ? ` (${p.join(', ')})` : ''; })()}.`
     + (n < ihtiyac ? `<span class="uyar">Bir oyun yaklaşık ${ihtiyac} soru kullanır. Soru az olduğu için tekrar edebilir ya da başka zorluktan soru gelebilir (demo).</span>` : '');
   try { localStorage.setItem('vs-ayar8', JSON.stringify(A)); } catch {}
 }
@@ -953,6 +966,15 @@ function desen(r){
   return `<pattern id="p-${r.id}" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="24" height="24" fill="${r.hex}" fill-opacity=".6"/>${motif}</pattern>`;
 }
 function haritaKur(){
+  if (!$('ust')) $('map').insertAdjacentHTML('afterend', '<svg id="ust" viewBox="0 0 360 640" aria-hidden="true"></svg>');
+  if (A.vucut === '3d' && UC.kur()){
+    $('map').innerHTML = `<defs><radialGradient id="ucArka" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#2d4d6a"/><stop offset="1" stop-color="#0c1a27"/></radialGradient></defs>
+      <rect width="360" height="640" rx="22" fill="url(#ucArka)"/>
+      <ellipse cx="180" cy="606" rx="118" ry="17" fill="none" stroke="#6cc3e8" stroke-width="2" opacity=".45"/><ellipse cx="180" cy="606" rx="84" ry="11" fill="none" stroke="#6cc3e8" stroke-width="1.4" opacity=".35"/>`;
+    $('ust').innerHTML = '<g id="secim"></g><g id="isaret"></g><g id="efekt"></g>';
+    sonIsaret = ''; return;
+  }
+  UC.kapat();
   const zonlar = IDS.map(id => `<clipPath id="z-${id}" clip-rule="evenodd"><path d="${BEDEN.ALAN[id]}" clip-rule="evenodd"/></clipPath>`).join('');
   $('map').innerHTML = `<defs>${BEDEN.DEFS}<clipPath id="cBody"><path d="${BEDEN.GOVDE}"/><path d="${BEDEN.BAS}"/></clipPath>${zonlar}${ROLLER.map(desen).join('')}</defs>
     <rect width="360" height="640" fill="#fff4e6"/>
@@ -973,6 +995,11 @@ function haritaKur(){
 }
 let sonSec = [];
 function guncelle(sec = secimCoz ? sonSec : []){
+  if (UC.acik){
+    UC.guncelle(sec); isaretler(); skorlar();
+    if (Ag.mod === 'tahta' && S.faz !== 'basla') yayin({tip:'harita', S:haritaVeri()});
+    return;
+  }
   for (const id of IDS){
     const o = S.sahip[id];
     $('o-'+id).setAttribute('fill', o ? `url(#p-${o})` : 'none');
@@ -1009,9 +1036,11 @@ function skorlar(){
     return `<span class="chip ${p===S.ben?'me':''} ${S.elendi[p]?'out':''} ${deg?'bump':''}" title="${R[p].ad}" aria-label="${R[p].ad}${p===S.ben?' (sen)':''}: ${v} puan${S.elendi[p]?', oyundan çıktı':''}">${ICON[p]()}${v}</span>`; }).join('');
 }
 
+/*__UC__*/
 /* ---------- Efektler ---------- */
 // Renk dalgası: hedef organın üzerinde, geldiği yerden başlayarak yayılır
 async function dalga(id, rol, [sx, sy]){
+  if (UC.acik) return UC.dalga(id, rol);
   const g = $('y-'+id), c = document.createElementNS(NS, 'circle');
   c.setAttribute('cx', sx); c.setAttribute('cy', sy); c.setAttribute('r', 0); c.setAttribute('fill', `url(#p-${rol})`);
   const kenar = document.createElementNS(NS, 'circle');
@@ -1074,7 +1103,7 @@ async function bildir(p, yazi){
   $('toastyer').append(d); Ses.efekt('sira');
   await wait(1250); setTimeout(() => d.remove(), 600);
 }
-async function parla(id){ const h = $('h-'+id); await anim(500, p => h.setAttribute('opacity', .55*Math.sin(p*Math.PI))); h.setAttribute('opacity', 0); }
+async function parla(id){ if (UC.acik) return UC.parla(id); const h = $('h-'+id); await anim(500, p => h.setAttribute('opacity', .55*Math.sin(p*Math.PI))); h.setAttribute('opacity', 0); }
 // Bir gruba bölge verir: uçuş + dalga + halka + ses
 async function yerles(p, id, deger, kaynakNokta){
   yayin({tip:'yerles', p, id, deger, src:kaynakNokta});
@@ -1878,14 +1907,14 @@ function oyuncuIsle(m){
       break;
     case 'sure': if (secimCoz){ secimCoz = null; siraSende(false); guncelle(); } break;
     case 'harita': if (S){ Object.assign(S, m.S); if (!haritaBekliyor){ haritaBekliyor = true; requestAnimationFrame(() => { haritaBekliyor = false; S && guncelle(); }); } } break;
-    case 'yerles': if (S) yerles(m.p, m.id, m.deger, m.src); break;
+    case 'yerles': if (S) yerles(m.p, m.id, m.deger, UC.acik ? null : m.src); break;
     case 'hasar': if (S) hasar(m.id, m.p); break;
     case 'koru': if (S) koru(m.id, m.p); break;
     case 'durum': if (S) $('status').innerHTML = `${m.p ? ICON[m.p]() : ''}<div><b>${m.p === S.ben && /seçiyor|hedefini/.test(m.baslik) ? 'Hedefini seç' : m.baslik}</b><span>${m.alt}</span></div>`; break;
     case 'duyuru': duyuruGoster(m.ust, m.baslik, m.metin, m.ek, m.k); break;
     case 'duyuruKapat': $('banner').classList.add('hide'); break;
     case 'bildir': if (S) bildir(m.p, m.p === S.ben ? 'Sıra sende!' : m.yazi); break;
-    case 'ok': okCiz(m.a, m.b, m.renk); break;
+    case 'ok': if (!UC.acik) okCiz(m.a, m.b, m.renk); break;
     case 'oksil': okSil(); break;
     case 'soru': oyuncuSoru(m); break;
     case 'sonuc': oyuncuSonuc(m); break;

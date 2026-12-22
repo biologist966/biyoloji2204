@@ -30,7 +30,7 @@ if (hatalar.length) {
 // İnternetteki oyun sunucusunun adresi: package.json > oyunSunucusu (ya da VY_SUNUCU ortam değişkeni)
 const paket = JSON.parse(fs.readFileSync(yol('package.json'), 'utf8'));
 const sunucuAdresi = (process.env.VY_SUNUCU || paket.oyunSunucusu || '').replace(/\/+$/, '');
-const html = sablon.replace('__SORULAR__', () => gom(sorular)).replace('__BEDEN__', () => gom(vucut)).replace('__SUNUCU__', () => sunucuAdresi).replace('__SURUM__', () => paket.version);
+const html = sablon.replace('__SORULAR__', () => gom(sorular)).replace('__BEDEN__', () => gom(vucut)).replace('__SUNUCU__', () => sunucuAdresi).replace('__SURUM__', () => paket.version).replace('/*__UC__*/', () => fs.readFileSync(yol('kaynak', 'uc.js'), 'utf8'));
 
 for (const klasor of ['oyun', path.join('android', 'app', 'src', 'main', 'assets', 'www')]) {
   fs.mkdirSync(yol(klasor, 'fonts'), { recursive: true });

@@ -38,7 +38,8 @@ Duyurularda ve soru sonuçlarında herkes **Tamam/Devam** deyince oyun ilerler; 
 ## Ayarlar (oda kurarken)
 
 - **Savunma:** kapalı (varsayılan) = saldırıda tek soru, hızlı doğru bilen alır; açık = 3 soruluk karşılaşma.
-- **Vücut:** 12 bölge (varsayılan, büyük bölgeler) ya da 24 bölge (ayrıntılı).
+- **Vücut:** 2D · 12 bölge (varsayılan, büyük bölgeler), 2D · 24 bölge (ayrıntılı) ya da **3D · 12 bölge**.
+  - **3D:** Koyu arka planda yarı saydam deri, iskelet, atardamar ve toplardamarlarla bir insan vücudu. Organlar derinin içinde görünür; kollar ve bacaklar (kaslar) yarı saydamdır. Vücut parmakla sürüklenerek çevrilir; organa dokunarak seçilir. Sağdaki düğmelerle **kemikler** ve **damarlar** gizlenip gösterilebilir; ⟲ ⟳ düğmeleri vücudu çeyrek tur çevirir. Bölgeler ve kurallar 2D 12 bölgeyle aynıdır. Kendi küçük WebGL çizicisiyle çalışır; ek kütüphane gerekmez, internetsiz çalışır. Cihaz WebGL desteklemiyorsa oyun 2D çizimle devam eder.
 - **Mutasyonlar:** kapalı (varsayılan) ya da açık. Açıkken her rolün gerçek biyolojiye dayanan bir gücü olur; rol seçme ekranlarında her rolün altındaki **Mutasyonu öğren** düğmesi ne işe yaradığını anlatır.
 
 ## Mutasyonlar
