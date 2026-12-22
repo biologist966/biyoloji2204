@@ -42,18 +42,47 @@ function benzer(a, b){
   return 2 * ortak / (a.size + b.size) >= BENZERLIK;
 }
 
-async function istek(model, govde){
-  for (let d = 0; d < 4; d++){
-    const r = await fetch(`${API}/models/${model}:generateContent?key=${encodeURIComponent(ANAHTAR)}`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(govde)});
-    if (r.status === 429 || r.status >= 500){ console.log(`  Gemini ${r.status} verdi, ${20 * (d + 1)} saniye bekleniyor…`); await bekle(20000 * (d + 1)); continue; }
+// Gemini meşgulse (503, 500, cevap gelmiyor) beklemek yerine sıradaki modele geçilir.
+// Ücretsiz kullanım sınırları her model için ayrıdır; başka modele geçmek günlük sınırı da tazeler.
+let MODELLER = [], aktif = 0, hepsiMesgul = false;
+const kullanilan = new Set();
+function digerModel(neden){
+  if (aktif + 1 >= MODELLER.length) return false;
+  console.log(`  ${MODELLER[aktif]} ${neden}; ${MODELLER[aktif + 1]} modeline geçiliyor.`);
+  aktif++; return true;
+}
+async function istek(_model, govde){
+  if (hepsiMesgul) throw new Error('Gemini kullanım sınırı doldu ya da cevap vermiyor.'); // boşuna istek harcanmaz
+  let tur = 0, sinirBekleme = 0;
+  for (;;){
+    const model = MODELLER[aktif];
+    let r = null, sorun = '';
+    try {
+      r = await fetch(`${API}/models/${model}:generateContent?key=${encodeURIComponent(ANAHTAR)}`,
+        {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(govde), signal:AbortSignal.timeout(180000)});
+    } catch (h) { sorun = h.name === 'TimeoutError' ? '3 dakikada cevap vermedi' : `bağlanılamadı (${h.message})`; }
+    if (r && r.status === 429){
+      // Dakikalık sınır kısa bir beklemeyle açılır; olmazsa (günlük sınır) başka modele geçilir
+      if (sinirBekleme < 2){ sinirBekleme++; console.log(`  ${model} kullanım sınırına takıldı, ${30 * sinirBekleme} saniye bekleniyor…`); await bekle(30000 * sinirBekleme); continue; }
+      sinirBekleme = 0;
+      if (digerModel('kullanım sınırı dolu')) continue;
+      hepsiMesgul = true; throw new Error('Gemini kullanım sınırı doldu ya da cevap vermiyor.');
+    }
+    if (!r || r.status >= 500){
+      if (digerModel(r ? `meşgul (${r.status})` : sorun)) continue;
+      // Bütün modeller denendiyse bir dakika bekleyip baştan bir kez daha denenir
+      if (tur++ < 1){ console.log('  Bütün modeller meşgul, 60 saniye bekleniyor…'); await bekle(60000); aktif = 0; continue; }
+      hepsiMesgul = true; throw new Error('Gemini kullanım sınırı doldu ya da cevap vermiyor.');
+    }
     const g = await r.json().catch(() => null);
     if (!r.ok) throw new Error(`Gemini hatası ${r.status}: ${g?.error?.message || ''}`);
     const metin = (g?.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('');
+    kullanilan.add(model);
     return JSON.parse(metin);
   }
-  throw new Error('Gemini kullanım sınırı doldu ya da cevap vermiyor.');
 }
 
+// Kullanılabilecek flash modelleri, en yeniden eskiye (aynı sürümde kararlı olan önce); en fazla 4 tane
 async function modelBul(){
   const r = await fetch(`${API}/models?pageSize=200&key=${encodeURIComponent(ANAHTAR)}`);
   const g = await r.json().catch(() => null);
@@ -63,7 +92,10 @@ async function modelBul(){
   const surum = m => ad(m).match(/^gemini-([\d.]+)/)[1].split('.').map(Number);
   const kararli = m => /^gemini-[\d.]+-flash$/.test(ad(m)) ? 1 : 0;
   uygun.sort((a, b) => { const x = surum(a), y = surum(b); for (let i = 0; i < 3; i++){ if ((y[i] || 0) !== (x[i] || 0)) return (y[i] || 0) - (x[i] || 0); } return kararli(b) - kararli(a); });
-  return uygun.length ? ad(uygun[0]) : 'gemini-flash-latest';
+  // her sürümden en iyi aday: aynı sürümün iki önizlemesi aynı sunucuda olduğundan birlikte meşgul olur
+  const liste = [], gorulen = new Set();
+  for (const m of uygun){ const v = surum(m).join('.'); if (gorulen.has(v)) continue; gorulen.add(v); liste.push(ad(m)); }
+  return liste.length ? liste.slice(0, 4) : ['gemini-flash-latest'];
 }
 
 // Oyunun soru tarzını gösteren sabit örnekler (havuzda yeterli soru yokken kullanılır)
@@ -191,8 +223,9 @@ async function ana(){
   const mevcut = [...oku(path.join(KOK, 'sorular', 'sorular.json'), [])];
   for (const g of dizin.gunler) if (g.tarih !== TARIH) mevcut.push(...(oku(path.join(GUNLUK, `${g.tarih}.json`), {sorular:[]}).sorular || []));
 
-  const model = await modelBul();
-  console.log(`${TARIH} · model: ${model} · her sınıf için ${ADET} soru`);
+  MODELLER = await modelBul();
+  const model = MODELLER[0];
+  console.log(`${TARIH} · model: ${MODELLER.join(' → ')} (meşgulse sıradakine geçilir) · her sınıf için ${ADET} soru`);
   const sonuc = [...(onceki?.sorular || [])];
   for (const sinif of SINIFLAR){
     const zaten = sonuc.filter(q => q.sinif === sinif).length;
@@ -208,7 +241,7 @@ async function ana(){
   }
   if (!sonuc.length){ console.error('Hiç soru yazılamadı.'); process.exit(1); }
   const say = Object.fromEntries(SINIFLAR.map(s => [s, sonuc.filter(q => q.sinif === s).length]));
-  fs.writeFileSync(dosya, JSON.stringify({tarih:TARIH, model, sorular:sonuc}, null, 1) + '\n');
+  fs.writeFileSync(dosya, JSON.stringify({tarih:TARIH, model:[...kullanilan].join(', ') || model, sorular:sonuc}, null, 1) + '\n');
   dizin.gunler = [...dizin.gunler.filter(g => g.tarih !== TARIH), {tarih:TARIH, say}].sort((a, b) => a.tarih.localeCompare(b.tarih));
   fs.writeFileSync(DIZIN, JSON.stringify(dizin, null, 1) + '\n');
   console.log(`Kaydedildi: sorular/gunluk/${TARIH}.json · ${Object.entries(say).map(([s, n]) => `${s}. sınıf ${n}`).join(', ')}`);
