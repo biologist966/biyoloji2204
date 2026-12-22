@@ -29,9 +29,31 @@
 - Oyuncu adı ya da takma adla katılır; hile olmaması için puan sunucuda hesaplanır.
 - Bunun için sunucuya kalıcı bir veri deposu eklenmesi gerekir (şu an odalar yalnızca bellekte tutuluyor).
 
-## 5. Öğretmen hesabı
-- Öğretmen giriş yapar; soru bankası, geçmiş oyunların raporları ve sınıfları hesabında saklanır.
-- Cihaz değişse de kaybolmaz. 3. ve 4. maddelerdeki sunucu altyapısının üzerine kurulur.
+## 5. Hesaplar: öğretmen, sınıf ve öğrenci
+Altyapı: Supabase (veritabanı + giriş), Render'daki oyun sunucusu.
+
+**Öğretmen hesabı**
+- Giriş: e-posta ile 6 haneli kod (Gmail, Supabase'e özel SMTP olarak bağlanır) ya da Telegram botu.
+- Giriş ekranında uyarı: "Bu bölüm yalnızca öğretmenler içindir."
+- Soru bankası, geçmiş oyunların raporları ve sınıflar hesapta saklanır; cihaz değişse de kaybolmaz.
+- Kurulum (bir kez): ayrı bir Gmail hesabı + 2 adımlı doğrulama + uygulama şifresi; Supabase projesi (Frankfurt); Supabase'te Authentication → SMTP Settings'e Gmail bilgileri. Uygulamaya yalnızca Project URL ve anon (publishable) anahtar konur. Gmail uygulama şifresi ve service_role anahtarı sohbete yazılmaz, uygulamaya konmaz.
+
+**Sınıf ve öğrenci hesapları (öğretmen oluşturur)**
+- Öğretmen **Sınıf ekle** der (örneğin 10-A). Sınıfa girince **Öğrenci ekle**.
+- Öğrenci için kişisel veri alınmaz: takma ad ya da baş harfler yeterli (gerçek ad soyad yazılmaması önerilir, ekranda belirtilir).
+- Uygulama her öğrenciye bir giriş bilgisi üretir: sınıf kodu + kullanıcı adı + 4 haneli PIN. Öğretmen bunları yazdırılabilir kartlar ya da QR olarak dağıtır.
+- Öğrenci uygulamada **Öğrenci girişi** ile girer ve oynar. Puanları, rekorları, yanlışları, dereceli sırası ve kazandığı mutasyonlar hesabında saklanır.
+- Öğretmen PIN sıfırlayabilir, öğrenciyi silebilir; öğrenciler yalnızca kendi verisini, öğretmen yalnızca kendi sınıflarını görür (Supabase güvenlik kuralları).
+
+**Telegram botu (öğretmen girişinden sonra)**
+- Öğretmen girişi; günlük soru gönderme; oyun sonu raporunu Telegram'a gönderme; oda kodunu sınıf grubuna paylaşma; bota yazarak soru ekleme.
+- Bot anahtarı (BotFather) yalnızca Render'ın gizli ayarlarına girilir.
+
+**Mutasyon ilerlemesi (hesaplardan sonra)**
+- Her mutasyonun biyolojiyle bağlantılı bir kazanma şartı olur; kazanılanlar öğrencinin hesabına kaydedilir.
+- Hesabı olmayan ya da misafir oynayan yalnızca başlangıç mutasyonlarını kullanır.
+- Oda ayarı: Mutasyonlar Kapalı / Herkese açık / Kazanılanlar.
+- Kazanma şartları ağırlıklı olarak sunucunun kontrol ettiği günlük soru ve dereceli moda bağlanır (hileye karşı).
 
 ## 6. Ses ve titreşim ayarı ✓ (sürüm 0.19)
 - Müzik, ses efektleri ve titreşim ayrı ayrı açılıp kapatılabilir; müzik sesi kaydırıcıyla kısılabilir.
