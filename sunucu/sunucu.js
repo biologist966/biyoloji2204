@@ -53,8 +53,17 @@ function gonderJson(res, kod, veri) {
 }
 
 function olayYaz(cihaz, veri) {
-  if (!cihaz || !cihaz.res || cihaz.res.writableEnded || cihaz.res.destroyed) return;
-  try { cihaz.res.write(`data: ${JSON.stringify(veri)}\n\n`); } catch (e) { console.error('Yazılamadı:', e.message); }
+  if (!cihaz || !cihaz.res || cihaz.res.writableEnded || cihaz.res.destroyed) return false;
+  try { cihaz.res.write(`data: ${JSON.stringify(veri)}\n\n`); return true; } catch (e) { console.error('Yazılamadı:', e.message); return false; }
+}
+// Bağlantısı o an kopuk olan cihazın (ör. telefonda başka uygulamaya geçildi) mesajları kaybolmasın:
+// sırada bekletilir, cihaz yeniden bağlanınca sırayla gönderilir
+function cihazaYaz(oda, id, veri) {
+  if (olayYaz(oda.cihazlar.get(id), veri)) return;
+  if (!oda.bekleyen) oda.bekleyen = new Map();
+  const q = oda.bekleyen.get(id) || [];
+  q.push(veri); if (q.length > 300) q.shift();
+  oda.bekleyen.set(id, q);
 }
 
 // Beklenmedik bir hata tek bir bağlantıyı etkilesin, bütün sunucuyu kapatmasın
@@ -139,10 +148,12 @@ const sunucu = http.createServer(async (req, res) => {
       res.write(': bagli\n\n');
       const cihaz = { res };
       oda.cihazlar.set(id, cihaz);
+      const bekleyen = oda.bekleyen && oda.bekleyen.get(id);
+      if (bekleyen) { oda.bekleyen.delete(id); for (const v of bekleyen) olayYaz(cihaz, v); }
       const canli = setInterval(() => { if (!res.writableEnded && !res.destroyed) try { res.write(': nabiz\n\n'); } catch {} }, 15000);
       res.on('error', () => {});
       // İnternet bağlantısı kısa süre kopup yeniden bağlanan cihaz yeni katılmış sayılmaz
-      if (id !== oda.tahta && !oda.bilinen.has(id)) { oda.bilinen.add(id); olayYaz(oda.cihazlar.get(oda.tahta), { tip: 'katildi', kim: id }); }
+      if (id !== oda.tahta && !oda.bilinen.has(id)) { oda.bilinen.add(id); cihazaYaz(oda, oda.tahta, { tip: 'katildi', kim: id }); }
       req.on('close', () => {
         clearInterval(canli);
         if (oda.cihazlar.get(id) === cihaz) oda.cihazlar.delete(id);
@@ -150,7 +161,7 @@ const sunucu = http.createServer(async (req, res) => {
         setTimeout(() => {
           if (!odalar.has(kod) || oda.cihazlar.has(id)) return;
           if (id === oda.tahta) odaKapat(kod);
-          else { oda.bilinen.delete(id); olayYaz(oda.cihazlar.get(oda.tahta), { tip: 'ayrildi', kim: id }); }
+          else { oda.bilinen.delete(id); oda.bekleyen?.delete(id); cihazaYaz(oda, oda.tahta, { tip: 'ayrildi', kim: id }); }
         }, id === oda.tahta ? 60000 : 30000);
       });
       return;
@@ -163,10 +174,10 @@ const sunucu = http.createServer(async (req, res) => {
       if (id !== oda.tahta && !oda.bilinen.has(id)) return gonderJson(res, 403, { hata: 'Bu odada değilsin.' });
       if (id === oda.tahta) {
         // Tahtadan: tek bir cihaza ya da herkese
-        if (kime) olayYaz(oda.cihazlar.get(kime), mesaj);
-        else for (const [cid, c] of oda.cihazlar) if (cid !== oda.tahta) olayYaz(c, mesaj);
+        if (kime) { if (oda.bilinen.has(kime)) cihazaYaz(oda, kime, mesaj); }
+        else for (const cid of oda.bilinen) cihazaYaz(oda, cid, mesaj);
       } else {
-        olayYaz(oda.cihazlar.get(oda.tahta), { ...mesaj, kim: id });
+        cihazaYaz(oda, oda.tahta, { ...mesaj, kim: id });
       }
       return gonderJson(res, 200, { ok: true });
     }
