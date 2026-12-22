@@ -68,6 +68,23 @@ Roller: Virüs (kırmızı), Bakteri (sarı), Mantar (yeşil), Savunma Hücreler
 Ana ekranda **Seri modu**. Saldıran (Virüs, Bakteri, Mantar) ya da savunan (Savunma Hücreleri) olursun.
 Her karşılaşmada sana ve bota aynı 3 soru gelir. Kazandıkça serin artar ve bot güçlenir; ilk yenilgide oyun biter.
 
+## Öğrenci hesapları
+
+Ana ekranda **Hesabım**: öğrenci kullanıcı adı ve şifreyle hesap açar ya da giriş yapar. E-posta gerekmez.
+
+- **Kullanıcı adı:** 3-20 karakter; harf, rakam ve alt çizgi. Türkçe harfler İngilizce karşılığına çevrilir (Çağrı → cagri). Uygunsuz kelimeler (harf yerine rakam yazılsa, harfler tekrarlansa ya da araya alt çizgi konsa da) ve "admin", "öğretmen" gibi taklit için kullanılabilecek adlar reddedilir. Denetim sunucuda yapılır; uygulamadan atlanamaz.
+- **Gizlilik:** Kullanıcı adı yalnızca hesabın sahibine, kendi cihazında gösterilir. Sunucu kullanıcı adını hiçbir zaman başkasına göndermez; oyunlarda ve odalarda grup adı ya da rol görünür. Öğrenciye gerçek adını kullanmaması söylenir.
+- **Şifre:** en az 6 karakter; Supabase'de güvenli biçimde (hash) saklanır. E-posta olmadığı için unutulan şifre geri alınamaz.
+- Öğrenci **Hesabımı sil** ile hesabını kalıcı olarak silebilir.
+- Okulda bütün sınıf aynı internet adresinden bağlandığı için deneme sınırları geniş tutuldu; aynı kullanıcı adına 15 dakikada 10'dan fazla yanlış şifre denenemez.
+- Hesaba bağlı özellikler (mutasyon kazanma, sıralama) sonra eklenecek.
+
+Kurulum (bir kez):
+1. supabase.com'da yeni proje açın (bölge: Frankfurt). Veritabanı şifresini kimseyle paylaşmayın.
+2. **Authentication → Sign In / Providers**: Email açık kalsın; **Allow new users to sign up** kapatılsın. Böylece hesaplar yalnızca oyun sunucusundan, kullanıcı adı denetiminden geçerek açılır.
+3. **Project Settings → API Keys**: Project URL, anon (publishable) anahtar ve service_role (secret) anahtarı alın.
+4. Render'da servisin **Environment** bölümüne `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` olarak yazıp kaydedin. service_role anahtarı yalnızca Render'a yazılır; depoya, uygulamaya ya da sohbete yazılmaz.
+
 ## Soru havuzu ve Günün soruları
 
 Oyunun ortak soru havuzu her gece kendiliğinden büyür:
@@ -163,6 +180,7 @@ APK, birlikte oyun için internetteki oyun sunucusuna bağlanır.
 | `kaynak/sablon.html` | Oyunun kodu: ekranlar, kurallar, efektler, müzik. |
 | `kaynak/vucut.json`, `kaynak/vucut.py` | Anatomik vücut çizimi ve onu üreten betik. |
 | `araclar/` | Oyunu oluşturan ve yazı tipini indiren komutlar. |
+| `sunucu/hesap.js` | Öğrenci hesapları: kullanıcı adı denetimi, hesap açma, giriş, silme (Supabase). |
 | `sunucu/sunucu.js` | Birlikte oyun sunucusu (Render'da ya da `npm run sunucu`). Ek paket gerektirmez. |
 | `render.yaml` | Sunucunun Render'a kurulum ayarı. |
 | `.github/workflows/surum.yml` | GitHub'da `.exe` ve `.apk` derleyip sürüm oluşturan ayar. |
@@ -192,11 +210,11 @@ Uygulama kimliği (`com.biologist966.vucutyarisi`) Play Store'a ilk yüklemeden 
 
 1. **Başlangıç:** Her grup vücudun bir ucundan başlar (başlangıç bölgesi 1000 puan, direnç 2).
 2. **Yerleşme:** Her turda herkese aynı soru gelir. Doğru bilenler hız sırasıyla yanlarındaki boş organa yerleşir; yanlarında boş organ kalmadıysa vücudun başka bir boş yerine. Vücut dolana kadar sürer.
-3. **Yayılma (6 tur):** Her turda önce bütün gruplara bir **sıra sorusu** gelir. Sonra herkes sırayla saldırır: önce doğru bilenler hız sırasıyla, sonra yanlış bilenler (onlar da hız sırasıyla), en son cevap vermeyenler. Herkes bir kez saldırınca yeni sıra sorusu gelir.
+3. **Yayılma:** Her turda önce bütün gruplara bir **sıra sorusu** gelir. Sonra herkes sırayla saldırır: önce doğru bilenler hız sırasıyla, sonra yanlış bilenler (onlar da hız sırasıyla), en son cevap vermeyenler. Herkes bir kez saldırınca yeni sıra sorusu gelir.
    - Bir grup, kendisinden önce sıralanan grubun organını seçemez.
    - Rakibin organı seçilince saldırana ve organın sahibine aynı soru gelir; hızlı doğru bilen organı alır. Ayarlarda **Savunma** açılırsa bunun yerine 3 soruluk karşılaşma olur (çok doğru bilen kazanır, eşitlikte hızlı olan). Saldıran kazanırsa organı alır (400 puan); savunan kazanırsa organı korur (+100 puan).
    - Başlangıç bölgesi 2 kez kaybedilirse düşer ve o grubun organları karşı gruba geçer.
-4. En çok puanı toplayan grup kazanır.
+4. **Bütün vücudu (bütün organları) ele geçiren grup kazanır.** Oyun o anda biter. 30 turda kimse bütün vücudu alamazsa en çok puanı toplayan grup kazanır.
 
 Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını (2–4) ve soru süresini (10–30 sn) seçer.
 

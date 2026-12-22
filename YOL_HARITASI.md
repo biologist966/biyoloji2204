@@ -31,6 +31,7 @@
 - Bunun için sunucuya kalıcı bir veri deposu eklenmesi gerekir (şu an odalar yalnızca bellekte tutuluyor).
 
 ## 5. Hesaplar: öğretmen, sınıf ve öğrenci
+- ✓0.23 Öğrenci kendi hesabını açar: kullanıcı adı + şifre, e-posta yok; uygunsuz ad denetimi sunucuda; kullanıcı adı yalnızca sahibine görünür; hesabı silme. (Önceki plandaki "öğrenci hesabını öğretmen açar" yerine bu yapıldı.)
 Altyapı: Supabase (veritabanı + giriş), Render'daki oyun sunucusu.
 
 **Öğretmen hesabı**

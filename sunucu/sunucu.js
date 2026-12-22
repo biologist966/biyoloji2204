@@ -14,6 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
+const hesap = require('./hesap');
 
 let PORT = Number(process.env.PORT) || 3000;
 const KOK = process.env.VY_OYUN_KLASORU || path.join(__dirname, '..', 'oyun');
@@ -107,6 +108,13 @@ const sunucu = http.createServer(async (req, res) => {
       const parca = yeni.slice(0, 30), sorular = [];
       for (const t of parca) sorular.push(...((gunOku(t) || {}).sorular || []));
       return gonderJson(res, 200, { son: parca[parca.length - 1] || sonra, devam: yeni.length > parca.length, sorular });
+    }
+
+    // Öğrenci hesapları (kullanıcı adı + şifre); ayrıntılar sunucu/hesap.js
+    if (url.pathname.startsWith('/api/hesap/') && req.method === 'POST') {
+      const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+      const { kod, veri } = await hesap.islem(url.pathname, await govdeOku(req), ip);
+      return gonderJson(res, kod, veri);
     }
 
     if (url.pathname === '/api/oda' && req.method === 'POST') {

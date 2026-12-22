@@ -17,3 +17,10 @@ services:
         value: "22"
       - key: VY_BULUT
         value: "1"
+      # Öğrenci hesapları (sunucu/hesap.js). Değerleri Render > Environment bölümüne siz yazarsınız; depoya yazılmaz.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

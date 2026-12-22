@@ -79,6 +79,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="kucuk">
     <button type="button" class="baglanti" id="b-kurallar">Nasıl oynanır?</button>
     <button type="button" class="baglanti" id="b-rekor">Rekorlar</button>
+    <button type="button" class="baglanti" id="b-hesap">Hesabım</button>
   </div>
   <details class="ogretmen" id="ogretmen">
     <summary>Öğretmen araçları</summary>
@@ -376,6 +377,22 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
 .gn-sonuc{text-align:center;display:grid;gap:6px;justify-items:center}
 .gn-sonuc .kod{font-size:64px}
 </style>
+<style>
+.hesap .sekme{display:flex;gap:8px}.hesap .sekme button{flex:1;background:var(--bg2);font-size:19px;padding:8px}
+.hesap .sekme button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.hesap form{display:grid;gap:10px}
+.hesap label{font-size:18px;display:grid;gap:4px}
+.hesap input{font:inherit;font-size:20px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
+.hesap input:focus{outline:none;border-color:var(--accent)}
+.hesap .not{font-size:15px;color:var(--soft);margin:0}
+.hesap .durum{font-size:17px;min-height:1.3em;margin:0}.hesap .durum.hata{color:#c2410c}.hesap .durum.ok{color:#2f7d4a}
+.hesap .kart{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 3px 0 var(--line);display:grid;gap:10px}
+</style>
+<section class="rekor hesap hide" id="s-hesap">
+  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
+  <h2>Hesabım</h2>
+  <div id="hs-ic" style="display:grid;gap:12px"></div>
+</section>
 <section class="rekor gunluk hide" id="s-gunluk">
   <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
   <h2>Günün soruları</h2>
@@ -783,7 +800,7 @@ const SECENEK = {
   grup:[[2,'2 grup'],[3,'3 grup'],[4,'4 grup']],
   sure:[[10,'10 sn'],[15,'15 sn'],[20,'20 sn'],[30,'30 sn']]
 };
-const SABIT = {hedef:4, kule:2, saldiri:6};
+const SABIT = {hedef:4, kule:2, saldiri:30}; // saldiri: yayılmanın üst sınırı (tur); oyun normalde bütün vücut alınınca biter
 let A = {sinif:[10], zorluk:'karisik', grup:3, sure:15, savunma:false, vucut:12, mutasyon:false, ...SABIT};
 try { const k = JSON.parse(localStorage.getItem('vs-ayar8') || 'null'); if (k && Array.isArray(k.sinif)) { A = {...A, ...k, ...SABIT}; A.sinif.sort((x,y) => x-y); } } catch {}
 if (![12, 24].includes(A.vucut)) A.vucut = 12;
@@ -818,7 +835,7 @@ function kurulumCiz(){
   const ogr = ogretmenOdasi();
   $('a-osecim-k').classList.toggle('hide', !ogr);
   if (ogr) osecimCiz();
-  const n = havuzAyar().length, ihtiyac = 8 + A.grup * A.saldiri;
+  const n = havuzAyar().length, ihtiyac = 8 + A.grup * 10;
   $('ozet').innerHTML = `<b>${A.vucut} bölgeli vücut</b>, savunma ${A.savunma ? 'açık' : 'kapalı'}, mutasyonlar ${A.mutasyon ? 'açık' : 'kapalı'}, <b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>${A.konu.length ? `, konu: <b>${A.konu.map(esc).join(', ')}</b>` : ''}, zorluk: <b>${SECENEK.zorluk.find(z => z[0] === A.zorluk)[1]}</b>, <b>${A.grup} grup</b>, soru başına <b>${A.sure} sn</b>. ${ogr ? `<b>${n} soru seçili</b>; oyunda yalnızca bunlar sorulur` : `Bu seçimde ${n} soru var`}${ogr ? '' : (() => { const h = havuzAyar(), o = h.filter(q => q.ogretmen).length, y = h.filter(q => q.yz).length; const p = [o ? `${o} tanesi senin sorun` : '', y ? `${y} tanesi yapay zekâ sorusu` : ''].filter(Boolean); return p.length ? ` (${p.join(', ')})` : ''; })()}.`
     + (n < ihtiyac ? `<span class="uyar">Bir oyun yaklaşık ${ihtiyac} soru kullanır. Soru az olduğu için tekrar edebilir ya da başka zorluktan soru gelebilir (demo).</span>` : '');
   try { localStorage.setItem('vs-ayar8', JSON.stringify(A)); } catch {}
@@ -862,7 +879,7 @@ function enYakinBos(p){
 }
 const kaynak = (p, id) => { const k = KOMSU[id].filter(x => S.sahip[x] === p); return k.length ? M[rnd(k)] : M[id]; };
 
-function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz','s-rapor','s-yanlis','s-osoru','s-gunluk']) $(id).classList.toggle('hide', id !== 's-'+ekran); }
+function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz','s-rapor','s-yanlis','s-osoru','s-gunluk','s-hesap']) $(id).classList.toggle('hide', id !== 's-'+ekran); }
 $('crew').innerHTML = ROLLER.map(r => ICON[r.id]()).join('');
 $('b-menu').onclick = () => {
   $('banner').innerHTML = `<div><small>Menü</small><h2>Ne yapmak istersin?</h2><p>Ana menüye dönersen bu oyun biter.</p><button class="go" id="b-devam">Oyuna devam et</button><button id="b-cik" style="background:var(--bg2)">Ana menüye dön</button></div>`;
@@ -875,7 +892,7 @@ $('b-kurallar').onclick = () => {
   $('banner').innerHTML = `<div><small>Kurallar</small><h2>Nasıl oynanır?</h2><div class="steps" style="text-align:left">
     <span><b>1. Başlangıç:</b> Her grup vücudun bir ucundan başlar.</span>
     <span><b>2. Yerleşme:</b> Herkese aynı soru gelir. Doğru bilenler hız sırasıyla boş organlara yerleşir; vücut dolana kadar sürer.</span>
-    <span><b>3. Yayılma:</b> Her turda bir sıra sorusu gelir; herkes sırayla saldırır: önce doğru bilenler hız sırasıyla, sonra yanlış bilenler. Saldıran komşu bir rakip organı seçer. Organın sahibiyle aynı soruyu cevaplar; hızlı doğru bilen organı alır. (Ayarlarda savunma açıksa 3 soruluk karşılaşma olur.) En çok puanı toplayan kazanır.</span></div>
+    <span><b>3. Yayılma:</b> Her turda bir sıra sorusu gelir; herkes sırayla saldırır: önce doğru bilenler hız sırasıyla, sonra yanlış bilenler. Saldıran komşu bir rakip organı seçer. Organın sahibiyle aynı soruyu cevaplar; hızlı doğru bilen organı alır. (Ayarlarda savunma açıksa 3 soruluk karşılaşma olur.) <b>Bütün vücudu ele geçiren grup kazanır.</b> 30 turda kimse alamazsa en çok puanı toplayan kazanır.</span></div>
     <button class="go" id="b-ok">Tamam</button></div>`;
   $('banner').classList.remove('hide'); $('b-ok').onclick = () => $('banner').classList.add('hide');
 };
@@ -985,7 +1002,7 @@ function isaretler(){
 let sonIsaret = '';
 const onceki = {};
 function skorlar(){
-  const f = {yerlesme:['2. evre','Yerleşme'], yayilma:['3. evre',`Yayılma ${Math.max(1, Math.min(S.hamle, A.saldiri))}/${A.saldiri}`], seri:['Seri modu',`Seri ${S.seri || 0}`]}[S.faz] || ['1. evre','Başlangıç'];
+  const f = {yerlesme:['2. evre','Yerleşme'], yayilma:['3. evre',`Yayılma · ${Math.max(1, S.hamle)}. tur`], seri:['Seri modu',`Seri ${S.seri || 0}`]}[S.faz] || ['1. evre','Başlangıç'];
   $('phase').innerHTML = `<small>${f[0]}</small>${f[1]}`;
   if (S.mod === 'seri'){ $('scores').innerHTML = S.oyuncular.map(p => `<span class="chip ${p===S.ben?'me':''}" title="${R[p].ad}" aria-label="${R[p].ad}: ${bolgeleri(p).length} organ">${ICON[p]()}${bolgeleri(p).length} organ</span>`).join(''); return; }
   $('scores').innerHTML = S.oyuncular.map(p => { const v = puan(p), deg = onceki[p] !== undefined && onceki[p] !== v; onceki[p] = v;
@@ -1148,7 +1165,7 @@ async function ilerle(){
       if (S.faz === 'yerlesme'){
         if (!(await yerlesmeTuru())){
           S.faz = 'yayilma'; guncelle();
-          await duyuru('3. evre', 'Yayılma', `Vücut doldu, karşılaşmalar başlıyor! ${A.saldiri} tur sürer. Her turda önce bütün gruplara bir sıra sorusu gelir. Sonra herkes sırayla, kendi organlarına komşu bir rakip organı seçer: önce doğru bilenler hız sırasıyla, sonra yanlış bilenler. ${A.savunma ? 'Organın sahibiyle 3 soruluk karşılaşma yapılır.' : 'Organın sahibiyle aynı soruyu cevaplarsınız; hızlı doğru bilen organı alır.'} Senden önce sıralanan grubun organını seçemezsin. Alınan organ ${PUAN.yayilma} puan olur. Bir başlangıç bölgesi ${A.kule} kez kaybedilirse düşer ve o grubun bütün organları karşı gruba geçer.`);
+          await duyuru('3. evre', 'Yayılma', `Vücut doldu, karşılaşmalar başlıyor! Bütün vücudu ele geçiren grup kazanır. Her turda önce bütün gruplara bir sıra sorusu gelir. Sonra herkes sırayla, kendi organlarına komşu bir rakip organı seçer: önce doğru bilenler hız sırasıyla, sonra yanlış bilenler. ${A.savunma ? 'Organın sahibiyle 3 soruluk karşılaşma yapılır.' : 'Organın sahibiyle aynı soruyu cevaplarsınız; hızlı doğru bilen organı alır.'} Senden önce sıralanan grubun organını seçemezsin. Alınan organ ${PUAN.yayilma} puan olur. Bir başlangıç bölgesi ${A.kule} kez kaybedilirse düşer ve o grubun bütün organları karşı gruba geçer. ${A.saldiri} turda kimse bütün vücudu alamazsa en çok puanı toplayan kazanır.`);
         }
         continue;
       }
@@ -1183,8 +1200,10 @@ async function yerlesmeTuru(){
 const hedefler = p => { const h = IDS.filter(id => S.sahip[id] !== p && (!S.sahip[id] || !S.elendi[S.sahip[id]]) && komsuMu(p, id)); return bos().length ? h.filter(id => !S.sahip[id]) : h; };
 // Yayılma: soru bütün gruplara aynı anda gelir; doğru cevap verenler hız sırasıyla birer hedef seçer.
 // Bir grup, kendisinden daha hızlı doğru cevap veren grubun organına yayılamaz.
+// Bütün organlar tek bir grubun mu? Öyleyse o grup kazanır
+const tumVucutSahibi = () => { const s = S.sahip[IDS[0]]; return s && IDS.every(id => S.sahip[id] === s) ? s : null; };
 async function yayilmaTuru(){
-  if (canli().length <= 1 || S.hamle >= A.saldiri) return false;
+  if (canli().length <= 1 || tumVucutSahibi() || S.hamle >= A.saldiri) return false;
   const katilan = canli().filter(p => hedefler(p).length);
   if (!katilan.length) return false;
   S.hamle++;
@@ -1250,8 +1269,9 @@ async function yayilmaTuru(){
         await yerles(p, id, deger, src);
       }
     }
+    if (tumVucutSahibi()) return false;
   }
-  return canli().length > 1;
+  return canli().length > 1 && !tumVucutSahibi();
 }
 // Soru kapandıktan sonra haritada efektle uygula
 async function sonucUygula(s){
@@ -2370,6 +2390,79 @@ function gunSonuc(){
 }
 $('b-gunluk').onclick = () => { Ses.baslat(); gunlukEkrani(); };
 
+/* ---------- Öğrenci hesabı: kullanıcı adı ve şifre (e-posta yok) ----------
+   Kullanıcı adı yalnızca bu cihazda, hesabın sahibine gösterilir; oyunda başkalarına gönderilmez.
+   Uygunsuz ad denetimi ve hesap açma sunucuda yapılır (sunucu/hesap.js). */
+const hesapOku = () => { try { return JSON.parse(localStorage.getItem('vs-hesap')) || null; } catch { return null; } };
+const hesapYaz = h => { try { h ? localStorage.setItem('vs-hesap', JSON.stringify(h)) : localStorage.removeItem('vs-hesap'); } catch {} };
+const adBicimle = a => String(a || '').trim().toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, h => ({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',â:'a',î:'i',û:'u'})[h]).replace(/\s+/g, '_');
+async function hesapIstek(yol, govde){
+  const c = new AbortController(), z = setTimeout(() => c.abort(), 90000);
+  try {
+    const r = await fetch(Ag.api + yol, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(govde), signal:c.signal});
+    const v = await r.json().catch(() => ({}));
+    return r.ok ? v : Promise.reject(new Error(v.hata || 'Bir sorun oldu. Tekrar dene.'));
+  } catch (h) { throw new Error(h.name === 'AbortError' || h instanceof TypeError ? (navigator.onLine === false ? 'İnternet bağlantısı yok.' : 'Sunucuya ulaşılamadı. Biraz sonra tekrar dene.') : h.message); }
+  finally { clearTimeout(z); }
+}
+// Oturum süresi dolduysa yenile (ileride hesaba bağlı özellikler bunu kullanacak)
+async function hesapOturum(){
+  const h = hesapOku(); if (!h?.refresh_token) return h;
+  if (h.bitis && Date.now() < h.bitis - 60000) return h;
+  try { const y = await hesapIstek('/api/hesap/yenile', {refresh_token:h.refresh_token}); const n = {...h, ...y, kullanici:y.kullanici || h.kullanici}; hesapYaz(n); return n; }
+  catch { return h; }
+}
+let hsSekme = 'giris';
+function hesapEkrani(){
+  goster('hesap'); scrollTo(0,0);
+  const h = hesapOku();
+  if (h?.kullanici){
+    $('hs-ic').innerHTML = `<div class="kart"><p style="margin:0">Giriş yaptın.</p><p style="margin:0;font-size:24px">Kullanıcı adın: <b style="font-weight:400;color:var(--accent)">${esc(h.kullanici)}</b></p>
+      <p class="not">Kullanıcı adını yalnızca sen görürsün; oyunda ve odalarda başkalarına gösterilmez. Hesabına bağlı özellikler (mutasyon kazanma, sıralama) ileride eklenecek.</p>
+      <button class="big ikinci" id="hs-cik" type="button">Çıkış yap</button></div>
+      <div class="kart"><p class="not">Hesabını silersen kullanıcı adın ve şifren kalıcı olarak silinir.</p><button id="hs-sil" type="button" style="background:var(--bg2)">Hesabımı sil</button><p class="durum" id="hs-durum"></p></div>`;
+    $('hs-cik').onclick = () => { hesapYaz(null); hsSekme = 'giris'; hesapEkrani(); };
+    $('hs-sil').onclick = async () => {
+      const b = $('hs-sil');
+      if (!b.dataset.onay){ b.dataset.onay = '1'; b.textContent = 'Emin misin? Kalıcı olarak silmek için tekrar bas'; return; }
+      b.disabled = true; $('hs-durum').className = 'durum ok'; $('hs-durum').textContent = 'Siliniyor…';
+      try { const o = await hesapOturum(); await hesapIstek('/api/hesap/sil', {access_token:o.access_token}); hesapYaz(null); hsSekme = 'giris'; hesapEkrani(); }
+      catch (e) { b.disabled = false; $('hs-durum').className = 'durum hata'; $('hs-durum').textContent = e.message; }
+    };
+    return;
+  }
+  const kayit = hsSekme === 'kayit';
+  $('hs-ic').innerHTML = `<div class="sekme"><button type="button" data-s="giris" aria-pressed="${!kayit}">Giriş yap</button><button type="button" data-s="kayit" aria-pressed="${kayit}">Hesap aç</button></div>
+    <form class="kart" id="hs-form" autocomplete="on">
+      <label>Kullanıcı adı<input id="hs-ad" name="username" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false" required></label>
+      ${kayit ? '<p class="not" id="hs-onizle">3-20 karakter: harf, rakam ve alt çizgi (_). Gerçek adını ve soyadını kullanma.</p>' : ''}
+      <label>Şifre<input id="hs-sifre" name="password" type="password" autocomplete="${kayit ? 'new-password' : 'current-password'}" maxlength="72" required></label>
+      ${kayit ? '<label>Şifre (tekrar)<input id="hs-sifre2" type="password" autocomplete="new-password" maxlength="72" required></label>' : ''}
+      <button class="big" type="submit">${kayit ? 'Hesap aç' : 'Giriş yap'}</button>
+      <p class="durum" id="hs-durum" role="alert"></p>
+    </form>
+    <p class="not">${kayit ? 'E-posta gerekmez. Kullanıcı adın yalnızca sana görünür; oyunda başkalarına gösterilmez. Şifre en az 6 karakter olmalı. Şifreni unutursan hesabını geri alamazsın; bir yere not et.' : 'Hesabın yoksa “Hesap aç” sekmesinden kullanıcı adı ve şifreyle hemen açabilirsin.'}</p>`;
+  $('hs-ic').querySelectorAll('.sekme button').forEach(b => b.onclick = () => { hsSekme = b.dataset.s; hesapEkrani(); });
+  if (kayit) $('hs-ad').oninput = () => { const a = adBicimle($('hs-ad').value); $('hs-onizle').textContent = a ? `Kullanıcı adın şöyle olacak: ${a}` : '3-20 karakter: harf, rakam ve alt çizgi (_). Gerçek adını ve soyadını kullanma.'; };
+  $('hs-form').onsubmit = async e => {
+    e.preventDefault();
+    const d = $('hs-durum'), hata = m => { d.className = 'durum hata'; d.textContent = m; };
+    const ad = adBicimle($('hs-ad').value), sifre = $('hs-sifre').value;
+    if (!/^[a-z0-9_]{3,20}$/.test(ad)) return hata('Kullanıcı adı 3-20 karakter olmalı; yalnızca harf, rakam ve alt çizgi (_).');
+    if (sifre.length < 6) return hata('Şifre en az 6 karakter olmalı.');
+    if (kayit && sifre !== $('hs-sifre2').value) return hata('İki şifre aynı değil.');
+    const btn = $('hs-form').querySelector('button[type=submit]'); btn.disabled = true;
+    d.className = 'durum ok'; d.textContent = 'Sunucuya bağlanılıyor… (sunucu uykudaysa bir dakika kadar sürebilir)';
+    try {
+      const v = await hesapIstek(kayit ? '/api/hesap/ac' : '/api/hesap/giris', {kullanici:ad, sifre});
+      if (!v.access_token){ hsSekme = 'giris'; hesapEkrani(); $('hs-durum').className = 'durum ok'; $('hs-durum').textContent = 'Hesabın açıldı. Şimdi giriş yapabilirsin.'; return; }
+      hesapYaz(v); hsSekme = 'giris'; hesapEkrani();
+    } catch (h) { hata(h.message); }
+    finally { if (document.body.contains(btn)) btn.disabled = false; }
+  };
+}
+$('b-hesap').onclick = () => { Ses.baslat(); hesapEkrani(); };
+
 /* ---------- Seri modu: tek kişi, bota karşı ---------- */
 function seriEkrani(){
   $('seri-grid').innerHTML = ROLLER.map(r => `<button class="rcard" data-r="${r.id}" style="border-color:${r.hex}">${ICON[r.id]()}<b>${r.ad}</b><span>${r.id === 'savunma' ? 'Savunan ol: bütün vücut senin, bota karşı organlarını koru.' : 'Saldıran ol: bir uçtan gir, vücudu bota karşı organ organ al.'}</span></button>`).join('');
@@ -2454,11 +2547,15 @@ function son(){
   if (Durak.acik){ durakAyarla(false); durakEkrani(false); }
   $('b-durak').classList.add('hide'); document.body.classList.remove('durakvar');
   const say = p => bolgeleri(p).length;
-  const sira = [...S.oyuncular].sort((a,b) => puan(b) - puan(a));
-  const ilk = sira.filter(p => puan(p) === puan(sira[0]));
-  const baslik = ilk.length > 1 ? `${ilk.map(p => R[p].ad).join(' ve ')} berabere` : `${R[sira[0]].ad} kazandı`;
+  // Bütün vücudu alan grup kesin kazanır; alınamadıysa puanlar belirler
+  const tam = tumVucutSahibi();
+  const sira = [...S.oyuncular].sort((a,b) => (b === tam) - (a === tam) || puan(b) - puan(a));
+  const ilk = tam ? [tam] : sira.filter(p => puan(p) === puan(sira[0]));
+  const baslik = tam ? (tam === 'savunma' ? 'Savunma Hücreleri bütün vücudu korudu!' : `${R[tam].ad} bütün vücudu ele geçirdi!`)
+    : ilk.length > 1 ? `${ilk.map(p => R[p].ad).join(' ve ')} berabere` : `${R[sira[0]].ad} kazandı`;
   const sav = say('savunma'), dolu = IDS.length - bos().length;
-  const mesaj = sav * 2 >= dolu ? 'Vücut kurtuldu! Savunma hücreleri organların en az yarısını korudu.' : 'Vücut zor durumda: mikroplar organların yarısından fazlasına yerleşti.';
+  const mesaj = tam ? (tam === 'savunma' ? 'Vücut tamamen iyileşti: bütün mikroplar temizlendi. Kazanan Savunma Hücreleri.' : `Bütün organlar ${R[tam].ad} grubunun eline geçti. Kazanan ${R[tam].ad}.`)
+    : `Tur sınırına gelindi ve kimse bütün vücudu alamadı; en çok puanı toplayan kazandı. ${sav * 2 >= dolu ? 'Savunma hücreleri organların en az yarısını korudu.' : 'Mikroplar organların yarısından fazlasına yerleşti.'}`;
   const ilk3 = sira.slice(0, 3), yer = [1, 0, 2].filter(i => ilk3[i]);
   const podyum = `<div class="podyum">${yer.map(i => { const p = ilk3[i], h = [120, 86, 62][i];
     return `<div class="pd p${i+1}">${ICON[p]()}<small>${R[p].ad}${p===S.ben?' (sen)':''}</small><div class="blok" style="height:${h}px;background:${R[p].hex};animation-delay:${.2+i*.15}s">${i+1}</div></div>`; }).join('')}</div>`;
