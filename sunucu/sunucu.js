@@ -111,6 +111,7 @@ const sunucu = http.createServer(async (req, res) => {
     }
 
     // Öğrenci hesapları (kullanıcı adı + şifre); ayrıntılar sunucu/hesap.js
+    if (url.pathname === '/api/hesap/durum') return gonderJson(res, 200, await hesap.durum());
     if (url.pathname.startsWith('/api/hesap/') && req.method === 'POST') {
       const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
       const { kod, veri } = await hesap.islem(url.pathname, await govdeOku(req), ip);

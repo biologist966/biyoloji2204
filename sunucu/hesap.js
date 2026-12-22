@@ -62,15 +62,36 @@ function sinirli(anahtar, enFazla, sureMs) {
 setInterval(() => { const s = Date.now(); for (const [k, v] of sayac) if (s > v.bitis) sayac.delete(k); }, 10 * 60 * 1000).unref();
 
 async function supa(yol, { yontem = 'POST', govde, anahtar = ANON, yetki } = {}) {
+  // Yeni Supabase anahtarları (sb_publishable_…, sb_secret_…) yalnızca apikey başlığında gönderilir;
+  // eski anahtarlar (eyJ… ile başlayan) ve kullanıcı oturumları Authorization başlığına da yazılır.
+  const basliklar = { 'Content-Type': 'application/json', apikey: anahtar };
+  if (yetki) basliklar.Authorization = `Bearer ${yetki}`;
+  else if (anahtar.startsWith('eyJ')) basliklar.Authorization = `Bearer ${anahtar}`;
   const r = await fetch(URL_ + yol, {
     method: yontem,
-    headers: { 'Content-Type': 'application/json', apikey: anahtar, Authorization: `Bearer ${yetki || anahtar}` },
+    headers: basliklar,
     body: govde ? JSON.stringify(govde) : undefined,
   });
   const v = await r.json().catch(() => ({}));
   return { durum: r.status, v };
 }
 const oturum = (v, ad) => ({ kullanici: ad, access_token: v.access_token, refresh_token: v.refresh_token, bitis: Date.now() + (v.expires_in || 3600) * 1000 });
+
+// Kurulum denetimi: anahtar göstermeden, ayarların doğru olup olmadığını söyler (tarayıcıda /api/hesap/durum)
+async function durum() {
+  const v = { ayarlar: { SUPABASE_URL: !!URL_, SUPABASE_ANON_KEY: !!ANON, SUPABASE_SERVICE_ROLE_KEY: !!SERVIS } };
+  if (!hazir()) return { ...v, sonuc: 'Render > Environment bölümünde eksik ayar var.' };
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(URL_)) v.uyari = 'SUPABASE_URL https://xxxx.supabase.co biçiminde olmalı (sonunda /rest/v1 gibi ek olmadan).';
+  try {
+    const a = await supa('/auth/v1/settings', { yontem: 'GET' });
+    v.anon_anahtar = a.durum === 200 ? 'çalışıyor' : `hata ${a.durum}`;
+    if (a.durum === 200) v.yeni_hesap_kapali = !!a.v.disable_signup;
+    const s = await supa('/auth/v1/admin/users?per_page=1', { yontem: 'GET', anahtar: SERVIS });
+    v.servis_anahtari = s.durum === 200 ? 'çalışıyor' : `hata ${s.durum}`;
+    v.sonuc = a.durum === 200 && s.durum === 200 ? 'Hesaplar kullanılabilir.' : 'Anahtarlardan biri çalışmıyor; yanlış yapıştırılmış olabilir.';
+  } catch (e) { v.sonuc = `Supabase'e ulaşılamadı: ${e.message}`; }
+  return v;
+}
 
 // Yanıt: { kod, veri }
 async function islem(yol, govde, ip) {
@@ -121,4 +142,4 @@ async function islem(yol, govde, ip) {
   }
 }
 
-module.exports = { islem, adDenetle, bicimle, hazir };
+module.exports = { islem, durum, adDenetle, bicimle, hazir };
