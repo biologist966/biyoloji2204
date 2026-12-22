@@ -69,6 +69,11 @@ Altyapı: Supabase (veritabanı + giriş), Render'daki oyun sunucusu.
 - Öğretmen tahtadan **Duraklat** der; süre durur, telefonlarda "Öğretmen oyunu durdurdu" yazar.
 - **Devam** deyince kaldığı yerden sürer.
 
+## 10. 24 bölgeli vücudu kaldırma
+- Ayarlardaki "2D · 24 bölge" seçeneği kaldırılacak; geriye "2D · 12 bölge" ve "3D · 12 bölge" kalacak.
+- Daha önce 24 bölgeyi seçip kaydetmiş cihazlar kendiliğinden 12 bölgeye geçecek.
+- Kod ve vücut çiziminden 24 bölge düzeni (DUZEN[24], D24) temizlenecek.
+
 ## 9. Play Store
 - Gizlilik politikası sayfası.
 - İmzalı `.aab` (imza anahtarı GitHub Secrets'a eklenir).
