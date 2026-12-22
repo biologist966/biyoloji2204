@@ -140,6 +140,43 @@ const UC = (() => {
   const gorunum = (() => { try { return {kemik:true, damar:true, ...JSON.parse(localStorage.getItem('vs-3d') || '{}')}; } catch { return {kemik:true, damar:true}; } })();
   const FOV = 30 * Math.PI / 180, KAMERA = 12;
 
+  // --- Gerçek anatomi modeli (BodyParts3D, CC BY 4.0): oyuna gzip + base64 olarak gömülüdür ---
+  // Yüklenemezse (eski tarayıcı) yukarıdaki basit şekillerle çizilir.
+  let model = null, modelDurum = 'yok';
+  async function modelYukle(){
+    const el = document.getElementById('model3d'), b64 = el && el.textContent.trim();
+    if (!b64 || b64.startsWith('__') || !window.DecompressionStream) throw new Error('model yok');
+    const ham = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const buf = await new Response(new Blob([ham]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const bl = new DataView(buf).getUint32(0, true), bas = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, bl))), ofs = 4 + bl;
+    const m = {gruplar:{}, merkez:{}};
+    for (const g of bas.gruplar){
+      const q = new Int16Array(buf, ofs + g.pv, g.n * 3), ix = new Uint16Array(buf, ofs + g.pi, g.i);
+      const p = new Float32Array(g.n * 3), nr = new Float32Array(g.n * 3), v = new Float32Array(g.n * 6);
+      for (let i = 0; i < g.n * 3; i++) p[i] = g.lo[i % 3] + (q[i] + 32768) / 65535 * g.ol[i % 3];
+      for (let t = 0; t < g.i; t += 3){
+        const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
+        const ux = p[b] - p[a], uy = p[b+1] - p[a+1], uz = p[b+2] - p[a+2], wx = p[c] - p[a], wy = p[c+1] - p[a+1], wz = p[c+2] - p[a+2];
+        const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+        for (const k of [a, b, c]){ nr[k] += nx; nr[k+1] += ny; nr[k+2] += nz; }
+      }
+      for (let i = 0; i < g.n; i++){
+        const L = Math.hypot(nr[i*3], nr[i*3+1], nr[i*3+2]) || 1;
+        v.set([p[i*3], p[i*3+1], p[i*3+2], nr[i*3] / L, nr[i*3+1] / L, nr[i*3+2] / L], i * 6);
+      }
+      const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+      const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+      (m.gruplar[g.g] = m.gruplar[g.g] || []).push({vb, ib, n:g.i, p, ix, lo:g.lo, hi:g.lo.map((x, j) => x + g.ol[j])});
+    }
+    // Bölge merkezleri: işaretler organın ortasında, önden görünecek yerde durur
+    for (const id of Object.keys(PARCA)){
+      const pp = m.gruplar[id]; if (!pp) continue;
+      let sx = 0, sy = 0, n = 0, zmax = -9;
+      for (const c of pp){ for (let i = 0; i < c.p.length; i += 3){ sx += c.p[i]; sy += c.p[i+1]; n++; } zmax = Math.max(zmax, c.hi[2]); }
+      m.merkez[id] = [sx / n, sy / n, zmax * .6];
+    }
+    model = m;
+  }
   function tampon(veri){ const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(veri), gl.STATIC_DRAW); return {b, n:veri.length / 6}; }
   function dugmeCiz(){
     $('uc-dug').innerHTML = `<button type="button" data-g="kemik" aria-pressed="${gorunum.kemik}" title="Kemikleri ${gorunum.kemik ? 'gizle' : 'göster'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5a2.2 2.2 0 0 0-3 3 2.2 2.2 0 0 0 2 3.2l6.8 6.8a2.2 2.2 0 0 0 3.2 2 2.2 2.2 0 0 0 3-3 2.2 2.2 0 0 0-2-3.2l-6.8-6.8a2.2 2.2 0 0 0-3.2-2z" fill="#f3ead6" stroke="#4a2c1f" stroke-width="1.4"/></svg><span>Kemik</span></button>
@@ -172,10 +209,16 @@ const UC = (() => {
       if (b.dataset.d) donustur(aci + (+b.dataset.d) * Math.PI / 2);
       if (b.dataset.g){ gorunum[b.dataset.g] = !gorunum[b.dataset.g]; try { localStorage.setItem('vs-3d', JSON.stringify(gorunum)); } catch {} dugmeCiz(); ciz = true; }
     };
+    if (!$('uc-kaynak')) $('uc-dug').insertAdjacentHTML('afterend', '<div id="uc-kaynak"></div>');
+    if (modelDurum === 'yok'){
+      modelDurum = 'yukleniyor';
+      modelYukle().then(() => { modelDurum = 'hazir'; $('uc-kaynak') && ($('uc-kaynak').textContent = '3D model: BodyParts3D, © DBCLS, CC BY 4.0'); })
+        .catch(() => { modelDurum = 'hata'; }).finally(() => { ciz = true; sonM = ''; });
+    } else if (model) $('uc-kaynak').textContent = '3D model: BodyParts3D, © DBCLS, CC BY 4.0';
     acik = true; ciz = true; sonM = ''; cancelAnimationFrame(rafNo); rafNo = requestAnimationFrame(kare);
     return true;
   }
-  function kapat(){ acik = false; cancelAnimationFrame(rafNo); tuval?.remove(); $('uc-ipucu')?.remove(); $('uc-dug')?.remove(); }
+  function kapat(){ acik = false; cancelAnimationFrame(rafNo); tuval?.remove(); $('uc-ipucu')?.remove(); $('uc-dug')?.remove(); $('uc-kaynak')?.remove(); }
   function donustur(hedef){ const bas = aci, t0 = performance.now(); const adim = () => { const p = Math.min(1, (performance.now() - t0) / 450); aci = bas + (hedef - bas) * (1 - (1 - p) ** 3); ciz = true; if (p < 1) requestAnimationFrame(adim); }; adim(); }
 
   function matrisler(){
@@ -218,6 +261,8 @@ const UC = (() => {
       if (gecis[id] && t - gecis[id].t0 > 1200) delete gecis[id];
       return p;
     };
+    if (modelDurum === 'yukleniyor') return;
+    if (model){ modelCiz(t, bagla, boya, parlaklik); izdus(mvp); return; }
     // 1) Opak: organlar, kemikler, damarlar
     gl.disable(gl.BLEND); gl.depthMask(true); gl.disable(gl.CULL_FACE);
     for (const id of IDS){ if (!ag[id] || SAYDAM[id]) continue; boya(renkOf(id, t), 1, parlaklik(id)); bagla(ag[id]); }
@@ -228,13 +273,32 @@ const UC = (() => {
     for (const id of IDS){ if (!ag[id] || !SAYDAM[id]) continue; const o = S?.sahip?.[id]; boya(renkOf(id, t), gorunum.kemik ? (o ? .5 : .3) : (o ? .85 : .75), parlaklik(id), .3); bagla(ag[id]); }
     boya(hex('#9fd3f2'), .13, 0, .75); bagla(katman.deri);
     gl.disable(gl.CULL_FACE); gl.depthMask(true);
-    // Organ merkezlerini 360x640 haritasına izdüşür: işaretler ve efektler 3D ile birlikte hareket eder
+    izdus(mvp);
+  }
+  // Organ merkezlerini 360x640 haritasına izdüşür: işaretler ve efektler 3D ile birlikte hareket eder
+  function izdus(mvp){
     let iz = '';
     for (const id of IDS){
-      const c = uygula(mvp, MERKEZ3[id] || [0, 0, 0]);
+      const c = uygula(mvp, (model && model.merkez[id]) || MERKEZ3[id] || [0, 0, 0]);
       M[id] = [Math.round((c[0] / c[3] + 1) * 1800) / 10, Math.round((1 - c[1] / c[3]) * 3200) / 10]; iz += M[id];
     }
     if (iz !== sonM){ sonM = iz; if (S) isaretler(); }
+  }
+  function modelCiz(t, bagla, boya, parlaklik){
+    const ciz_ = parcalar => { for (const c of parcalar || []){
+      gl.bindBuffer(gl.ARRAY_BUFFER, c.vb); gl.enableVertexAttribArray(loc.p); gl.vertexAttribPointer(loc.p, 3, gl.FLOAT, false, 24, 0);
+      gl.enableVertexAttribArray(loc.n); gl.vertexAttribPointer(loc.n, 3, gl.FLOAT, false, 24, 12);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, c.ib); gl.drawElements(gl.TRIANGLES, c.n, gl.UNSIGNED_SHORT, 0); } };
+    const G = model.gruplar;
+    gl.disable(gl.BLEND); gl.depthMask(true); gl.disable(gl.CULL_FACE);
+    for (const id of IDS){ if (SAYDAM[id]) continue; boya(renkOf(id, t), 1, parlaklik(id)); ciz_(G[id]); }
+    if (gorunum.kemik){ boya(hex('#ebe1c8'), 1); ciz_(G.kemik); }
+    if (gorunum.damar){ boya(hex('#c9283a'), 1); ciz_(G.atar); boya(hex('#2f5fb8'), 1); ciz_(G.toplar); }
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    for (const id of IDS){ if (!SAYDAM[id]) continue; const o = S?.sahip?.[id]; boya(renkOf(id, t), gorunum.kemik ? (o ? .55 : .35) : (o ? .88 : .8), parlaklik(id), .3); ciz_(G[id]); }
+    gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+    boya(hex('#9fd3f2'), .1, 0, .7); ciz_(G.deri);
+    gl.disable(gl.CULL_FACE); gl.depthMask(true);
   }
 
   // --- Dokunma: sürükle = çevir, kısa dokunuş = seç ---
@@ -261,6 +325,28 @@ const UC = (() => {
       const c2 = Math.cos(-aci), s2 = Math.sin(-aci); return [a1[0]*c2 + a1[2]*s2, a1[1], -a1[0]*s2 + a1[2]*c2]; };
     const o = ters([0, .02, KAMERA]); let d = ters([(x / 180 - 1) * t * 360 / 640, (1 - y / 320) * t, -1]); const L = Math.hypot(...d); d = d.map(v => v / L);
     let en = Infinity, bul = null;
+    if (model){
+      for (const id of IDS) for (const c of model.gruplar[id] || []){
+        // önce kutu testi
+        let t0 = -Infinity, t1 = Infinity;
+        for (let a = 0; a < 3; a++){ const lo = (c.lo[a] - .03 - o[a]) / d[a], hi = (c.hi[a] + .03 - o[a]) / d[a]; t0 = Math.max(t0, Math.min(lo, hi)); t1 = Math.min(t1, Math.max(lo, hi)); }
+        if (t0 > t1 || t1 < 0 || t0 > en) continue;
+        const p = c.p, ix = c.ix;
+        for (let i = 0; i < ix.length; i += 3){
+          const A = ix[i] * 3, B = ix[i+1] * 3, C = ix[i+2] * 3;
+          const e1x = p[B] - p[A], e1y = p[B+1] - p[A+1], e1z = p[B+2] - p[A+2], e2x = p[C] - p[A], e2y = p[C+1] - p[A+1], e2z = p[C+2] - p[A+2];
+          const hx = d[1] * e2z - d[2] * e2y, hy = d[2] * e2x - d[0] * e2z, hz = d[0] * e2y - d[1] * e2x, det = e1x * hx + e1y * hy + e1z * hz;
+          if (Math.abs(det) < 1e-9) continue;
+          const f = 1 / det, sx = o[0] - p[A], sy = o[1] - p[A+1], sz = o[2] - p[A+2], u = f * (sx * hx + sy * hy + sz * hz);
+          if (u < 0 || u > 1) continue;
+          const qx = sy * e1z - sz * e1y, qy = sz * e1x - sx * e1z, qz = sx * e1y - sy * e1x, w = f * (d[0] * qx + d[1] * qy + d[2] * qz);
+          if (w < 0 || u + w > 1) continue;
+          const tt = f * (e2x * qx + e2y * qy + e2z * qz);
+          if (tt > 0 && tt < en){ en = tt; bul = id; }
+        }
+      }
+      return bul;
+    }
     const kure = (c, r) => { const q = [(o[0]-c[0])/r[0], (o[1]-c[1])/r[1], (o[2]-c[2])/r[2]], w = [d[0]/r[0], d[1]/r[1], d[2]/r[2]];
       const A_ = w[0]*w[0] + w[1]*w[1] + w[2]*w[2], B = 2*(q[0]*w[0] + q[1]*w[1] + q[2]*w[2]), C = q[0]*q[0] + q[1]*q[1] + q[2]*q[2] - 1, D = B*B - 4*A_*C;
       return D < 0 ? Infinity : (-B - Math.sqrt(D)) / (2*A_); };
