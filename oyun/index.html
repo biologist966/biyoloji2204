@@ -1142,18 +1142,36 @@ const UC = (() => {
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
   const karis = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
-  const VS = `attribute vec3 p;attribute vec3 n;uniform mat4 mvp;uniform mat4 mv;varying vec3 vn;varying vec3 vp;
-    void main(){vec4 q=mv*vec4(p,1.);vp=q.xyz;vn=normalize((mv*vec4(n,0.)).xyz);gl_Position=mvp*vec4(p,1.);}`;
+  const VS = `attribute vec3 p;attribute vec3 n;uniform mat4 mvp;uniform mat4 mv;uniform vec3 kay;varying vec3 vn;varying vec3 vp;
+    void main(){vec3 w=p+kay;vec4 q=mv*vec4(w,1.);vp=q.xyz;vn=normalize((mv*vec4(n,0.)).xyz);gl_Position=mvp*vec4(w,1.);}`;
   const FS = `precision mediump float;varying vec3 vn;varying vec3 vp;uniform vec3 renk;uniform float saydam;uniform float parla;uniform float kenar;
     void main(){vec3 N=normalize(vn);vec3 V=normalize(-vp);if(dot(N,V)<0.)N=-N;vec3 L=normalize(vec3(-.45,.6,.75));
     float d=max(dot(N,L),0.);float rim=pow(1.-max(dot(N,V),0.),2.);vec3 h=normalize(L+V);float sp=pow(max(dot(N,h),0.),30.)*.3;
-    vec3 c=renk*(.38+.68*d)+sp+rim*vec3(.12,.18,.25);c=mix(c,vec3(1.),parla);
+    vec3 c=renk*(.5+.6*d)+sp+rim*vec3(.05,.07,.1);c=mix(c,vec3(1.),parla);
     float a=saydam<1.?min(1.,saydam+rim*kenar):1.;gl_FragColor=vec4(c,a);}`;
 
   let gl, prog, tuval, loc = {}, ag = {}, katman = {}, acik = false, rafNo = 0, aci = .45, egim = .06, kutu = {s:1, ox:0, oy:0, W:0, H:0}, ciz = true;
   let sec = [], flas = {}, gecis = {}, surukle = null, sonM = '', sonCizim = 0;
   const gorunum = (() => { try { return {kemik:true, damar:true, ...JSON.parse(localStorage.getItem('vs-3d') || '{}')}; } catch { return {kemik:true, damar:true}; } })();
   const FOV = 30 * Math.PI / 180, KAMERA = 12;
+  // Bölge seçilirken vücut parçalarına ayrılır (patlatılmış görünüm), seçim bitince yeniden birleşir.
+  // Her bölgenin kayma yönü elle ayarlandı: önden bakınca parçalar birbirinin üstüne binmesin.
+  const DAGIL = {beyin:[0, .62, 0], agiz:[0, .42, .55], akciger:[0, .48, .2], kalp:[.55, .22, .8], karaciger:[-.82, .08, .45], mide:[.86, -.06, .45],
+    bosaltim:[-.66, -.45, .1], bagirsak:[.55, -.4, .6], sagkol:[-.85, .14, 0], solkol:[.85, .14, 0], sagbacak:[-.42, -1, 0], solbacak:[.42, -1, 0]};
+  let dag = {bas:0, son:0, t0:0}, dagE = 0;
+  const kam = () => KAMERA * (1 + .32 * Math.max(0, Math.min(1, dagE))); // dağılınca kamera geri çekilir, parçalar ekrana sığar
+  function dagilYap(hedef){ if (dag.son === hedef) return; dag = {bas:dagE, son:hedef, t0:performance.now()}; ciz = true; }
+  function dagilAdim(t){
+    const k = Math.min(1, (t - dag.t0) / (dag.son ? 750 : 600));
+    // açılırken hafif taşıp geri gelir (saçılma hissi), kapanırken yumuşakça toplanır
+    const e = dag.son ? 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2 : (k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
+    dagE = dag.bas + (dag.son - dag.bas) * e;
+    return k < 1;
+  }
+  // Parça kayması: dağılmışken her parça hafifçe süzülür
+  const kayma = (id, t) => { const v = DAGIL[id]; if (!v || dagE <= 0) return [0, 0, 0]; const i = IDS.indexOf(id), b = Math.sin(t / 700 + i * 1.7) * .035 * Math.min(1, dagE);
+    return [v[0] * dagE, v[1] * dagE + b, v[2] * dagE]; };
+  let kaySon = {};
 
   // --- Gerçek anatomi modeli (BodyParts3D, CC BY 4.0): oyuna gzip + base64 olarak gömülüdür ---
   // Yüklenemezse (eski tarayıcı) yukarıdaki basit şekillerle çizilir.
@@ -1207,7 +1225,7 @@ const UC = (() => {
       const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
       prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
       for (const a of ['p', 'n']) loc[a] = gl.getAttribLocation(prog, a);
-      for (const u of ['mvp', 'mv', 'renk', 'saydam', 'parla', 'kenar']) loc[u] = gl.getUniformLocation(prog, u);
+      for (const u of ['mvp', 'mv', 'renk', 'saydam', 'parla', 'kenar', 'kay']) loc[u] = gl.getUniformLocation(prog, u);
       for (const id of Object.keys(PARCA)) ag[id] = tampon(agaCevir(PARCA[id]));
       katman.kemik = tampon(agaCevir(KEMIK)); katman.atar = tampon(agaCevir(ATAR)); katman.toplar = tampon(agaCevir(TOPLAR));
       const d = agaCevir(DERI); govdeDeri(d); katman.deri = tampon(d);
@@ -1233,11 +1251,11 @@ const UC = (() => {
     acik = true; ciz = true; sonM = ''; cancelAnimationFrame(rafNo); rafNo = requestAnimationFrame(kare);
     return true;
   }
-  function kapat(){ acik = false; cancelAnimationFrame(rafNo); tuval?.remove(); $('uc-ipucu')?.remove(); $('uc-dug')?.remove(); $('uc-kaynak')?.remove(); }
+  function kapat(){ dag = {bas:0, son:0, t0:0}; dagE = 0; acik = false; cancelAnimationFrame(rafNo); tuval?.remove(); $('uc-ipucu')?.remove(); $('uc-dug')?.remove(); $('uc-kaynak')?.remove(); }
   function donustur(hedef){ const bas = aci, t0 = performance.now(); const adim = () => { const p = Math.min(1, (performance.now() - t0) / 450); aci = bas + (hedef - bas) * (1 - (1 - p) ** 3); ciz = true; if (p < 1) requestAnimationFrame(adim); }; adim(); }
 
   function matrisler(){
-    const mv = carp(tasi(0, -.02, -KAMERA), carp(donX(egim), donY(aci)));
+    const mv = carp(tasi(0, -.02, -kam()), carp(donX(egim), donY(aci)));
     return {mv, mvp:carp(perspektif(FOV, 360 / 640, 1, 40), mv)};
   }
   function boyutla(){
@@ -1249,9 +1267,10 @@ const UC = (() => {
   }
   function renkOf(id, t){
     let c = hex(DOGAL[id]); const o = S?.sahip?.[id];
-    if (o) c = karis(c, hex(R[o].hex), .75);
-    const g = gecis[id]; if (g){ const p = Math.min(1, (t - g.t0) / 900); c = karis(c, karis(hex(DOGAL[id]), hex(R[g.rol].hex), .75), p); }
-    if (sec.length && !sec.includes(id)) c = karis(c, [.45, .5, .56], .5);
+    if (o) c = karis(c, hex(R[o].hex), .9);
+    const g = gecis[id]; if (g){ const p = Math.min(1, (t - g.t0) / 900); c = karis(c, karis(hex(DOGAL[id]), hex(R[g.rol].hex), .9), p); }
+    // seçilemeyen bölgeler yalnızca biraz kararır; grup rengi seçerken de tanınır
+    if (sec.length && !sec.includes(id)) c = c.map(v => v * .72 + .06);
     return c;
   }
   function kare(t){
@@ -1259,7 +1278,8 @@ const UC = (() => {
     rafNo = requestAnimationFrame(kare);
     if ($('s-map').classList.contains('hide') || document.hidden) return;
     boyutla();
-    const hareketli = sec.length || Object.keys(flas).length || Object.keys(gecis).length;
+    const acilis = dagilAdim(t); if (acilis) ciz = true;
+    const hareketli = sec.length || Object.keys(flas).length || Object.keys(gecis).length || dagE > 0;
     if (!ciz && !hareketli) return;
     if (!ciz && t - sonCizim < 45) return; // yalnızca parıltı varken saniyede ~20 kare: telefonun pilini korur
     ciz = false; sonCizim = t;
@@ -1269,6 +1289,9 @@ const UC = (() => {
     gl.useProgram(prog); gl.enable(gl.DEPTH_TEST);
     gl.uniformMatrix4fv(loc.mvp, false, mvp); gl.uniformMatrix4fv(loc.mv, false, mv);
     const bagla = a => { gl.bindBuffer(gl.ARRAY_BUFFER, a.b); gl.enableVertexAttribArray(loc.p); gl.vertexAttribPointer(loc.p, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(loc.n); gl.vertexAttribPointer(loc.n, 3, gl.FLOAT, false, 24, 12); gl.drawArrays(gl.TRIANGLES, 0, a.n); };
+    kaySon = {}; for (const id of IDS) kaySon[id] = kayma(id, t);
+    const kaydir = id => gl.uniform3fv(loc.kay, id ? kaySon[id] : [0, 0, 0]);
+    kaydir(null);
     const boya = (renk, saydam, parla = 0, kenar = .5) => { gl.uniform3fv(loc.renk, renk); gl.uniform1f(loc.saydam, saydam); gl.uniform1f(loc.parla, parla); gl.uniform1f(loc.kenar, kenar); };
     const parlaklik = id => {
       let p = sec.includes(id) ? .18 + .18 * Math.sin(t / 160) : 0;
@@ -1277,16 +1300,21 @@ const UC = (() => {
       return p;
     };
     if (modelDurum === 'yukleniyor') return;
-    if (model){ modelCiz(t, bagla, boya, parlaklik); izdus(mvp); return; }
+    if (model){ modelCiz(t, bagla, boya, parlaklik, kaydir); izdus(mvp); return; }
     // 1) Opak: organlar, kemikler, damarlar
     gl.disable(gl.BLEND); gl.depthMask(true); gl.disable(gl.CULL_FACE);
-    for (const id of IDS){ if (!ag[id] || SAYDAM[id]) continue; boya(renkOf(id, t), 1, parlaklik(id)); bagla(ag[id]); }
-    if (gorunum.kemik){ boya(hex('#e9dfc6'), 1); bagla(katman.kemik); }
-    if (gorunum.damar){ boya(hex('#c9283a'), 1); bagla(katman.atar); boya(hex('#2f5fb8'), 1); bagla(katman.toplar); }
-    // 2) Yarı saydam: kaslar (kollar, bacaklar), en son deri
-    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); // saydamlık tuvalin kendi alfa kanalında doğru birikir gl.depthMask(false); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
-    for (const id of IDS){ if (!ag[id] || !SAYDAM[id]) continue; const o = S?.sahip?.[id]; boya(renkOf(id, t), gorunum.kemik ? (o ? .5 : .3) : (o ? .85 : .75), parlaklik(id), .3); bagla(ag[id]); }
-    boya(hex('#9fd3f2'), .13, 0, .75); bagla(katman.deri);
+    for (const id of IDS){ if (!ag[id] || SAYDAM[id]) continue; kaydir(id); boya(renkOf(id, t), 1, parlaklik(id)); bagla(ag[id]); }
+    kaydir(null);
+    const sol = Math.max(0, 1 - Math.min(1, dagE) * 1.6); // kemik, damar ve deri dağılırken solar
+    // 2) Yarı saydam: kemikler (organlar arkadan görünsün), damarlar, kaslar (kollar, bacaklar), en son deri
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); // saydamlık tuvalin kendi alfa kanalında doğru birikir
+    gl.depthMask(false);
+    if (sol > 0 && gorunum.damar){ boya(hex('#c9283a'), .95 * sol, 0, 0); bagla(katman.atar); boya(hex('#2f5fb8'), .95 * sol, 0, 0); bagla(katman.toplar); }
+    if (sol > 0 && gorunum.kemik){ boya(hex('#e9dfc6'), .55 * sol, 0, .3); bagla(katman.kemik); }
+    gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+    for (const id of IDS){ if (!ag[id] || !SAYDAM[id]) continue; const o = S?.sahip?.[id]; kaydir(id); boya(renkOf(id, t), gorunum.kemik && sol > 0 ? (o ? .78 : .4) : (o ? .93 : .8), parlaklik(id), .3); bagla(ag[id]); }
+    kaydir(null);
+    if (sol > 0){ boya(hex('#9fd3f2'), .08 * sol, 0, .5 * sol); bagla(katman.deri); }
     gl.disable(gl.CULL_FACE); gl.depthMask(true);
     izdus(mvp);
   }
@@ -1294,25 +1322,29 @@ const UC = (() => {
   function izdus(mvp){
     let iz = '';
     for (const id of IDS){
-      const c = uygula(mvp, (model && model.merkez[id]) || MERKEZ3[id] || [0, 0, 0]);
+      const m0 = (model && model.merkez[id]) || MERKEZ3[id] || [0, 0, 0], k = kaySon[id] || [0, 0, 0], c = uygula(mvp, [m0[0] + k[0], m0[1] + k[1], m0[2] + k[2]]);
       M[id] = [Math.round((c[0] / c[3] + 1) * 1800) / 10, Math.round((1 - c[1] / c[3]) * 3200) / 10]; iz += M[id];
     }
     if (iz !== sonM){ sonM = iz; if (S) isaretler(); }
   }
-  function modelCiz(t, bagla, boya, parlaklik){
+  function modelCiz(t, bagla, boya, parlaklik, kaydir){
     const ciz_ = parcalar => { for (const c of parcalar || []){
       gl.bindBuffer(gl.ARRAY_BUFFER, c.vb); gl.enableVertexAttribArray(loc.p); gl.vertexAttribPointer(loc.p, 3, gl.FLOAT, false, 24, 0);
       gl.enableVertexAttribArray(loc.n); gl.vertexAttribPointer(loc.n, 3, gl.FLOAT, false, 24, 12);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, c.ib); gl.drawElements(gl.TRIANGLES, c.n, gl.UNSIGNED_SHORT, 0); } };
     const G = model.gruplar;
     gl.disable(gl.BLEND); gl.depthMask(true); gl.disable(gl.CULL_FACE);
-    for (const id of IDS){ if (SAYDAM[id]) continue; boya(renkOf(id, t), 1, parlaklik(id)); ciz_(G[id]); }
-    if (gorunum.kemik){ boya(hex('#ebe1c8'), 1); ciz_(G.kemik); }
-    if (gorunum.damar){ boya(hex('#c9283a'), 1); ciz_(G.atar); boya(hex('#2f5fb8'), 1); ciz_(G.toplar); }
+    for (const id of IDS){ if (SAYDAM[id]) continue; kaydir(id); boya(renkOf(id, t), 1, parlaklik(id)); ciz_(G[id]); }
+    kaydir(null);
+    const sol = Math.max(0, 1 - Math.min(1, dagE) * 1.6); // kemik, damar ve deri dağılırken solar
+    // Damarlar opak; kemikler yarı saydam: kaburgaların arkasındaki organların rengi görünsün
+    if (sol >= 1 && gorunum.damar){ boya(hex('#c9283a'), 1); ciz_(G.atar); boya(hex('#2f5fb8'), 1); ciz_(G.toplar); }
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-    for (const id of IDS){ if (!SAYDAM[id]) continue; const o = S?.sahip?.[id]; boya(renkOf(id, t), gorunum.kemik ? (o ? .55 : .35) : (o ? .88 : .8), parlaklik(id), .3); ciz_(G[id]); }
-    gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
-    boya(hex('#9fd3f2'), .1, 0, .7); ciz_(G.deri);
+    if (sol > 0 && sol < 1 && gorunum.damar){ boya(hex('#c9283a'), sol, 0, 0); ciz_(G.atar); boya(hex('#2f5fb8'), sol, 0, 0); ciz_(G.toplar); }
+    if (sol > 0 && gorunum.kemik){ boya(hex('#ebe1c8'), .5 * sol, 0, .35); ciz_(G.kemik); }
+    for (const id of IDS){ if (!SAYDAM[id]) continue; const o = S?.sahip?.[id]; kaydir(id); boya(renkOf(id, t), gorunum.kemik && sol > 0 ? (o ? .8 : .4) : (o ? .94 : .82), parlaklik(id), .3); ciz_(G[id]); }
+    kaydir(null);
+    if (sol > 0){ gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); boya(hex('#9fd3f2'), .07 * sol, 0, .45 * sol); ciz_(G.deri); }
     gl.disable(gl.CULL_FACE); gl.depthMask(true);
   }
 
@@ -1338,10 +1370,11 @@ const UC = (() => {
     const t = Math.tan(FOV / 2);
     const ters = v => { const c1 = Math.cos(-egim), s1 = Math.sin(-egim), a1 = [v[0], v[1]*c1 - v[2]*s1, v[1]*s1 + v[2]*c1];
       const c2 = Math.cos(-aci), s2 = Math.sin(-aci); return [a1[0]*c2 + a1[2]*s2, a1[1], -a1[0]*s2 + a1[2]*c2]; };
-    const o = ters([0, .02, KAMERA]); let d = ters([(x / 180 - 1) * t * 360 / 640, (1 - y / 320) * t, -1]); const L = Math.hypot(...d); d = d.map(v => v / L);
+    const o0 = ters([0, .02, kam()]); let d = ters([(x / 180 - 1) * t * 360 / 640, (1 - y / 320) * t, -1]); const L = Math.hypot(...d); d = d.map(v => v / L);
     let en = Infinity, bul = null;
     if (model){
       for (const id of IDS) for (const c of model.gruplar[id] || []){
+        const k = kaySon[id] || [0, 0, 0], o = [o0[0] - k[0], o0[1] - k[1], o0[2] - k[2]]; // parça dağılmışsa ışın da o kadar kaydırılır
         // önce kutu testi
         let t0 = -Infinity, t1 = Infinity;
         for (let a = 0; a < 3; a++){ const lo = (c.lo[a] - .03 - o[a]) / d[a], hi = (c.hi[a] + .03 - o[a]) / d[a]; t0 = Math.max(t0, Math.min(lo, hi)); t1 = Math.min(t1, Math.max(lo, hi)); }
@@ -1362,10 +1395,12 @@ const UC = (() => {
       }
       return bul;
     }
+    let o = o0;
     const kure = (c, r) => { const q = [(o[0]-c[0])/r[0], (o[1]-c[1])/r[1], (o[2]-c[2])/r[2]], w = [d[0]/r[0], d[1]/r[1], d[2]/r[2]];
       const A_ = w[0]*w[0] + w[1]*w[1] + w[2]*w[2], B = 2*(q[0]*w[0] + q[1]*w[1] + q[2]*w[2]), C = q[0]*q[0] + q[1]*q[1] + q[2]*q[2] - 1, D = B*B - 4*A_*C;
       return D < 0 ? Infinity : (-B - Math.sqrt(D)) / (2*A_); };
     for (const id of IDS) for (const p of PARCA[id] || []){
+      const k = kaySon[id] || [0, 0, 0]; o = [o0[0] - k[0], o0[1] - k[1], o0[2] - k[2]];
       let tt = Infinity;
       // ince parçalar (soluk borusu, üreter) parmakla seçilebilsin diye biraz büyütülür
       if (p.t === 'e') tt = kure(p.c, p.r.map(v => Math.max(v, .06)));
@@ -1377,7 +1412,7 @@ const UC = (() => {
 
   return {
     get acik(){ return acik; }, kur, kapat,
-    guncelle(s){ sec = s || []; ciz = true; },
+    guncelle(s){ sec = s || []; dagilYap(sec.length ? 1 : 0); ciz = true; },
     parla(id){ flas[id] = performance.now(); ciz = true; return new Promise(r => setTimeout(r, 500)); },
     dalga(id, rol){ gecis[id] = {rol, t0:performance.now()}; ciz = true; return new Promise(r => setTimeout(r, 950)); }
   };
