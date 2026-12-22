@@ -1,5 +1,7 @@
 // Vücut Yarışı: oyunu kaynaklardan oluşturur.
-// Şablona soru bankası (sorular/sorular.json) ve vücut çizimi (kaynak/vucut.json) yerleştirilir.
+// Şablona soru havuzu ve vücut çizimi (kaynak/vucut.json) yerleştirilir.
+// Soru havuzu: sorular/sorular.json (elle eklenen sorular) + sorular/gunluk/*.json (günün soruları).
+// Böylece uygulama internetsiz de o güne kadar birikmiş bütün soruları içerir; yeni günleri sunucudan alır.
 // Çıktılar:
 //   oyun/index.html  -> bilgisayarda çift tıklayarak oynanır
 //   android/app/src/main/assets/www/index.html -> Android uygulamasının (APK) içindeki kopya
@@ -13,6 +15,9 @@ const gom = o => JSON.stringify(o).replace(/<\//g, '<\\/');
 
 const sablon = fs.readFileSync(yol('kaynak', 'sablon.html'), 'utf8');
 const sorular = JSON.parse(fs.readFileSync(yol('sorular', 'sorular.json'), 'utf8'));
+const gunlukKlasor = yol('sorular', 'gunluk');
+const gunler = fs.existsSync(gunlukKlasor) ? fs.readdirSync(gunlukKlasor).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort() : [];
+for (const f of gunler) sorular.push(...(JSON.parse(fs.readFileSync(path.join(gunlukKlasor, f), 'utf8')).sorular || []));
 const vucut = JSON.parse(fs.readFileSync(yol('kaynak', 'vucut.json'), 'utf8'));
 
 // Basit kontrol: her sorunun 4 seçeneği ve geçerli bir sınıfı olsun
@@ -36,6 +41,7 @@ for (const klasor of ['oyun', path.join('android', 'app', 'src', 'main', 'assets
 
 const sinif = s => sorular.filter(q => q.sinif === s).length;
 console.log(`Oyun sunucusu: ${sunucuAdresi || '(yok)'}`);
+console.log(`Günün soruları: ${gunler.length} gün${gunler.length ? ` (son: ${gunler[gunler.length - 1].slice(0, 10)})` : ''}`);
 console.log(`Oyun hazır: ${sorular.length} soru (9. sınıf ${sinif(9)}, 10. sınıf ${sinif(10)}, 11. sınıf ${sinif(11)})`);
 if (!fs.existsSync(yol('kaynak', 'fonts', 'PatrickHand.woff2'))) {
   console.log('Not: yazı tipi dosyası yok. İnternetsiz çalışması için bir kez "npm run yazitipi" çalıştırın.');

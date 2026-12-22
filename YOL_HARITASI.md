@@ -18,10 +18,11 @@
 - Paket biçimi sürümlü olacak; öğretmen hesabı gelince hesaptan hesaba kodla paylaşmaya genişletilebilir.
 - Karar bekleyenler: içe aktarılan sorular düzenlenebilsin mi (öneri: evet, kendi kopyası); gönderenin adı pakette yazsın mı (öneri: isteğe bağlı).
 
-## 3. Günlük soru sistemi
-- Her gün herkese aynı soru seti gelir (örneğin günün 10 sorusu).
-- Herkes günde bir kez çözer; puan doğruluk ve hıza göre hesaplanır.
-- Dereceli modun temeli budur; sorular sunucudan gelir, cevaplar sunucuda puanlanır.
+## 3. Günlük soru sistemi ✓0.23 (ilk bölüm)
+- Yapıldı: her gece Gemini her sınıf için 20 soru yazar ve kontrol eder; ortak havuz büyür; ana ekranda **Günün soruları**.
+- Yapıldı: öğretmen odasında ortak havuz yok; öğretmen kendi sorularından seçer.
+- Mevcut 51 kitap sorusu silindi (git geçmişinde duruyor).
+- Sonra: puanın sunucuda hesaplanması (dereceli modun temeli); oyunda "Bu soru hatalı" bildirme düğmesi.
 
 ## 4. Dereceli mod
 - Günlük sorulardan alınan puanlarla sıralama.

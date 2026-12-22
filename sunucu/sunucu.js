@@ -17,6 +17,7 @@ const crypto = require('crypto');
 
 let PORT = Number(process.env.PORT) || 3000;
 const KOK = process.env.VY_OYUN_KLASORU || path.join(__dirname, '..', 'oyun');
+const GUNLUK = process.env.VY_GUNLUK_KLASORU || path.join(__dirname, '..', 'sorular', 'gunluk');
 const BULUT = !!process.env.RENDER || process.env.VY_BULUT === '1';
 const EN_FAZLA_ODA = 300;
 const ODA_OMRU = 4 * 60 * 60 * 1000; // 4 saat sonra oda kapanır
@@ -67,6 +68,16 @@ function govdeOku(req) {
   });
 }
 
+// Günün soruları: her gece GitHub'daki görev sorular/gunluk klasörüne yazar
+const TARIH_KALIBI = /^\d{4}-\d{2}-\d{2}$/;
+function gunler() {
+  try { return fs.readdirSync(GUNLUK).filter(f => TARIH_KALIBI.test(f.replace(/\.json$/, '')) && f.endsWith('.json')).map(f => f.slice(0, 10)).sort(); }
+  catch { return []; }
+}
+function gunOku(tarih) {
+  try { return JSON.parse(fs.readFileSync(path.join(GUNLUK, `${tarih}.json`), 'utf8')); } catch { return null; }
+}
+
 const TURLER = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
 const sunucu = http.createServer(async (req, res) => {
@@ -81,6 +92,22 @@ const sunucu = http.createServer(async (req, res) => {
   try {
     // --- API ---
     if (url.pathname === '/api/bilgi') return gonderJson(res, 200, { adresler: adresler(), port: PORT, bulut: BULUT });
+
+    // Günün soruları: ?tarih= verilmezse en son gün
+    if (url.pathname === '/api/gunluk') {
+      const liste = gunler(), iste = url.searchParams.get('tarih');
+      const tarih = iste && TARIH_KALIBI.test(iste) ? iste : liste[liste.length - 1];
+      const gun = tarih && gunOku(tarih);
+      if (!gun) return gonderJson(res, 404, { hata: 'Henüz günün soruları yok.' });
+      return gonderJson(res, 200, { tarih: gun.tarih, sorular: gun.sorular || [] });
+    }
+    // Havuz: uygulama yalnızca son eşitlemeden sonraki günleri ister (her seferde en fazla 30 gün)
+    if (url.pathname === '/api/havuz') {
+      const sonra = url.searchParams.get('sonra') || '', yeni = gunler().filter(t => t > sonra);
+      const parca = yeni.slice(0, 30), sorular = [];
+      for (const t of parca) sorular.push(...((gunOku(t) || {}).sorular || []));
+      return gonderJson(res, 200, { son: parca[parca.length - 1] || sonra, devam: yeni.length > parca.length, sorular });
+    }
 
     if (url.pathname === '/api/oda' && req.method === 'POST') {
       if (odalar.size >= EN_FAZLA_ODA) return gonderJson(res, 503, { hata: 'Sunucu şu an çok dolu. Biraz sonra tekrar deneyin.' });

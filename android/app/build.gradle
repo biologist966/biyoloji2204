@@ -11,8 +11,8 @@ android {
         applicationId "com.biologist966.vucutyarisi"
         minSdk 24
         targetSdk 36
-        versionCode 22
-        versionName "0.22"
+        versionCode 23
+        versionName "0.23"
     }
 
     // İmza bilgileri GitHub Secrets'tan gelir; anahtar asla depoya konmaz
