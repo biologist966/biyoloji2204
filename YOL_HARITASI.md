@@ -76,7 +76,7 @@ Altyapı: Supabase (veritabanı + giriş), Render'daki oyun sunucusu.
 - Gizlilik politikası sayfası.
 - İmzalı `.aab` (imza anahtarı GitHub Secrets'a eklenir).
 - Mağaza simgesi, ekran görüntüleri, açıklama metni.
-- Yazı tipini uygulamanın içine koymak (internet yokken de aynı görünsün).
+- ✓ Yazı tipi uygulamanın içinde (internet yokken de aynı görünür; açılıştaki donma da bununla gitti).
 
 ## Mutasyonlar (rollere biyolojik güçler)
 - ✓ (sürüm 0.21) Oda ayarlarında **Mutasyonlar** açık/kapalı; rol seçme ekranlarında **Mutasyonu öğren**.
