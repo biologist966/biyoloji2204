@@ -2,7 +2,7 @@
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
-**Durum:** sürüm 0.20 (yayın öncesi). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
+**Durum:** sürüm 0.21 (yayın öncesi). Tek cihazda ya da farklı yerlerdeki cihazlardan internet üzerinden birlikte oynanır. Bilgisayarda `.exe`, telefonda `.apk` olarak çalışır.
 
 ## Birlikte oynamak (farklı yerlerden, internet üzerinden)
 
@@ -39,6 +39,18 @@ Duyurularda ve soru sonuçlarında herkes **Tamam/Devam** deyince oyun ilerler; 
 
 - **Savunma:** kapalı (varsayılan) = saldırıda tek soru, hızlı doğru bilen alır; açık = 3 soruluk karşılaşma.
 - **Vücut:** 12 bölge (varsayılan, büyük bölgeler) ya da 24 bölge (ayrıntılı).
+- **Mutasyonlar:** kapalı (varsayılan) ya da açık. Açıkken her rolün gerçek biyolojiye dayanan bir gücü olur; rol seçme ekranlarında her rolün altındaki **Mutasyonu öğren** düğmesi ne işe yaradığını anlatır.
+
+## Mutasyonlar
+
+| Rol | Mutasyon | Ne yapar | Biyoloji |
+|---|---|---|---|
+| Virüs | Mutasyon (1 kez) | Kaybettiği bir karşılaşmayı yeniden oynar; Savunma'nın onu tanıyan belleği silinir. | Virüsler hızlı mutasyona uğrar; değişen virüsü bağışıklık sistemi tanıyamayabilir (grip aşısı her yıl yenilenir). |
+| Bakteri | Endospor (1 kez, kendiliğinden) | Başlangıç bölgesi düşecekken bir kez dayanır. | Bazı bakteriler kötü koşullarda dayanıklı endospor oluşturur. |
+| Mantar | Spor yayılımı (1 kez) | Komşu olmayan herhangi bir organı hedef seçebilir. | Mantar sporları havayla uzaklara taşınır. |
+| Savunma Hücreleri | Bağışıklık belleği (sürekli) | Bir mikrobu yendikten sonra, ona karşı ikisi de doğru bilirse Savunma kazanır. | Bellek hücreleri aynı mikroba ikinci kez çok daha hızlı yanıt verir; aşılar bu ilkeyle çalışır. |
+
+Bir mutasyon devreye girince bütün ekranlarda kısa bir "Biliyor muydun?" kartı çıkar. Yeni mutasyonlar `kaynak/sablon.html` içindeki `MUTASYONLAR` listesine eklenir.
 
 ## Vücut haritası
 

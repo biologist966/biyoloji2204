@@ -51,5 +51,10 @@
 - Mağaza simgesi, ekran görüntüleri, açıklama metni.
 - Yazı tipini uygulamanın içine koymak (internet yokken de aynı görünsün).
 
+## Mutasyonlar (rollere biyolojik güçler)
+- ✓ (sürüm 0.21) Oda ayarlarında **Mutasyonlar** açık/kapalı; rol seçme ekranlarında **Mutasyonu öğren**.
+- ✓ İlk dört: Virüs **Mutasyon**, Bakteri **Endospor**, Mantar **Spor yayılımı**, Savunma **Bağışıklık belleği**.
+- Sonra eklenecek fikirler: Virüs **Hızlı çoğalma** (yerleşmede her 2 doğruda bir fazladan organ), Bakteri **Biyofilm** (bitişik 3 organda eşitlikte kazanır), Mantar **Nemli ortam** (ağız, akciğer, ayakta 2 sn avantaj), Savunma **Ateş** (bir tur mikroplara +3 sn).
+
 ## Vazgeçilenler
 - İpucu hakkı ("iki yanlışı ele"): eklenmeyecek.
