@@ -2302,6 +2302,7 @@ function soruVar(){
 
 // Günün soruları: her gün herkes için aynı sorular, sınıf seçilip test gibi çözülür
 const gskorOku = () => { try { return JSON.parse(localStorage.getItem('vs-gskor')) || {}; } catch { return {}; } };
+const GUN_ADET = 20;
 const Gun = {tarih:'', sorular:[], liste:[], i:0, dogru:0, yanlis:[], sinif:0};
 function gunYerel(tarih){ return [...HAZIR, ...gOku()].filter(q => q.gunluk === tarih); }
 async function gunlukEkrani(){
@@ -2319,6 +2320,9 @@ async function gunlukEkrani(){
     $('gn-ic').innerHTML = `<p style="margin:0">${navigator.onLine === false ? 'İnternet bağlantısı yok. Günün sorularını görmek için internete bağlan.' : 'Henüz günün soruları hazır değil. Sorular her gece yazılır; biraz sonra tekrar dene.'}</p><button class="big" id="gn-tekrar">Tekrar dene</button>`;
     $('gn-tekrar').onclick = gunlukEkrani; return;
   }
+  // Bir günde çok soru yazıldıysa Günün soruları her sınıf için ilk 20'sini gösterir (herkese aynı sorular); hepsi havuza girer
+  const sira = q => +(String(q.id).match(/-(\d+)$/) || [0, 0])[1];
+  sorular = [9,10,11].flatMap(s => sorular.filter(q => q.sinif === s).sort((a, b) => sira(a) - sira(b)).slice(0, GUN_ADET));
   Object.assign(Gun, {tarih, sorular});
   $('gn-tarih').textContent = tarih === bugun ? gunYaz(tarih) : `Bugünün soruları henüz hazır değil. En son ${gunYaz(tarih)} tarihli sorular:`;
   gunSecim();

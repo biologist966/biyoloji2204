@@ -15,10 +15,10 @@ const GUNLUK = path.join(KOK, 'sorular', 'gunluk');
 const DIZIN = path.join(GUNLUK, 'dizin.json');
 const API = (process.env.GEMINI_API_URL || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
 const ANAHTAR = process.env.GEMINI_API_KEY || '';
-const ADET = Math.max(1, Math.min(50, Number(process.env.GUNLUK_ADET) || 20));
+const ADET = Math.max(1, Math.min(200, Number(process.env.GUNLUK_ADET) || 20));
 const SINIFLAR = [9, 10, 11];
-const KONU_SAYISI = 4;      // her gün her sınıfta kaç konu
-const EN_FAZLA_DENEME = 3;  // eksik kalırsa kaç kez daha yazdırılsın
+const KONU_SAYISI = Math.max(4, Math.ceil(ADET / 5));  // her gün her sınıfta kaç konu (çok soru istenirse daha çok konu)
+const EN_FAZLA_DENEME = Math.ceil(ADET / 25) + 3;  // eksik kalırsa kaç kez daha yazdırılsın
 const BENZERLIK = 0.7;      // ortak kelime kökü oranı bunu geçen soru elenir
 
 const BOLGE = {hucre:'hücre, hücre bölünmesi, kalıtım, DNA, sinir sistemi, homeostazi', kas:'destek ve hareket, kas, iskelet, bağışıklık', agiz:'ağızda sindirim, dişler, tükürük', besin:'besinler, enzimler, fotosentez, solunum ve enerji, ATP', akciger:'solunum sistemi, gaz değişimi', kan:'kan, dolaşım sistemi, kalp, damarlar', karaciger:'karaciğer, safra', mide:'mide, midede sindirim', pankreas:'pankreas, hormonlar, endokrin sistem', incebagirsak:'ince bağırsak, emilim', kalinbagirsak:'kalın bağırsak', bosaltim:'boşaltım sistemi, böbrek, idrar oluşumu, idrar kesesi', cevre:'ekosistem, ekoloji, canlıların sınıflandırılması, biyoçeşitlilik, çevre'};
