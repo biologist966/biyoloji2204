@@ -9,7 +9,8 @@
 // Supabase'de: Authentication > Sign In / Providers > "Allow new users to sign up" KAPALI olmalı.
 // Böylece hesaplar yalnızca bu sunucudan (kullanıcı adı denetiminden geçerek) açılabilir.
 
-const URL_ = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+// Adres https://xxxx.supabase.co olmalı; sonuna /rest/v1 gibi ek yapıştırıldıysa atılır
+const URL_ = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '').replace(/\/(rest|auth)\/v1$/i, '').replace(/\/+$/, '');
 const ANON = process.env.SUPABASE_ANON_KEY || '';
 const SERVIS = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const ALAN = 'ogrenci.vucutyarisi.app'; // Supabase e-posta istediği için kullanıcı adı bu sahte adresin başına yazılır; e-posta gönderilmez
@@ -81,7 +82,7 @@ const oturum = (v, ad) => ({ kullanici: ad, access_token: v.access_token, refres
 async function durum() {
   const v = { ayarlar: { SUPABASE_URL: !!URL_, SUPABASE_ANON_KEY: !!ANON, SUPABASE_SERVICE_ROLE_KEY: !!SERVIS } };
   if (!hazir()) return { ...v, sonuc: 'Render > Environment bölümünde eksik ayar var.' };
-  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(URL_)) v.uyari = 'SUPABASE_URL https://xxxx.supabase.co biçiminde olmalı (sonunda /rest/v1 gibi ek olmadan).';
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(URL_)) v.uyari = 'SUPABASE_URL https://xxxx.supabase.co biçiminde olmalı.';
   try {
     const a = await supa('/auth/v1/settings', { yontem: 'GET' });
     v.anon_anahtar = a.durum === 200 ? 'çalışıyor' : `hata ${a.durum}`;
