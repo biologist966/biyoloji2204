@@ -167,9 +167,9 @@ APK, birlikte oyun için internetteki oyun sunucusuna bağlanır.
 | --- | --- |
 | `oyun/index.html` | Bilgisayarda oynanan oyun (oluşturulmuş dosya). |
 | `sorular/sorular.json` | Ortak soru havuzu: 9, 10 ve 11. sınıf için 100'er soru, ders kitaplarından yazıldı, her birinde kitap ve sayfa kaynağı var. |
-| `sorular/gunluk/` | Her gece yazılan günün soruları (`YYYY-AA-GG.json`). |
+| `sorular/gunluk/` | Eski günlük soru görevinin konu sırası (görev kapalı). |
 | `sorular/konular.json` | Günlük görevin dolaştığı konular (ders kitaplarının içindekilerinden). |
-| `araclar/gunluk_sorular.js` | Günlük soruları Gemini'ye yazdıran ve kontrol ettiren komut. |
+| `araclar/gunluk_sorular.js` | Eskiden günlük soruları Gemini.ye yazdıran komut (artık çalıştırılmıyor). |
 | `kaynak/sablon.html` | Oyunun kodu: ekranlar, kurallar, efektler, müzik. |
 | `kaynak/vucut.json`, `kaynak/vucut.py` | Anatomik vücut çizimi ve onu üreten betik. |
 | `araclar/` | Oyunu oluşturan ve yazı tipini indiren komutlar. |
