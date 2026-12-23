@@ -92,7 +92,7 @@ Kurulum (bir kez):
 
 ## Soru havuzu ve Günün soruları
 
-Ortak soru havuzu `sorular/sorular.json` dosyasındaki 600 sorudur (her sınıf için 200). Bunların 300'ü ders kitaplarından sayfa kaynağıyla yazıldı; 300'ü (`s9-101`…, `s10-101`…, `s11-101`…) yapay zekâ ile yazıldı ve MEB'in 2026 baskısı ders kitaplarıyla karşılaştırıldı. Kitapta karşılığı bulunan 207 soruda sayfa yazar; öbür 93 sorunun `kaynak` alanında bunun doğrulanmadığı belirtilir. Gemini havuza soru eklemez; öğretmenin kendi anahtarıyla Gemini'ye soru yazdırması (Ek Ayarlar → Yapay zekâ ile soru üret) yalnızca o öğretmenin sorularına girer. Her soru ders kitabındaki temasıyla işaretlidir (9: Yaşam, Organizasyon · 10: Enerji, Ekoloji · 11: Tepki, Homeostazi).
+Ortak soru havuzu `sorular/sorular.json` dosyasındaki 600 sorudur (her sınıf için 200). Her sınıfın ilk 100 sorusu ders kitaplarından yazıldı; öbür 300'ü (`s9-101`…, `s10-101`…, `s11-101`…) yapay zekâ ile yazıldı ve MEB'in 2026 baskısı ders kitaplarıyla karşılaştırıldı. 9. sınıfın ilk 100 sorusunun sayfaları ve bütün 9. sınıf sorularının temaları da 2026 baskısına göre düzeltildi. Kitapta karşılığı bulunan sorularda sayfa yazar; bulunamayan 96 sorunun (3'ü 9. sınıfın ilk 100'ünden) `kaynak` alanında bunun doğrulanmadığı belirtilir. Gemini havuza soru eklemez; öğretmenin kendi anahtarıyla Gemini'ye soru yazdırması (Ek Ayarlar → Yapay zekâ ile soru üret) yalnızca o öğretmenin sorularına girer. Her soru ders kitabındaki temasıyla işaretlidir (9: Yaşam, Organizasyon · 10: Enerji, Ekoloji · 11: Tepki, Homeostazi).
 
 - **Günün soruları** (Ek Ayarlar): her gün her sınıf için havuzdan 20 soru; seçim tarihe göre yapılır, aynı gün herkese aynı sorular gelir. Sınıf seçilir, test gibi çözülür, sonunda puan ve yanlışlar görünür.
 - **Tek cihazda oyna**, **Arkadaşla oyna** ve **Seri modu** ortak havuzu kullanır. **Öğretmen odası** (Oda kur) ortak havuzu kullanmaz: bkz. "Öğretmen için".
@@ -166,7 +166,7 @@ APK, birlikte oyun için internetteki oyun sunucusuna bağlanır.
 | Klasör / dosya | İçindekiler |
 | --- | --- |
 | `oyun/index.html` | Bilgisayarda oynanan oyun (oluşturulmuş dosya). |
-| `sorular/sorular.json` | Ortak soru havuzu: 9, 10 ve 11. sınıf için 200'er soru. Her sınıfın ilk 100'ünde kitap ve sayfa kaynağı var; sonraki 100'ünde sayfa yalnızca karşılığı bulunan sorularda yazar. |
+| `sorular/sorular.json` | Ortak soru havuzu: 9, 10 ve 11. sınıf için 200'er soru. Kitapta karşılığı bulunan sorularda sayfa kaynağı yazar; bulunamayan 96 soruda bunun doğrulanmadığı belirtilir. |
 | `sorular/gunluk/` | Eski günlük soru görevinin konu sırası (görev kapalı). |
 | `sorular/konular.json` | Günlük görevin dolaştığı konular (ders kitaplarının içindekilerinden). |
 | `araclar/gunluk_sorular.js` | Eskiden günlük soruları Gemini.ye yazdıran komut (artık çalıştırılmıyor). |
