@@ -507,6 +507,7 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
   <p>Oyunun soru havuzundan (ders kitabı soruları ve günün soruları) seç. Seçtiklerin senin sorularına eklenir ve oda kurarken sorulacak sorular arasında işaretli gelir.</p>
   <div class="grp"><h3>Sınıf</h3><div class="seg" id="hv-sinif"></div></div>
   <div class="grp"><h3>Zorluk</h3><div class="seg" id="hv-zorluk"></div></div>
+  <div class="osec-dug"><button type="button" id="hv-hepsi">Hepsini seç</button><button type="button" id="hv-hicbiri">Seçimi temizle</button></div>
   <div id="hv-liste"></div>
   <div class="hv-alt"><p class="durum" id="hv-durum" aria-live="polite"></p><button class="big" id="hv-ekle" type="button" disabled>Seçilenleri ekle</button></div>
 </section>
@@ -521,6 +522,7 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
 .hv-konu input{flex:none;margin:0;width:22px;height:22px;accent-color:var(--accent)}
 .hv-konu small{color:var(--soft);font-family:var(--duz);font-size:14px}
 .hv-q{display:grid;gap:6px}
+.hv-temasec{background:var(--bg2);border:0;border-radius:12px;padding:4px 12px;font:inherit;font-size:16px;cursor:pointer;margin:2px 0 4px}
 .osec.eklendi{opacity:.55;cursor:default}
 .hv-alt{position:sticky;bottom:0;background:var(--bg);padding:10px 0 6px;display:grid;gap:6px}
 .hv-alt .big{margin:0}
@@ -2318,11 +2320,12 @@ function hvCiz(){
   const ek = hvEklendi();
   const liste = hvHavuz().filter(q => q.sinif === hvAyar.sinif && (hvAyar.zorluk === 'karisik' || q.zorluk === hvAyar.zorluk));
   const kaynak = q => /^s\d/.test(q.id) ? (q.kaynak || 'Ders kitabı') : 'Günün soruları';
-  $('hv-liste').innerHTML = !liste.length ? '<p>Bu seçime uyan soru yok.</p>' : temaGrupla(liste).map((g, i) => `<details class="hv-tema" ${i === 0 ? 'open' : ''}><summary>${esc(g.tema)} <small style="color:var(--soft);font-size:15px">${g.konular.reduce((t, [, l]) => t + l.length, 0)} soru</small></summary>`
+  $('hv-liste').innerHTML = !liste.length ? '<p>Bu seçime uyan soru yok.</p>' : temaGrupla(liste).map((g, i) => `<details class="hv-tema" ${i === 0 ? 'open' : ''}><summary>${esc(g.tema)} <small style="color:var(--soft);font-size:15px">${g.konular.reduce((t, [, l]) => t + l.length, 0)} soru</small></summary><button type="button" class="hv-temasec" data-tema="${esc(g.tema)}">${(() => { const l = g.konular.flatMap(([, x]) => x).filter(q => !ek.has(q.soru.toLocaleLowerCase('tr'))); return l.length && l.every(q => hvSecim.has(q.id)) ? 'Bu temanın seçimini bırak' : 'Bu temanın hepsini seç'; })()}</button>`
     + g.konular.map(([konu, l]) => { const secilebilir = l.filter(q => !ek.has(q.soru.toLocaleLowerCase('tr')));
       return `<label class="hv-konu"><input type="checkbox" data-konu="${esc(konu)}" ${secilebilir.length && secilebilir.every(q => hvSecim.has(q.id)) ? 'checked' : ''} ${secilebilir.length ? '' : 'disabled'}><b>${esc(konu)}</b><small>${l.length} soru</small></label><div class="hv-q">`
         + l.map(q => { const var_ = ek.has(q.soru.toLocaleLowerCase('tr'));
           return `<label class="osec ${var_ ? 'eklendi' : ''}"><input type="checkbox" data-id="${esc(q.id)}" ${var_ || hvSecim.has(q.id) ? 'checked' : ''} ${var_ ? 'disabled' : ''}><span><b>${esc(q.soru)}</b><small>${esc(q.zorluk || '')} · ${esc(kaynak(q))}${var_ ? ' · sorularında var' : ''}</small></span></label>`; }).join('') + '</div>'; }).join('') + '</details>').join('');
+  $('hv-hepsi').disabled = !liste.some(q => !ek.has(q.soru.toLocaleLowerCase('tr'))); $('hv-hicbiri').disabled = !hvSecim.size;
   $('hv-ekle').disabled = !hvSecim.size;
   $('hv-ekle').textContent = hvSecim.size ? `Seçilen ${hvSecim.size} soruyu ekle` : 'Seçilenleri ekle';
 }
@@ -2338,6 +2341,14 @@ $('hv-liste').addEventListener('change', e => {
   const acik = [...document.querySelectorAll('#hv-liste details')].map(d => d.open);
   hvCiz(); document.querySelectorAll('#hv-liste details').forEach((d, i) => d.open = acik[i] ?? d.open);
 });
+// Görünen (sınıf ve zorluğa uyan, henüz eklenmemiş) soruların hepsini ya da bir temanınkileri seçer
+const hvGorunen = () => { const ek = hvEklendi(); return hvHavuz().filter(q => q.sinif === hvAyar.sinif && (hvAyar.zorluk === 'karisik' || q.zorluk === hvAyar.zorluk) && !ek.has(q.soru.toLocaleLowerCase('tr'))); };
+const hvYeniden = () => { const acik = [...document.querySelectorAll('#hv-liste details')].map(d => d.open); hvCiz(); document.querySelectorAll('#hv-liste details').forEach((d, i) => d.open = acik[i] ?? d.open); };
+$('hv-hepsi').onclick = () => { hvGorunen().forEach(q => hvSecim.add(q.id)); hvYeniden(); };
+$('hv-hicbiri').onclick = () => { hvSecim.clear(); hvYeniden(); };
+$('hv-liste').addEventListener('click', e => { const b = e.target.closest('[data-tema]'); if (!b) return;
+  const l = hvGorunen().filter(q => temaOf(q) === b.dataset.tema), hepsi = l.length && l.every(q => hvSecim.has(q.id));
+  l.forEach(q => hepsi ? hvSecim.delete(q.id) : hvSecim.add(q.id)); hvYeniden(); });
 $('hv-ekle').onclick = () => {
   const havuz = hvHavuz(), ek = hvEklendi();
   const yeni = havuz.filter(q => hvSecim.has(q.id) && !ek.has(q.soru.toLocaleLowerCase('tr'))).map(q => ({...q, id:'hv-' + q.id, tema:temaOf(q), ogretmen:true, havuz:true}));
