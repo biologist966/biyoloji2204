@@ -611,7 +611,7 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
   <div class="cb-ust">
     <button class="geri" id="cb-kapat" type="button">Odaları kapat</button>
     <div class="cb-bilgi"><h2 id="cb-baslik">Odalar</h2><p id="cb-not">Gruplar odanın kodunu girerek katılır. Hazır olunca oyunları birlikte başlat.</p></div>
-    <button class="geri hide" id="cb-gonder" type="button">Bekleyen odalara soruyu şimdi gönder</button>
+    <button class="geri hide" id="cb-gonder" type="button">Bekleyen odaları şimdi devam ettir</button>
     <button class="big" id="cb-basla" type="button">Oyunları başlat</button>
   </div>
   <div class="cb-izgara" id="cb-izgara"></div>
@@ -3218,8 +3218,15 @@ const baslat = d => {
 function otoTikla(id, sn){
   if (!COKLU) return; const b = $(id); if (!b) return;
   const ad = b.textContent; let k = sn; b.textContent = `${ad} (${k})`;
-  const t = setInterval(() => { if (!b.isConnected){ clearInterval(t); return; } if (--k <= 0){ clearInterval(t); b.click(); } else b.textContent = `${ad} (${k})`; }, 1000);
+  const t = setInterval(async () => {
+    if (!b.isConnected){ clearInterval(t); return; }
+    if (--k > 0){ b.textContent = `${ad} (${k})`; return; }
+    clearInterval(t); b.disabled = true; b.textContent = 'Diğer odalardaki gruplar bekleniyor…';
+    await cokluGecIste(); if (b.isConnected){ b.disabled = false; b.textContent = ad; b.click(); }
+  }, 1000);
 }
+let cokluGecCoz = null;
+const cokluGecIste = () => new Promise(res => { cokluGecCoz = () => { cokluGecCoz = null; res(); }; ebeveyn({tip:'gecIste'}); });
 // Odanın kendisi: öğretmen ekranından gelen mesajlar
 if (COKLU){
   document.body.classList.add('coklu-oda');
@@ -3228,17 +3235,18 @@ if (COKLU){
     if (m.tip === 'kur'){ A = {...A, ...m.A, ...SABIT}; vucutKur(A.vucut); Ag.mod = 'tahta-kur'; Ag.arkadas = false; odaAc(); }
     else if (m.tip === 'basla'){ if (Ag.mod === 'tahta' && (!S || S.faz === 'basla')) $('b-baslat').onclick(); }
     else if (m.tip === 'soru') cokluSoruCoz?.(m.q);
+    else if (m.tip === 'gec') cokluGecCoz?.();
   });
   sunucuBulundu.then(() => ebeveyn({tip:'hazir'})); // oda, hangi sunucuya bağlanacağı belli olunca açılır
 }
 // Öğretmen ekranı: odaları yan yana gösterir; her soruyu, bütün odalar soru istediğinde hepsine birden gönderir
-const Coklu = {odalar:[], bekleyen:new Map(), kullanilan:[], zaman:0};
+const Coklu = {odalar:[], bekleyen:new Map(), gecen:new Set(), kullanilan:[], zaman:0};
 const cokluOda = i => Coklu.odalar.find(o => o.i === i);
 const cokluCerceve = i => $('cb-f-' + i);
 function cokluAc(){
   const n = Math.max(2, Math.min(6, A.oda || 2));
   Coklu.odalar = Array.from({length:n}, (_, k) => ({i:k + 1, kod:'····', oyuncu:0, grup:A.grup, faz:'aciliyor', kazanan:''}));
-  Coklu.bekleyen.clear(); Coklu.kullanilan = [];
+  Coklu.bekleyen.clear(); Coklu.gecen.clear(); Coklu.kullanilan = [];
   const adres = location.href.split(/[?#]/)[0];
   $('cb-izgara').style.setProperty('--n', n);
   $('cb-izgara').innerHTML = Coklu.odalar.map(o => `<div class="cb-oda" id="cb-o-${o.i}"><div class="cb-bas"><b>Oda ${o.i}</b><span class="cb-kod" id="cb-kod-${o.i}">····</span><span class="cb-hal" id="cb-hal-${o.i}">Oda açılıyor…</span><button type="button" data-buyut="${o.i}">Büyüt</button></div><div class="cb-cerceve"><iframe id="cb-f-${o.i}" src="${adres}?coklu=${o.i}" title="Oda ${o.i}"></iframe></div></div>`).join('');
@@ -3259,11 +3267,11 @@ function cokluCiz(){
   const simdi = Date.now();
   for (const o of Coklu.odalar){
     $('cb-kod-' + o.i).textContent = o.kod;
-    const h = $('cb-hal-' + o.i), bek = Coklu.bekleyen.has(o.i);
+    const h = $('cb-hal-' + o.i), bek = Coklu.bekleyen.has(o.i) || Coklu.gecen.has(o.i);
     h.textContent = o.faz === 'aciliyor' ? 'Oda açılıyor…' : o.faz === 'lobi' ? `${o.oyuncu}/${o.grup} katıldı` : o.faz === 'bitti' ? `Bitti · kazanan: ${o.kazanan}` : bek ? 'Diğer odaları bekliyor' : 'Oyunda';
     h.classList.toggle('bekliyor', bek);
   }
-  const bekleyen = Coklu.bekleyen.size, uzun = bekleyen && simdi - Coklu.zaman > 15000;
+  const bekleyen = Coklu.bekleyen.size + Coklu.gecen.size, uzun = bekleyen && simdi - Coklu.zaman > 15000;
   $('cb-gonder').classList.toggle('hide', !uzun);
   if (Coklu.odalar.length && Coklu.odalar.every(o => o.faz === 'bitti')) $('cb-not').textContent = 'Bütün odalarda oyun bitti.';
 }
@@ -3277,20 +3285,26 @@ function cokluSoruSec(){
 function cokluGonder(){
   const q = cokluSoruSec();
   for (const i of Coklu.bekleyen.keys()) cokluCerceve(i)?.contentWindow?.postMessage({vy:'coklu', tip:'soru', q}, '*');
-  Coklu.bekleyen.clear(); cokluCiz();
+  Coklu.bekleyen.clear(); Coklu.zaman = 0; cokluCiz();
 }
+// Bütün odalar bir bekleme noktasındaysa: önce "Tamam/Haritada gör" bekleyenler birlikte geçer; herkes soru bekliyorsa soru gider
+function cokluGecir(){ for (const i of Coklu.gecen) cokluCerceve(i)?.contentWindow?.postMessage({vy:'coklu', tip:'gec'}, '*'); Coklu.gecen.clear(); }
 function cokluKontrol(){
   const oyunda = Coklu.odalar.filter(o => o.faz === 'oyun');
-  if (oyunda.length && oyunda.every(o => Coklu.bekleyen.has(o.i))) cokluGonder(); else cokluCiz();
+  if (oyunda.length && oyunda.every(o => Coklu.bekleyen.has(o.i) || Coklu.gecen.has(o.i))){
+    if (Coklu.gecen.size){ cokluGecir(); Coklu.zaman = Coklu.bekleyen.size ? Date.now() : 0; cokluCiz(); } else cokluGonder();
+  } else cokluCiz();
 }
+const cokluBekleyenVar = () => Coklu.bekleyen.size + Coklu.gecen.size > 0;
 addEventListener('message', e => {
   const m = e.data; if (COKLU || !m || m.vy !== 'coklu') return;
   const o = cokluOda(m.oda); if (!o || e.source !== cokluCerceve(o.i)?.contentWindow) return;
   if (m.tip === 'hazir') e.source.postMessage({vy:'coklu', tip:'kur', A:JSON.parse(JSON.stringify(A))}, '*');
   else if (m.tip === 'lobi'){ Object.assign(o, {kod:m.kod, oyuncu:m.oyuncu, grup:m.grup}); if (o.faz === 'aciliyor') o.faz = 'lobi'; cokluCiz(); }
   else if (m.tip === 'basladi'){ o.faz = 'oyun'; cokluKontrol(); }
-  else if (m.tip === 'soruIste'){ if (!Coklu.bekleyen.size) Coklu.zaman = Date.now(); Coklu.bekleyen.set(o.i, Date.now()); cokluKontrol(); }
-  else if (m.tip === 'bitti'){ o.faz = 'bitti'; o.kazanan = m.kazanan || ''; Coklu.bekleyen.delete(o.i); cokluKontrol(); }
+  else if (m.tip === 'soruIste'){ if (!cokluBekleyenVar()) Coklu.zaman = Date.now(); Coklu.bekleyen.set(o.i, Date.now()); cokluKontrol(); }
+  else if (m.tip === 'gecIste'){ if (!cokluBekleyenVar()) Coklu.zaman = Date.now(); Coklu.gecen.add(o.i); cokluKontrol(); }
+  else if (m.tip === 'bitti'){ o.faz = 'bitti'; o.kazanan = m.kazanan || ''; Coklu.bekleyen.delete(o.i); Coklu.gecen.delete(o.i); cokluKontrol(); }
 });
 $('cb-basla').onclick = () => {
   const hazir = Coklu.odalar.filter(o => o.faz === 'lobi');
@@ -3298,7 +3312,7 @@ $('cb-basla').onclick = () => {
   for (const o of hazir){ o.faz = 'oyun'; cokluCerceve(o.i)?.contentWindow?.postMessage({vy:'coklu', tip:'basla'}, '*'); }
   $('cb-basla').classList.add('hide'); $('cb-not').textContent = 'Oyunlar sürüyor. Her soru bütün odalarda aynı anda sorulur; hızlı odalar yavaş olanları bekler.'; cokluCiz();
 };
-$('cb-gonder').onclick = () => { if (Coklu.bekleyen.size) cokluGonder(); };
+$('cb-gonder').onclick = () => { if (Coklu.gecen.size) cokluGecir(); if (Coklu.bekleyen.size) cokluGonder(); cokluCiz(); };
 $('cb-izgara').addEventListener('click', e => {
   const b = e.target.closest('[data-buyut]'); if (!b) return;
   const k = $('cb-o-' + b.dataset.buyut), acik = !k.classList.contains('buyuk');

@@ -17,7 +17,7 @@ Bunu önlemek için UptimeRobot (uptimerobot.com, ücretsiz) ile sunucu uyanık 
 
 #
 ### Çoklu oda (öğretmen)
-Öğretmen odasında "Oda sayısı" 2–6 seçilirse tahtada odalar yan yana açılır. Her odaya en fazla 4 grup (her grubu bir öğrenci) katılır; boş yerlerde bilgisayar oynar. "Oyunları başlat" bütün odaları birlikte başlatır. Her soru bütün odalarda aynı anda sorulur: bir oda soru istediğinde öbürlerini bekler; 15 saniyeden uzun beklenirse "Bekleyen odalara soruyu şimdi gönder" düğmesi çıkar. Odalar sessizdir, "Tamam" ve "Haritada gör" birkaç saniye sonra kendiliğinden geçer. "Büyüt" bir odayı tahtada büyütür.
+Öğretmen odasında "Oda sayısı" 2–6 seçilirse tahtada odalar yan yana açılır. Her odaya en fazla 4 grup (her grubu bir öğrenci) katılır; boş yerlerde bilgisayar oynar. "Oyunları başlat" bütün odaları birlikte başlatır. Her soru bütün odalarda aynı anda sorulur: bir oda soru istediğinde öbürlerini bekler; "Tamam" ve "Haritada gör" de bütün odalarda birlikte geçer; erken hazır olan oda "Diğer odalardaki gruplar bekleniyor…" yazar. 15 saniyeden uzun beklenirse "Bekleyen odaları şimdi devam ettir" düğmesi çıkar. Odalar sessizdir. "Büyüt" bir odayı tahtada büyütür.
 
 ## Oyun sunucusunu internete koymak (bir kez)
 
