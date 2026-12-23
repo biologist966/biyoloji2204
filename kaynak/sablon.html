@@ -134,6 +134,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div class="osec-dug"><button type="button" id="os-hepsi">Görünenleri seç</button><button type="button" id="os-hicbiri">Görünenleri bırak</button></div>
     <div class="osec-liste" id="a-osecim"></div></div>
   <div class="grp"><h3>Grup sayısı</h3><div class="seg" id="a-grup"></div></div>
+  <div class="grp hide" id="a-oda-k"><h3>Oda sayısı <small>her odaya en fazla 4 öğrenci katılır; her soru bütün odalarda aynı anda sorulur</small></h3><div class="seg" id="a-oda"></div></div>
   <div class="grp"><h3>Soru süresi <small>soruyu okuma süresi ayrıca eklenir</small></h3><div class="seg" id="a-sure"></div></div>
   <details class="ayarlar" id="ayarlar"><summary>Ayarlar</summary>
     <div class="grp"><h3>Savunma <small>açıkken saldırıda 3 soruluk karşılaşma olur</small></h3><div class="seg" id="a-savunma"></div></div>
@@ -572,6 +573,37 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
 .rk .n{font-size:21px}
 </style>
 <section class="end hide" id="s-end"></section>
+<section class="coklu hide" id="s-coklu">
+  <div class="cb-ust">
+    <button class="geri" id="cb-kapat" type="button">Odaları kapat</button>
+    <div class="cb-bilgi"><h2 id="cb-baslik">Odalar</h2><p id="cb-not">Gruplar odanın kodunu girerek katılır. Hazır olunca oyunları birlikte başlat.</p></div>
+    <button class="geri hide" id="cb-gonder" type="button">Bekleyen odalara soruyu şimdi gönder</button>
+    <button class="big" id="cb-basla" type="button">Oyunları başlat</button>
+  </div>
+  <div class="cb-izgara" id="cb-izgara"></div>
+</section>
+<style>
+#s-coklu:not(.hide){display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;max-width:none;padding:10px 12px;gap:10px}
+body.genis .app{max-width:none}
+body.genis .snd{right:12px}
+.cb-ust{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-right:120px}
+.cb-ust .cb-bilgi{flex:1;min-width:220px}
+.cb-ust h2{font-size:30px;color:var(--accent);margin:0}
+.cb-ust p{margin:0;color:var(--soft);font-size:17px}
+.cb-ust .big{width:auto;margin:0;padding:10px 26px}
+.cb-izgara{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:10px}
+.cb-oda{display:flex;flex-direction:column;min-height:0;background:#fff;border-radius:18px;box-shadow:0 3px 0 var(--line);overflow:hidden}
+.cb-oda.buyuk{position:fixed;inset:70px 12px 12px;z-index:30;box-shadow:0 10px 40px #0005}
+.cb-bas{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:18px}
+.cb-bas .cb-kod{font-variant-numeric:tabular-nums;letter-spacing:2px;background:var(--bg2);border-radius:10px;padding:0 8px;font-size:22px}
+.cb-bas .cb-hal{flex:1 1 0;min-width:0;color:var(--soft);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-bas .cb-hal.bekliyor{color:var(--accent)}
+.cb-bas button{flex:none;min-height:0;background:var(--bg2);border:0;border-radius:10px;padding:2px 10px;font:inherit;font-size:15px;cursor:pointer}
+.cb-cerceve{flex:1;min-height:0;position:relative;overflow:hidden}
+.cb-cerceve iframe{position:absolute;left:50%;top:0;width:420px;height:860px;border:0;transform-origin:top center}
+body.coklu-oda [data-geri],body.coklu-oda #b-baslat,body.coklu-oda #b-menu,body.coklu-oda #snd,body.coklu-oda #b-durak{display:none!important}
+.coklu-bekle{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;background:#fffbf5;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px #0003;font-size:20px;text-align:center}
+</style>
 
 </div>
 
@@ -580,6 +612,9 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
 <script>
 {
 const $ = id => document.getElementById(id);
+// Çoklu oda: öğretmen ekranındaki çerçevelerin her biri ayrı bir öğretmen odasıdır (?coklu=1..6)
+const COKLU = (() => { try { const n = +new URLSearchParams(location.search).get('coklu'); return n >= 1 && n <= 6 && window.parent !== window ? n : 0; } catch { return 0; } })();
+const ebeveyn = m => { if (COKLU) try { parent.postMessage({vy:'coklu', oda:COKLU, ...m}, '*'); } catch {} };
 const HAZIR = JSON.parse($('sorular').textContent);
 const yzOku = () => { try { return JSON.parse(localStorage.getItem('vs-ysorular')) || []; } catch { return []; } };
 const yzAcik = () => { try { return localStorage.getItem('vs-ykullan') !== '0'; } catch { return true; } };
@@ -621,7 +656,8 @@ const Ses = (() => {
   // Müzik, ses efektleri ve titreşim ayrı ayrı açılıp kapanır; seçim cihazda hatırlanır
   const ayar = {muzik:true, efekt:true, titresim:true, seviye:.45};
   try { const k = JSON.parse(localStorage.getItem('vs-ses')); if (k) Object.assign(ayar, k); else if (localStorage.getItem('vs-muzik') === '0') ayar.muzik = ayar.efekt = false; } catch {}
-  const kaydet = () => { try { localStorage.setItem('vs-ses', JSON.stringify(ayar)); } catch {} };
+  if (COKLU) Object.assign(ayar, {muzik:false, efekt:false, titresim:false}); // çoklu odada odalar sessiz
+  const kaydet = () => { if (COKLU) return; try { localStorage.setItem('vs-ses', JSON.stringify(ayar)); } catch {} };
   const SR = 22050;
   const wav = buf => {
     const d = buf.getChannelData(0), n = d.length, b = new DataView(new ArrayBuffer(44 + n*2));
@@ -792,10 +828,11 @@ const SECENEK = {
   sinif:[[9,'9. sınıf'],[10,'10. sınıf'],[11,'11. sınıf']],
   zorluk:[['kolay','Kolay'],['orta','Orta'],['zor','Zor'],['karisik','Karışık']],
   grup:[[2,'2 grup'],[3,'3 grup'],[4,'4 grup']],
-  sure:[[10,'10 sn'],[15,'15 sn'],[20,'20 sn'],[30,'30 sn']]
+  sure:[[10,'10 sn'],[15,'15 sn'],[20,'20 sn'],[30,'30 sn']],
+  oda:[[1,'1 oda'],[2,'2 oda'],[3,'3 oda'],[4,'4 oda'],[5,'5 oda'],[6,'6 oda']]
 };
 const SABIT = {hedef:4, kule:2, saldiri:30}; // saldiri: yayılmanın üst sınırı (tur); oyun normalde bütün vücut alınınca biter
-let A = {sinif:[10], zorluk:'karisik', grup:3, sure:15, savunma:false, vucut:12, mutasyon:false, ...SABIT};
+let A = {sinif:[10], zorluk:'karisik', grup:3, sure:15, savunma:false, vucut:12, mutasyon:false, oda:1, ...SABIT};
 try { const k = JSON.parse(localStorage.getItem('vs-ayar8') || 'null'); if (k && Array.isArray(k.sinif)) { A = {...A, ...k, ...SABIT}; A.sinif.sort((x,y) => x-y); } } catch {}
 if (![12, '3d'].includes(A.vucut)) A.vucut = 12; // eski 24 bölgeli ayar kayıtlıysa 12'ye döner
 vucutKur(A.vucut);
@@ -828,6 +865,7 @@ function kurulumCiz(){
     + konular.map(([k, n]) => `<button data-k="konu" data-v="${esc(k)}" aria-pressed="${A.konu.includes(k)}">${esc(k)}<small>${n} soru</small></button>`).join('');
   const ogr = ogretmenOdasi();
   $('a-osecim-k').classList.toggle('hide', !ogr);
+  $('a-oda-k').classList.toggle('hide', !ogr || !!COKLU);
   if (ogr) osecimCiz();
   const n = havuzAyar().length, ihtiyac = 8 + A.grup * 10;
   $('ozet').innerHTML = `<b>${A.vucut === '3d' ? '3D vücut (12 bölge)' : `2D vücut (${A.vucut} bölge)`}</b>, savunma ${A.savunma ? 'açık' : 'kapalı'}, mutasyonlar ${A.mutasyon ? 'açık' : 'kapalı'}, <b>${A.sinif.map(s => s + '.').join(', ')} sınıf</b>${A.konu.length ? `, konu: <b>${A.konu.map(esc).join(', ')}</b>` : ''}, zorluk: <b>${SECENEK.zorluk.find(z => z[0] === A.zorluk)[1]}</b>, <b>${A.grup} grup</b>, soru başına <b>${A.sure} sn</b>. ${ogr ? `<b>${n} soru seçili</b>; oyunda yalnızca bunlar sorulur` : `Bu seçimde ${n} soru var`}${ogr ? '' : (() => { const h = havuzAyar(), o = h.filter(q => q.ogretmen).length, y = h.filter(q => q.yz).length; const p = [o ? `${o} tanesi senin sorun` : '', y ? `${y} tanesi yapay zekâ sorusu` : ''].filter(Boolean); return p.length ? ` (${p.join(', ')})` : ''; })()}.`
@@ -873,7 +911,7 @@ function enYakinBos(p){
 }
 const kaynak = (p, id) => { const k = KOMSU[id].filter(x => S.sahip[x] === p); return k.length ? M[rnd(k)] : M[id]; };
 
-function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz','s-rapor','s-yanlis','s-osoru','s-gunluk','s-hesap']) $(id).classList.toggle('hide', id !== 's-'+ekran); }
+function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz','s-rapor','s-yanlis','s-osoru','s-gunluk','s-hesap','s-coklu']) $(id).classList.toggle('hide', id !== 's-'+ekran); document.body.classList.toggle('genis', ekran === 'coklu'); }
 $('crew').innerHTML = ROLLER.map(r => ICON[r.id]()).join('');
 $('b-menu').onclick = () => {
   $('banner').innerHTML = `<div><small>Menü</small><h2>Ne yapmak istersin?</h2><p>Ana menüye dönersen bu oyun biter.</p><button class="go" id="b-devam">Oyuna devam et</button><button id="b-cik" style="background:var(--bg2)">Ana menüye dön</button></div>`;
@@ -926,7 +964,7 @@ async function oyunuBaslat(){
   $('b-durak').classList.toggle('hide', !durakVar); document.body.classList.toggle('durakvar', durakVar);
   const uclar = shuffle(UCLAR[S.oyuncular.length]);
   S.oyuncular.forEach((p, i) => S.odak[p] = {bolge:uclar[i], can:A.kule});
-  S.faz = 'yerlesme';
+  S.faz = 'yerlesme'; ebeveyn({tip:'basladi'});
   goster('map'); haritaKur(); guncelle(); scrollTo(0,0);
   yayin({tip:'basla', S:haritaVeri(), A, uzak:S.uzak || {}});
   await duyuru('1. evre', 'Başlangıç', `Her grup vücudun bir ucundan başlıyor. Başlangıç bölgesi ${PUAN.odak} puan değerinde.`,
@@ -1133,6 +1171,7 @@ function duyuru(ust, baslik, metin, ek = ''){
       if (!g.bitti){ $('b-ok').outerHTML = `<p class="bekleyazi" id="bekleyen">Diğerleri bekleniyor… (${g.kalan.size})</p>`; await g.bekle(); }
       $('banner').classList.add('hide'); yayin({tip:'duyuruKapat'}); res();
     };
+    otoTikla('b-ok', 6);
   });
 }
 // Telefonda: öğretmen bilgisayarı "Tamam" deyince kendiliğinden kapanır
@@ -1398,10 +1437,23 @@ function izlePaneli(katilan, durumVar = true){
   return `<div class="izbaslik">Bu soruyu cevaplayanlar · sen de cevabı aklından geçir</div><div class="izle">${katilan.map(p => `<div class="iz" id="iz-${p}">${ICON[p]()}<span>${R[p].ad}<small>${S.uzak?.[p] ? esc(Object.values(Ag.oyuncular).find(o => o.rol === p)?.ad || 'telefon') : p === S.ben ? 'sen' : Ag.mod === 'oyuncu' ? 'grup' : 'bilgisayar'}</small>${durumVar ? '<em>Düşünüyor…</em>' : ''}</span></div>`).join('')}</div>`;
 }
 function izIsaret(p){ const d = $('iz-'+p); if (!d || d.classList.contains('cevap')) return; d.classList.add('cevap'); const e = d.querySelector('em'); if (e) e.textContent = 'Cevapladı ✓'; }
-function soruTuru(opt){
+let cokluSoruCoz = null;
+function cokluSoruIste(){
+  return new Promise(res => {
+    let yazi = null;
+    const z = setTimeout(() => { yazi = document.createElement('div'); yazi.className = 'coklu-bekle'; yazi.textContent = 'Diğer odalar bekleniyor…'; document.body.append(yazi); }, 400);
+    cokluSoruCoz = q => { clearTimeout(z); yazi?.remove(); cokluSoruCoz = null; res(q); };
+    ebeveyn({tip:'soruIste'});
+  });
+}
+async function soruTuru(opt){
+  const q = COKLU ? (await cokluSoruIste()) || soruSec(opt.bolge) : soruSec(opt.bolge);
+  return soruTuruQ(opt, q);
+}
+function soruTuruQ(opt, q){
   return new Promise(res => {
     sonucCoz = res;
-    const q = soruSec(opt.bolge), sira = shuffle([0,1,2,3]), benVar = opt.katilan.includes(S.ben);
+    const sira = shuffle([0,1,2,3]), benVar = opt.katilan.includes(S.ben);
     const uzaklar = opt.katilan.filter(p => S.uzak?.[p]);
     soruNo++;
     Q = {...opt, no:opt.no, sNo:soruNo, q, sira, benVar, uzaklar, uzakCevap:{}, botlar: opt.katilan.filter(p => p !== S.ben && !S.uzak?.[p]).map(p => botCevap(p, q))};
@@ -1561,7 +1613,7 @@ function cevapla(k){
     <button class="go" id="devam">${dugme}</button></div>`;
   skorlar();
   $('sonuc').scrollIntoView({behavior:'smooth', block:'start'});
-  $('devam').focus({preventScroll:true});
+  $('devam').focus({preventScroll:true}); otoTikla('devam', 6);
   yayin({tip:'sonuc', html:$('sonuc').querySelector('.res').innerHTML.replace(/<button[\s\S]*?<\/button>/, ''), dogru:Q.q.dogru, aciklama:Q.q.aciklama});
 }
 
@@ -1684,7 +1736,7 @@ function dinle(isle){
 const haritaVeri = () => ({sahip:S.sahip, deger:S.deger, odak:S.odak, elendi:S.elendi, faz:S.faz, hamle:S.hamle, oyuncular:S.oyuncular, tur:S.tur});
 // Birlikte oyun: oyun bir sunucudan açıldıysa (npm start ya da internet) o sunucu, değilse internetteki sunucu
 const bilgiAl = (taban, ms) => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return fetch(taban + '/api/bilgi', {signal:c.signal}).then(r => r.ok ? r.json() : null).catch(() => null); };
-(async () => {
+const sunucuBulundu = (async () => {
   if (location.protocol.startsWith('http') && !kayitliSunucu()){
     const b = await bilgiAl('', 3000);
     if (b && Array.isArray(b.adresler)){ Object.assign(Ag, {api:'', adresler:b.adresler, bulut:!!b.bulut || !b.adresler.length}); $('agbtn').classList.remove('hide'); $('b-oda').classList.remove('hide'); return; }
@@ -1727,6 +1779,7 @@ $('b-oda').onclick = () => { Ses.baslat(); Ag.mod = 'tahta-kur'; Ag.arkadas = fa
 $('b-arkadas').onclick = () => { Ses.baslat(); Ag.mod = 'tahta-kur'; Ag.arkadas = true; Ag.benRol = null; $('b-kur').textContent = 'Oda aç'; kurulumEkrani(); };
 $('b-start').addEventListener('click', () => { Ag.mod = null; Ag.arkadas = false; $('b-kur').textContent = 'Rolleri seç'; }, true);
 async function odaAc(){
+  if (!COKLU && !Ag.arkadas && (A.oda || 1) > 1) return cokluAc();
   const h = await sunucuHazir(); if (h !== true) return baglantiHatasi(h, odaAc);
   try {
     const r = await agPost('/api/oda', {});
@@ -1743,6 +1796,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && Ag
 function lobiYay(kime){ yayin({tip:'lobi', dolu:doluRoller(), grup:grupSiniri(), mut:!!A.mutasyon}, kime); }
 function lobiCiz(){
   $('l-kod').textContent = Ag.kod;
+  ebeveyn({tip:'lobi', kod:Ag.kod, oyuncu:Object.keys(Ag.oyuncular).length, grup:A.grup});
   if (Ag.bulut){
     const web = Ag.api || location.origin;
     $('l-adres').innerHTML = `${Ag.arkadas ? 'Arkadaşların' : 'Gruplar'} Vücut Yarışı uygulamasında “Odaya katıl”a basıp bu kodu girsin.<small style="color:var(--soft)">Uygulaması olmayan tarayıcıdan açabilir: ${esc(web)}</small>`;
@@ -2577,6 +2631,7 @@ function konfeti(ana){
   document.body.append(k); setTimeout(() => k.remove(), 6000);
 }
 function son(){
+  ebeveyn({tip:'bitti', kazanan:(() => { try { const t = tumVucutSahibi(); const k = t || [...S.oyuncular].sort((a, b) => puan(b) - puan(a))[0]; return R[k].ad; } catch { return ''; } })()});
   if (Durak.acik){ durakAyarla(false); durakEkrani(false); }
   $('b-durak').classList.add('hide'); document.body.classList.remove('durakvar');
   const say = p => bolgeleri(p).length;
@@ -2610,6 +2665,105 @@ const baslat = d => {
   if (S.mod === 'seri'){ S = null; goster('start'); return; }
   if (S.faz === 'son'){ son(); return; }
   goster('map'); haritaKur(); guncelle(); ilerle();
+};
+/* ---------- Çoklu oda ---------- */
+// Çoklu odadaki bir odada düğme belli bir süre sonra kendiliğinden basılır (öğretmen beş odaya ayrı ayrı dokunamaz)
+function otoTikla(id, sn){
+  if (!COKLU) return; const b = $(id); if (!b) return;
+  const ad = b.textContent; let k = sn; b.textContent = `${ad} (${k})`;
+  const t = setInterval(() => { if (!b.isConnected){ clearInterval(t); return; } if (--k <= 0){ clearInterval(t); b.click(); } else b.textContent = `${ad} (${k})`; }, 1000);
+}
+// Odanın kendisi: öğretmen ekranından gelen mesajlar
+if (COKLU){
+  document.body.classList.add('coklu-oda');
+  addEventListener('message', e => {
+    const m = e.data; if (e.source !== parent || !m || m.vy !== 'coklu') return;
+    if (m.tip === 'kur'){ A = {...A, ...m.A, ...SABIT}; vucutKur(A.vucut); Ag.mod = 'tahta-kur'; Ag.arkadas = false; odaAc(); }
+    else if (m.tip === 'basla'){ if (Ag.mod === 'tahta' && (!S || S.faz === 'basla')) $('b-baslat').onclick(); }
+    else if (m.tip === 'soru') cokluSoruCoz?.(m.q);
+  });
+  sunucuBulundu.then(() => ebeveyn({tip:'hazir'})); // oda, hangi sunucuya bağlanacağı belli olunca açılır
+}
+// Öğretmen ekranı: odaları yan yana gösterir; her soruyu, bütün odalar soru istediğinde hepsine birden gönderir
+const Coklu = {odalar:[], bekleyen:new Map(), kullanilan:[], zaman:0};
+const cokluOda = i => Coklu.odalar.find(o => o.i === i);
+const cokluCerceve = i => $('cb-f-' + i);
+function cokluAc(){
+  const n = Math.max(2, Math.min(6, A.oda || 2));
+  Coklu.odalar = Array.from({length:n}, (_, k) => ({i:k + 1, kod:'····', oyuncu:0, grup:A.grup, faz:'aciliyor', kazanan:''}));
+  Coklu.bekleyen.clear(); Coklu.kullanilan = [];
+  const adres = location.href.split(/[?#]/)[0];
+  $('cb-izgara').style.setProperty('--n', n);
+  $('cb-izgara').innerHTML = Coklu.odalar.map(o => `<div class="cb-oda" id="cb-o-${o.i}"><div class="cb-bas"><b>Oda ${o.i}</b><span class="cb-kod" id="cb-kod-${o.i}">····</span><span class="cb-hal" id="cb-hal-${o.i}">Oda açılıyor…</span><button type="button" data-buyut="${o.i}">Büyüt</button></div><div class="cb-cerceve"><iframe id="cb-f-${o.i}" src="${adres}?coklu=${o.i}" title="Oda ${o.i}"></iframe></div></div>`).join('');
+  $('cb-baslik').textContent = `${n} oda`;
+  $('cb-not').textContent = `Her odaya en fazla ${A.grup} grup katılır, her grubu bir öğrenci yönetir. Gruplar odanın kodunu girerek katılır; boş kalan yerlerde bilgisayar oynar.`;
+  $('cb-basla').classList.remove('hide'); $('cb-gonder').classList.add('hide');
+  goster('coklu'); scrollTo(0, 0); cokluOlcekle(); cokluCiz();
+}
+function cokluOlcekle(){
+  document.querySelectorAll('#cb-izgara .cb-cerceve').forEach(c => {
+    const f = c.querySelector('iframe'), r = c.getBoundingClientRect();
+    const s = Math.min(r.width / 420, r.height / 860) || 1;
+    f.style.transform = `translateX(-50%) scale(${s})`;
+  });
+}
+new ResizeObserver(cokluOlcekle).observe($('cb-izgara'));
+function cokluCiz(){
+  const simdi = Date.now();
+  for (const o of Coklu.odalar){
+    $('cb-kod-' + o.i).textContent = o.kod;
+    const h = $('cb-hal-' + o.i), bek = Coklu.bekleyen.has(o.i);
+    h.textContent = o.faz === 'aciliyor' ? 'Oda açılıyor…' : o.faz === 'lobi' ? `${o.oyuncu}/${o.grup} katıldı` : o.faz === 'bitti' ? `Bitti · kazanan: ${o.kazanan}` : bek ? 'Diğer odaları bekliyor' : 'Oyunda';
+    h.classList.toggle('bekliyor', bek);
+  }
+  const bekleyen = Coklu.bekleyen.size, uzun = bekleyen && simdi - Coklu.zaman > 15000;
+  $('cb-gonder').classList.toggle('hide', !uzun);
+  if (Coklu.odalar.length && Coklu.odalar.every(o => o.faz === 'bitti')) $('cb-not').textContent = 'Bütün odalarda oyun bitti.';
+}
+setInterval(() => { if (!$('s-coklu').classList.contains('hide')) cokluCiz(); }, 2000);
+function cokluSoruSec(){
+  const h = havuzAyar(); if (!h.length) return null;
+  let l = h.filter(q => !Coklu.kullanilan.includes(q.id));
+  if (!l.length){ Coklu.kullanilan = []; l = h; }
+  const q = rnd(l); Coklu.kullanilan.push(q.id); return q;
+}
+function cokluGonder(){
+  const q = cokluSoruSec();
+  for (const i of Coklu.bekleyen.keys()) cokluCerceve(i)?.contentWindow?.postMessage({vy:'coklu', tip:'soru', q}, '*');
+  Coklu.bekleyen.clear(); cokluCiz();
+}
+function cokluKontrol(){
+  const oyunda = Coklu.odalar.filter(o => o.faz === 'oyun');
+  if (oyunda.length && oyunda.every(o => Coklu.bekleyen.has(o.i))) cokluGonder(); else cokluCiz();
+}
+addEventListener('message', e => {
+  const m = e.data; if (COKLU || !m || m.vy !== 'coklu') return;
+  const o = cokluOda(m.oda); if (!o || e.source !== cokluCerceve(o.i)?.contentWindow) return;
+  if (m.tip === 'hazir') e.source.postMessage({vy:'coklu', tip:'kur', A:JSON.parse(JSON.stringify(A))}, '*');
+  else if (m.tip === 'lobi'){ Object.assign(o, {kod:m.kod, oyuncu:m.oyuncu, grup:m.grup}); if (o.faz === 'aciliyor') o.faz = 'lobi'; cokluCiz(); }
+  else if (m.tip === 'basladi'){ o.faz = 'oyun'; cokluKontrol(); }
+  else if (m.tip === 'soruIste'){ if (!Coklu.bekleyen.size) Coklu.zaman = Date.now(); Coklu.bekleyen.set(o.i, Date.now()); cokluKontrol(); }
+  else if (m.tip === 'bitti'){ o.faz = 'bitti'; o.kazanan = m.kazanan || ''; Coklu.bekleyen.delete(o.i); cokluKontrol(); }
+});
+$('cb-basla').onclick = () => {
+  const hazir = Coklu.odalar.filter(o => o.faz === 'lobi');
+  if (!hazir.length) return;
+  for (const o of hazir){ o.faz = 'oyun'; cokluCerceve(o.i)?.contentWindow?.postMessage({vy:'coklu', tip:'basla'}, '*'); }
+  $('cb-basla').classList.add('hide'); $('cb-not').textContent = 'Oyunlar sürüyor. Her soru bütün odalarda aynı anda sorulur; hızlı odalar yavaş olanları bekler.'; cokluCiz();
+};
+$('cb-gonder').onclick = () => { if (Coklu.bekleyen.size) cokluGonder(); };
+$('cb-izgara').addEventListener('click', e => {
+  const b = e.target.closest('[data-buyut]'); if (!b) return;
+  const k = $('cb-o-' + b.dataset.buyut), acik = !k.classList.contains('buyuk');
+  document.querySelectorAll('.cb-oda.buyuk').forEach(x => { x.classList.remove('buyuk'); x.querySelector('[data-buyut]').textContent = 'Büyüt'; });
+  if (acik){ k.classList.add('buyuk'); b.textContent = 'Küçült'; }
+  requestAnimationFrame(cokluOlcekle);
+});
+$('cb-kapat').onclick = () => {
+  $('banner').innerHTML = `<div><small>Çoklu oda</small><h2>Odalar kapatılsın mı?</h2><p>Bütün odalardaki oyunlar biter.</p><button class="go" id="b-evet">Evet, kapat</button><button id="b-ok" style="background:var(--bg2)">Vazgeç</button></div>`;
+  $('banner').classList.remove('hide');
+  $('b-ok').onclick = () => $('banner').classList.add('hide');
+  $('b-evet').onclick = () => { $('banner').classList.add('hide'); $('cb-izgara').innerHTML = ''; Coklu.odalar = []; Coklu.bekleyen.clear(); Ag.mod = 'tahta-kur'; kurulumEkrani(); };
 };
 // QR kodla açıldıysa (adres ?oda=1234) katılma ekranını kod dolu aç
 const urlKod = new URLSearchParams(location.search).get('oda');

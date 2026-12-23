@@ -15,7 +15,11 @@ Gruplar farklı Wi-Fi'larda, hatta farklı şehirlerde olabilir. Hepsi internett
 Sunucu uzun süre kullanılmadıysa uykudadır; ilk bağlantı 1 dakika kadar sürebilir.
 Bunu önlemek için UptimeRobot (uptimerobot.com, ücretsiz) ile sunucu uyanık tutulabilir: **Add New Monitor → HTTP(s)**, adres `https://biyoloji2204.onrender.com/api/bilgi`, aralık 5 dakika.
 
-### Oyun sunucusunu internete koymak (bir kez)
+#
+### Çoklu oda (öğretmen)
+Öğretmen odasında "Oda sayısı" 2–6 seçilirse tahtada odalar yan yana açılır. Her odaya en fazla 4 grup (her grubu bir öğrenci) katılır; boş yerlerde bilgisayar oynar. "Oyunları başlat" bütün odaları birlikte başlatır. Her soru bütün odalarda aynı anda sorulur: bir oda soru istediğinde öbürlerini bekler; 15 saniyeden uzun beklenirse "Bekleyen odalara soruyu şimdi gönder" düğmesi çıkar. Odalar sessizdir, "Tamam" ve "Haritada gör" birkaç saniye sonra kendiliğinden geçer. "Büyüt" bir odayı tahtada büyütür.
+
+## Oyun sunucusunu internete koymak (bir kez)
 
 Sunucu Render'ın ücretsiz planında çalışır.
 
