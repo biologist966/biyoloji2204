@@ -1,0 +1,726 @@
+{
+ "tarih": "2026-12-23",
+ "model": "gemini-3.6-flash, gemini-3.5-flash, gemini-3.8-flash",
+ "sorular": [
+  {
+   "id": "g20261223-9-1",
+   "sinif": 9,
+   "zorluk": "kolay",
+   "bolge": "besin",
+   "konu": "Biyolojinin önemi ve dönüm noktaları",
+   "soru": "Bitkilerin ışık enerjisini kullanarak besin üretmesi sürecine ne denir?",
+   "secenekler": [
+    "Fotosentez",
+    "Kemosentez",
+    "Hücresel solunum",
+    "Fermantasyon"
+   ],
+   "dogru": 0,
+   "aciklama": "Fotosentez, ışık enerjisi kullanılarak organik besin sentezlenmesi sürecidir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-2",
+   "sinif": 9,
+   "zorluk": "kolay",
+   "bolge": "hucre",
+   "konu": "Biyolojinin önemi ve dönüm noktaları",
+   "soru": "Canlıların genetik bilgisini taşıyan temel molekül hangisidir?",
+   "secenekler": [
+    "DNA",
+    "ATP",
+    "Glikoz",
+    "Kolesterol"
+   ],
+   "dogru": 0,
+   "aciklama": "Deoksiribonükleik asit (DNA), canlıların kalıtsal bilgilerini depolayan ana moleküldür.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-3",
+   "sinif": 9,
+   "zorluk": "kolay",
+   "bolge": "hucre",
+   "konu": "Bilimsel araştırma",
+   "soru": "Bilimsel bir problemin çözümüne yönelik yapılan geçici çözüme ne denir?",
+   "secenekler": [
+    "Hipotez",
+    "Teori",
+    "Kanun",
+    "Gözlem"
+   ],
+   "dogru": 0,
+   "aciklama": "Hipotez, bilimsel bir probleme önerilen sınanabilir ve geçici çözüm teklifidir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-4",
+   "sinif": 9,
+   "zorluk": "kolay",
+   "bolge": "hucre",
+   "konu": "Bilimsel araştırma",
+   "soru": "Duyu organlarıyla yapılan ve kişiden kişiye değişebilen gözleme ne denir?",
+   "secenekler": [
+    "Nitel gözlem",
+    "Nicel gözlem",
+    "Ölçüm",
+    "Deney"
+   ],
+   "dogru": 0,
+   "aciklama": "Sadece duyu organlarına dayanan ve kesin ölçüm içermeyen gözlemler nitel gözlemdir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-5",
+   "sinif": 9,
+   "zorluk": "kolay",
+   "bolge": "hucre",
+   "konu": "Canlıların ortak özellikleri",
+   "soru": "Canlıların iç ortamlarını kararlı ve dengede tutma eğilimine ne denir?",
+   "secenekler": [
+    "Homeostazi",
+    "Adaptasyon",
+    "Metabolizma",
+    "Mutasyon"
+   ],
+   "dogru": 0,
+   "aciklama": "Homeostazi, dış çevredeki değişimlere rağmen vücut iç dengesinin korunmasıdır.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-6",
+   "sinif": 9,
+   "zorluk": "kolay",
+   "bolge": "besin",
+   "konu": "Canlıların ortak özellikleri",
+   "soru": "Hücrede gerçekleşen yapım ve yıkım tepkimelerinin tamamına ne denir?",
+   "secenekler": [
+    "Metabolizma",
+    "Katabolizma",
+    "Anabolizma",
+    "Hidroliz"
+   ],
+   "dogru": 0,
+   "aciklama": "Metabolizma, anabolizma (yapım) ve katabolizma (yıkım) süreçlerinin toplamıdır.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-7",
+   "sinif": 9,
+   "zorluk": "kolay",
+   "bolge": "cevre",
+   "konu": "Sınıflandırma ve tür kavramı",
+   "soru": "Canlıların akrabalık derecelerine göre yapılan doğal sınıflandırmaya ne denir?",
+   "secenekler": [
+    "Filogenetik sınıflandırma",
+    "Ampirik sınıflandırma",
+    "Yapay sınıflandırma",
+    "Sayısal sınıflandırma"
+   ],
+   "dogru": 0,
+   "aciklama": "Filogenetik sınıflandırma, köken benzerliklerine ve genetik yakınlıklara dayanır.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-8",
+   "sinif": 9,
+   "zorluk": "orta",
+   "bolge": "cevre",
+   "konu": "Biyolojinin önemi ve dönüm noktaları",
+   "soru": "Canlıların kalıtsal materyalinde meydana gelen kalıcı değişikliklere ne denir?",
+   "secenekler": [
+    "Mutasyon",
+    "Modifikasyon",
+    "Adaptasyon",
+    "Rejenerasyon"
+   ],
+   "dogru": 0,
+   "aciklama": "DNA dizilimindeki kalıcı değişimlere mutasyon denir. Çevre etkisiyle gen işleyişinde oluşan geçici değişim ise modifikasyondur.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-9",
+   "sinif": 9,
+   "zorluk": "orta",
+   "bolge": "cevre",
+   "konu": "Biyolojinin önemi ve dönüm noktaları",
+   "soru": "Canlı türlerinin ve genlerinin çeşitliliğini ifade eden kavram hangisidir?",
+   "secenekler": [
+    "Biyoçeşitlilik",
+    "Biyomütasyon",
+    "Biyotop",
+    "Biyom"
+   ],
+   "dogru": 0,
+   "aciklama": "Bir bölgedeki gen, tür ve ekosistem zenginliğinin tamamı biyoçeşitlilik olarak adlandırılır.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-10",
+   "sinif": 9,
+   "zorluk": "orta",
+   "bolge": "hucre",
+   "konu": "Bilimsel araştırma",
+   "soru": "Duyu organları ve ölçü aletleri birlikte kullanılarak yapılan gözlem türü hangisidir?",
+   "secenekler": [
+    "Nicel gözlem",
+    "Nitel gözlem",
+    "Subjektif gözlem",
+    "Tahmini gözlem"
+   ],
+   "dogru": 0,
+   "aciklama": "Ölçü aletleri kullanılarak sayısal verilerle ifade edilen gözlemlere nicel gözlem denir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-11",
+   "sinif": 9,
+   "zorluk": "orta",
+   "bolge": "hucre",
+   "konu": "Bilimsel araştırma",
+   "soru": "Kontrollü deneyde sabit tutulan ve etkisi incelenmeyen değişkene ne denir?",
+   "secenekler": [
+    "Kontrol edilen değişken",
+    "Bağımsız değişken",
+    "Bağımlı değişken",
+    "Rastgele değişken"
+   ],
+   "dogru": 0,
+   "aciklama": "Deney süresince miktarı sabit tutulan faktörler kontrol edilen değişkendir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-12",
+   "sinif": 9,
+   "zorluk": "orta",
+   "bolge": "cevre",
+   "konu": "Bilimsel araştırma",
+   "soru": "Bilimsel etik kurallarına göre başkasının çalışmasını atıf yapmadan kullanmaya ne denir?",
+   "secenekler": [
+    "İntihal",
+    "Uydurma",
+    "Çarpıtma",
+    "Fabrikasyon"
+   ],
+   "dogru": 0,
+   "aciklama": "Başkalarına ait fikir veya verileri kaynak göstermeden kullanmak intihal ihlalidir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-13",
+   "sinif": 9,
+   "zorluk": "orta",
+   "bolge": "besin",
+   "konu": "Canlıların ortak özellikleri",
+   "soru": "Küçük moleküllerden karmaşık moleküllerin sentezlendiği yapım tepkimelerine ne denir?",
+   "secenekler": [
+    "Anabolizma",
+    "Katabolizma",
+    "Solunum",
+    "Sindirim"
+   ],
+   "dogru": 0,
+   "aciklama": "Anabolizma veya özümleme, küçük bileşenlerden büyük moleküllerin sentezlenmesidir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-14",
+   "sinif": 9,
+   "zorluk": "orta",
+   "bolge": "besin",
+   "konu": "Canlıların ortak özellikleri",
+   "soru": "Büyük moleküllerin su kullanılarak daha küçük parçalara bölünmesine ne denir?",
+   "secenekler": [
+    "Hidroliz",
+    "Dehidrasyon",
+    "Fosforilasyon",
+    "Karboksilasyon"
+   ],
+   "dogru": 0,
+   "aciklama": "Hidroliz, polimerlerin su harcanarak monomerlerine ayrıştırılması tepkimesidir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-15",
+   "sinif": 9,
+   "zorluk": "zor",
+   "bolge": "cevre",
+   "konu": "Biyolojinin önemi ve dönüm noktaları",
+   "soru": "Birleşmiş Milletler tarafından 2010 yılı ne yılı ilan edilmiştir?",
+   "secenekler": [
+    "Uluslararası Biyoçeşitlilik Yılı",
+    "Uluslararası Hücre Yılı",
+    "Uluslararası Çevre Yılı",
+    "Uluslararası Genetik Yılı"
+   ],
+   "dogru": 0,
+   "aciklama": "Biyolojik çeşitliliğin korunmasına dikkat çekmek amacıyla 2010 yılı Uluslararası Biyoçeşitlilik Yılı ilan edilmiştir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-16",
+   "sinif": 9,
+   "zorluk": "zor",
+   "bolge": "hucre",
+   "konu": "Biyolojinin önemi ve dönüm noktaları",
+   "soru": "İnsan Genom Projesi ile hangi biyomolekülün dizilimi haritalandırılmıştır?",
+   "secenekler": [
+    "DNA",
+    "Protein",
+    "RNA",
+    "Glikojen"
+   ],
+   "dogru": 0,
+   "aciklama": "İnsan Genom Projesi, insan DNA'sındaki nükleotit dizilimini belirlemek amacıyla yürütülmüştür.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-17",
+   "sinif": 9,
+   "zorluk": "zor",
+   "bolge": "hucre",
+   "konu": "Bilimsel araştırma",
+   "soru": "Kontrollü deneyde bağımsız değişkene bağlı olarak değişen sonuca ne denir?",
+   "secenekler": [
+    "Bağımlı değişken",
+    "Bağımsız değişken",
+    "Sabit değişken",
+    "Hipotez"
+   ],
+   "dogru": 0,
+   "aciklama": "Bağımlı değişken, araştırmacının değiştirdiği bağımsız değişkene göre şekillenen ölçüm sonucudur.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-18",
+   "sinif": 9,
+   "zorluk": "zor",
+   "bolge": "besin",
+   "konu": "Canlıların ortak özellikleri",
+   "soru": "Monomer birleşimi sırasında su açığa çıkaran sentez tepkimelerine ne denir?",
+   "secenekler": [
+    "Dehidrasyon",
+    "Hidroliz",
+    "Solunum",
+    "Glikoliz"
+   ],
+   "dogru": 0,
+   "aciklama": "Dehidrasyon sentezinde küçük moleküller birleşirken bağ sayısı kadar su açığa çıkar.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-19",
+   "sinif": 9,
+   "zorluk": "zor",
+   "bolge": "besin",
+   "konu": "Canlıların ortak özellikleri",
+   "soru": "Canlıların hücresel enerji üretmek için organik besinleri yıkması sürecine ne denir?",
+   "secenekler": [
+    "Hücresel solunum",
+    "Fotosentez",
+    "Kemosentez",
+    "Dehidrasyon"
+   ],
+   "dogru": 0,
+   "aciklama": "Hücresel solunum, glikoz gibi besinlerden ATP enerjisi elde edilmesidir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-9-20",
+   "sinif": 9,
+   "zorluk": "orta",
+   "bolge": "cevre",
+   "konu": "Canlıların ortak özellikleri",
+   "soru": "Canlının bulunduğu çevrede yaşama ve üreme şansını artıran uyumlara ne denir?",
+   "secenekler": [
+    "Adaptasyon",
+    "Modifikasyon",
+    "Mutasyon",
+    "Varyasyon"
+   ],
+   "dogru": 0,
+   "aciklama": "Adaptasyonlar kalıtsal olup canlının ortama uyum sağlamasını ve soyunu sürdürmesini sağlar.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-1",
+   "sinif": 11,
+   "zorluk": "kolay",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Deride sıcaklık değişimlerini algılayan reseptör çeşidi hangisidir?",
+   "secenekler": [
+    "Termoreseptör",
+    "Fotoreseptör",
+    "Kemoreseptör",
+    "Nosiseptör"
+   ],
+   "dogru": 0,
+   "aciklama": "Termoreseptörler sıcaklık değişimlerini algılayan duyusal reseptörlerdir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-2",
+   "sinif": 11,
+   "zorluk": "kolay",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Koku ve tat reseptörlerinin ortak olarak bağlı olduğu reseptör grubu hangisidir?",
+   "secenekler": [
+    "Kemoreseptör",
+    "Mekanoreseptör",
+    "Termoreseptör",
+    "Fotoreseptör"
+   ],
+   "dogru": 0,
+   "aciklama": "Hem koku hem de tat reseptörleri kimyasal maddelerle uyarıldığı için kemoreseptör sınıfındadır.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-3",
+   "sinif": 11,
+   "zorluk": "kolay",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Deride basınç duyusunu algılayan derin yerleşimli mekanoreseptör hangisidir?",
+   "secenekler": [
+    "Pacini cisimciği",
+    "Meissner cisimciği",
+    "Krause cisimciği",
+    "Merkel diski"
+   ],
+   "dogru": 0,
+   "aciklama": "Pacini cisimciği derinin alt tabakalarında bulunan ve basınç değişikliklerine duyarlı reseptördür.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-4",
+   "sinif": 11,
+   "zorluk": "kolay",
+   "bolge": "agiz",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Dilde tat tomurcuklarının yer aldığı yapılara ne ad verilir?",
+   "secenekler": [
+    "Papilla",
+    "Korti organı",
+    "Otolit",
+    "Sarı bölge"
+   ],
+   "dogru": 0,
+   "aciklama": "Tat tomurcukları dil üzerindeki papilla adı verilen çıkıntıların içerisinde yer alır.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-5",
+   "sinif": 11,
+   "zorluk": "kolay",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Uzaktaki veya yakındaki cisimlere bakılırken merceğin kalınlığının değişmesine ne denir?",
+   "secenekler": [
+    "Göz uyumu",
+    "Presbitlik",
+    "Astigmatizma",
+    "Karanlığa uyum"
+   ],
+   "dogru": 0,
+   "aciklama": "Görüntünün retinaya net düşmesi için merceğin kırıcılığının kirpiksi kaslarca ayarlanmasına göz uyumu denir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-6",
+   "sinif": 11,
+   "zorluk": "orta",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Burundaki kemoreseptörlerin uyarılması için koku moleküllerinin ne içinde çözünmesi gerekir?",
+   "secenekler": [
+    "Mukus",
+    "Kan",
+    "Lenf",
+    "Gözyaşı"
+   ],
+   "dogru": 0,
+   "aciklama": "Koku reseptörlerinin uyarılabilmesi için gaz halindeki koku maddelerinin mukus içinde çözünmesi şarttır.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-7",
+   "sinif": 11,
+   "zorluk": "orta",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Gözde alaca karanlıkta ve siyah-beyaz görmeyi sağlayan fotoreseptörler hangileridir?",
+   "secenekler": [
+    "Çomak hücreleri",
+    "Koni hücreleri",
+    "Gangliyon hücreleri",
+    "Bipolar hücreler"
+   ],
+   "dogru": 0,
+   "aciklama": "Çomak (çubuk) hücreleri az ışıkta görmeyi ve şekil algısını sağlarken koni hücreleri renkli görmeyi sağlar.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-8",
+   "sinif": 11,
+   "zorluk": "orta",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "İç kulakta yarım daire kanallarının tabanındaki genişlemiş bölgelere ne ad verilir?",
+   "secenekler": [
+    "Ampulla",
+    "Utrikulus",
+    "Sakkulus",
+    "Otolit"
+   ],
+   "dogru": 0,
+   "aciklama": "Dönme hareketlerini algılayan yarım daire kanallarının dip kısmındaki torbası yapıya ampulla adı verilir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-9",
+   "sinif": 11,
+   "zorluk": "orta",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Gözün ağ tabakasında koni hücrelerinin en yoğun bulunduğu alan hangisidir?",
+   "secenekler": [
+    "Sarı benek",
+    "Kör nokta",
+    "Camsı cisim",
+    "Saydam tabaka"
+   ],
+   "dogru": 0,
+   "aciklama": "Net ve renkli görmeyi sağlayan koni reseptörleri retinadaki sarı benek bölgesinde toplanmıştır.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-10",
+   "sinif": 11,
+   "zorluk": "orta",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Deride soğuk duyusunu algılayan reseptör yapısı hangisidir?",
+   "secenekler": [
+    "Krause cisimciği",
+    "Ruffini cisimciği",
+    "Pacini cisimciği",
+    "Merkel diski"
+   ],
+   "dogru": 0,
+   "aciklama": "Krause cisimciği soğuğu, Ruffini cisimciği ise sıcağı algılayan termoreseptör çeşitleridir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-11",
+   "sinif": 11,
+   "zorluk": "orta",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Kulakta ses dalgalarını sıvı dalgalarına dönüştüren oval pencere hangi kanala açılır?",
+   "secenekler": [
+    "Vestibüler kanal",
+    "Timpanik kanal",
+    "Kohlear kanal",
+    "Östaki borusu"
+   ],
+   "dogru": 0,
+   "aciklama": "Üzengi kemiğinden gelen titreşimler oval pencere aracılığıyla ilk olarak vestibüler kanala geçer.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-12",
+   "sinif": 11,
+   "zorluk": "orta",
+   "bolge": "kan",
+   "konu": "Farklı canlıların uyaranlara karşı tepkileri",
+   "soru": "Akyuvarların enfeksiyon bölgesindeki kimyasal maddelere doğru ilerlemesi ne tür bir tepkidir?",
+   "secenekler": [
+    "Kemotaksi",
+    "Kemotropizma",
+    "Kemonasti",
+    "Fototaksi"
+   ],
+   "dogru": 0,
+   "aciklama": "Hücrelerin kimyasal uyaran sinyallerine doğru aktif olarak yer değiştirmesi pozitif kemotaksidir.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-13",
+   "sinif": 11,
+   "zorluk": "zor",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "İç kulakta yerçekimine karşı vücut duruşunu algılayan otolit taşları nerede bulunur?",
+   "secenekler": [
+    "Kesecik ve tulumcuk",
+    "Yarım daire kanalları",
+    "Salyangoz ve kohlea",
+    "Kulak zarı ve örs"
+   ],
+   "dogru": 0,
+   "aciklama": "Statik dengeyi sağlayan kalsiyum karbonat yapılı otolit taşları kesecik (sakkulus) ve tulumcuk (utrikulus) içinde yer alır.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-14",
+   "sinif": 11,
+   "zorluk": "zor",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Gözde yakın cisimlere bakılırken kirpiksi kasların ve mercek bağlarının durumu nasıldır?",
+   "secenekler": [
+    "Kirpiksi kaslar kasılır, mercek bağları gevşer",
+    "Kirpiksi kaslar gevşer, mercek bağları kasılır",
+    "Kirpiksi kaslar ve mercek bağları kasılır",
+    "Kirpiksi kaslar ve mercek bağları gevşer"
+   ],
+   "dogru": 0,
+   "aciklama": "Yakına bakarken kirpiksi kaslar kasılarak mercek bağlarını gevşetir, göz merceği kalınlaşarak kırıcılığı artar.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-15",
+   "sinif": 11,
+   "zorluk": "zor",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Burundaki koku reseptör hücreleri hangi nöron tipine örnektir?",
+   "secenekler": [
+    "Bipolar nöron",
+    "Unipolar nöron",
+    "Multipolar nöron",
+    "Ara nöron"
+   ],
+   "dogru": 0,
+   "aciklama": "Koku reseptörleri tek bir gövdeden çıkan iki uzantıya sahip olan bipolar (iki kutuplu) nöronlardır.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-16",
+   "sinif": 11,
+   "zorluk": "zor",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Duyu reseptörlerinde uyarılma sonucu oluşan ilk yerel zar potansiyeli değişimine ne denir?",
+   "secenekler": [
+    "Reseptör potansiyeli",
+    "Aksiyon potansiyeli",
+    "Dinlenme potansiyeli",
+    "Hiperpolarizasyon"
+   ],
+   "dogru": 0,
+   "aciklama": "Reseptörlerin uyarılmasıyla oluşan dereceli lokal depolarizasyona reseptör potansiyeli denir; eşik değeri aşarsa aksiyon potansiyeli başlar.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-17",
+   "sinif": 11,
+   "zorluk": "zor",
+   "bolge": "hucre",
+   "konu": "Görme fizyolojisi",
+   "soru": "Çomak hücrelerinde karanlıkta görmeyi sağlayan pigmentin sentezinde hangi vitamin kullanılır?",
+   "secenekler": [
+    "A vitamini",
+    "D vitamini",
+    "C vitamini",
+    "B12 vitamini"
+   ],
+   "dogru": 0,
+   "aciklama": "Rodopsin pigmentinin yapısında A vitamini türevi olan retinal yer alır; eksikliğinde gece körlüğü ortaya çıkar.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-18",
+   "sinif": 11,
+   "zorluk": "orta",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Kulak zarına doğrudan temas eden ilk ses kemikçiği hangisidir?",
+   "secenekler": [
+    "Çekiç",
+    "Örs",
+    "Üzengi",
+    "Salyangoz"
+   ],
+   "dogru": 0,
+   "aciklama": "Orta kulaktaki üç küçük kemikçikten ilk olan çekiç doğrudan kulak zarına bağlıdır.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-19",
+   "sinif": 11,
+   "zorluk": "orta",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri",
+   "soru": "Vücut organlarının konumu ve kas gerilimini algılayan mekanoreseptörlere ne denir?",
+   "secenekler": [
+    "Proprioseptör",
+    "Fotoreseptör",
+    "Termoreseptör",
+    "Kemoreseptör"
+   ],
+   "dogru": 0,
+   "aciklama": "Proprioseptörler; kas, tendon ve eklemlerde bulunarak vücut pozisyonunun ve hareketinin algılanmasını sağlar.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  },
+  {
+   "id": "g20261223-11-20",
+   "sinif": 11,
+   "zorluk": "orta",
+   "bolge": "hucre",
+   "konu": "Duyu reseptörleri ve uyartıların alınması",
+   "soru": "Kulakta iç kulak sıvısının titreşimlerini soğurarak yankıyı önleyen yapı hangisidir?",
+   "secenekler": [
+    "Yuvarlak pencere",
+    "Oval pencere",
+    "Östaki borusu",
+    "Kulak zarı"
+   ],
+   "dogru": 0,
+   "aciklama": "Oval pencereden giren sıvı basınç dalgaları kohlea boyunca ilerler ve yuvarlak pencerede sönümlenerek yankıyı engeller.",
+   "kaynak": "Günün soruları (2026-12-23), yapay zekâ ile yazıldı ve kontrol edildi",
+   "gunluk": "2026-12-23"
+  }
+ ]
+}
