@@ -37,6 +37,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </head>
 <body>
 <button class="snd" id="snd" aria-pressed="true" aria-label="Müzik ve sesler"></button>
+<button class="snd anamenu" id="b-anamenu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="#4a2c1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ana menü</button>
 <button class="snd durakbtn hide" id="b-durak" aria-label="Oyunu duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="#4a2c1f" stroke-width="3.2" stroke-linecap="round"/></svg>Duraklat</button>
 <div class="app">
 
@@ -231,6 +232,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .top{display:flex;align-items:center;gap:8px;padding:8px 128px 8px 12px;background:var(--bg2);position:sticky;top:0;z-index:2;min-height:60px}
 .phase{font-size:21px;line-height:1.05;white-space:nowrap}
 .durakbtn{right:calc(max(10px,calc(50% - 230px)) + 92px);z-index:12}
+/* Oyun sırasında ana menüye dönme düğmesi (harita ve soru ekranında görünür, onay ister) */
+.anamenu{display:none;right:auto;left:max(10px,calc(50% - 230px));z-index:12}
+body.oyunda .anamenu{display:flex}
+body.oyunda #b-menu{display:none}
+body.oyunda #s-map .top{padding-left:132px}
+body.oyunda .sheet{padding-top:58px}
 body.durakvar .top{padding-right:236px}
 .durakekran{position:fixed;inset:0;z-index:20;background:#4a2c1fcc;display:grid;place-items:center;padding:20px;color:#fff;text-align:center}
 .durakekran div{background:var(--bg);color:var(--ink);border-radius:24px;padding:24px 22px;max-width:360px;display:grid;gap:12px;box-shadow:0 10px 30px #0005}
@@ -628,7 +635,7 @@ body.genis .snd{right:12px}
 .cb-bas button{flex:none;min-height:0;background:var(--bg2);border:0;border-radius:10px;padding:2px 10px;font:inherit;font-size:15px;cursor:pointer}
 .cb-cerceve{flex:1;min-height:0;position:relative;overflow:hidden}
 .cb-cerceve iframe{position:absolute;left:50%;top:0;width:420px;height:860px;border:0;transform-origin:top center}
-body.coklu-oda [data-geri],body.coklu-oda #b-baslat,body.coklu-oda #b-menu,body.coklu-oda #snd,body.coklu-oda #b-durak{display:none!important}
+body.coklu-oda [data-geri],body.coklu-oda #b-baslat,body.coklu-oda #b-menu,body.coklu-oda #snd,body.coklu-oda #b-durak,body.coklu-oda #b-anamenu{display:none!important}
 .coklu-bekle{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;background:#fffbf5;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px #0003;font-size:20px;text-align:center}
 </style>
 
@@ -971,13 +978,26 @@ function enYakinBos(p){
 }
 const kaynak = (p, id) => { const k = KOMSU[id].filter(x => S.sahip[x] === p); return k.length ? M[rnd(k)] : M[id]; };
 
-function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz','s-rapor','s-yanlis','s-osoru','s-gunluk','s-hesap','s-coklu','s-havuz']) $(id).classList.toggle('hide', id !== 's-'+ekran); document.body.classList.toggle('genis', ekran === 'coklu'); }
+function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz','s-rapor','s-yanlis','s-osoru','s-gunluk','s-hesap','s-coklu','s-havuz']) $(id).classList.toggle('hide', id !== 's-'+ekran); document.body.classList.toggle('genis', ekran === 'coklu'); document.body.classList.toggle('oyunda', ekran === 'map' || ekran === 'seri'); }
 $('crew').innerHTML = ROLLER.map(r => ICON[r.id]()).join('');
 $('b-menu').onclick = () => {
   $('banner').innerHTML = `<div><small>Menü</small><h2>Ne yapmak istersin?</h2><p>Ana menüye dönersen bu oyun biter.</p><button class="go" id="b-devam">Oyuna devam et</button><button id="b-cik" style="background:var(--bg2)">Ana menüye dön</button></div>`;
   $('banner').classList.remove('hide'); $('b-devam').focus({preventScroll:true});
   $('b-devam').onclick = () => $('banner').classList.add('hide');
   $('b-cik').onclick = () => { S = null; location.reload(); };
+};
+$('b-anamenu').onclick = () => {
+  const tel = Ag.mod === 'oyuncu', kurucu = Ag.mod === 'tahta';
+  const metin = tel ? 'Bu oyundan çıkarsın. Grubun oyunda bilgisayara kalır.' : kurucu ? 'Oyun bu odadaki herkes için biter; telefonlardaki oyuncular da oyundan çıkar.' : 'Bu oyun biter; kaldığın yerden devam edemezsin.';
+  $('banner').innerHTML = `<div><small>Ana menü</small><h2>Oyundan çıkılsın mı?</h2><p>${metin}</p><button class="go" id="b-devam">Oyuna devam et</button><button id="b-cik" style="background:var(--bg2)">Evet, ana menüye dön</button></div>`;
+  $('banner').classList.remove('hide'); $('b-devam').focus({preventScroll:true});
+  $('b-devam').onclick = () => $('banner').classList.add('hide');
+  $('b-cik').onclick = async () => {
+    if (tel) oturumSil();
+    // Kurucu çıkınca telefonlara oyunun bittiği bildirilir, telefonlar ana menüye döner
+    if (kurucu){ yayin({tip:'kapandi'}); const bas = Date.now(); while ((yayinGidiyor || yayinKuyruk.length) && Date.now() - bas < 2000) await new Promise(r => setTimeout(r, 50)); }
+    S = null; location.reload();
+  };
 };
 $('b-start').onclick = () => { Ses.baslat(); kurulumEkrani(); };
 $('b-kurallar').onclick = () => {
@@ -2445,6 +2465,7 @@ function oyuncuIsle(m){
     case 'kapat': if (!oSoru || m.sNo === undefined || oSoru.sNo === m.sNo) $('s-q').classList.add('hide'); break;
     case 'sec': { $('s-q').classList.add('hide'); $('banner').classList.add('hide'); let spor = false;
       bolgeSectir(m.secenekler, m.spor ? () => { spor = true; return m.spor; } : null).then(id => { tahtaya({tip:'secim', id, spor: spor && !m.secenekler.includes(id)}); durum(S.ben, 'Seçimin gönderildi', AD[id]); }); break; }
+    case 'kapandi': oturumSil(); S = null; $('s-q').classList.add('hide'); $('banner').innerHTML = `<div><small>Oyun</small><h2>Oyun bitirildi</h2><p>Odayı kuran kişi oyunu bitirdi.</p><button class="go" id="b-ok">Ana menüye dön</button></div>`; $('banner').classList.remove('hide'); $('b-ok').onclick = () => location.reload(); break;
     case 'son': oturumSil(); if (S){ Object.assign(S, m.S); $('s-q').classList.add('hide'); son(); $('b-again').textContent = 'Ana menü'; $('b-again').onclick = () => location.reload(); } break;
     case 'kapandi': oturumSil(); Ag.es?.close(); alertYok('Oda kapandı. Öğretmen ekranı kapatılmış olabilir.'); break;
   }
