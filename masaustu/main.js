@@ -1,4 +1,4 @@
-// Vücut Yarışı masaüstü uygulaması (Electron): Windows'ta .exe olarak çalışır.
+// Cebimdeki Biyoloji masaüstü uygulaması (Electron): Windows'ta .exe olarak çalışır.
 // Oyun kendi penceresinde açılır. Birlikte oyun için internetteki oyun sunucusuna bağlanır
 // (adres package.json > oyunSunucusu), böylece farklı Wi-Fi'lardaki gruplar aynı odada oynar.
 // Çalıştırmak: npm start    .exe üretmek: npm run exe
@@ -13,7 +13,7 @@ function ac() {
     height: 940,
     minWidth: 380,
     minHeight: 640,
-    title: 'Vücut Yarışı',
+    title: 'Cebimdeki Biyoloji',
     backgroundColor: '#fff4e6',
     autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }

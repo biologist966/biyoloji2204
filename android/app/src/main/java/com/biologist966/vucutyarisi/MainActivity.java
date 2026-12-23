@@ -8,7 +8,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 /**
- * Vücut Yarışı: oyun (assets/www/index.html) tam ekran bir WebView içinde açılır.
+ * Cebimdeki Biyoloji: oyun (assets/www/index.html) tam ekran bir WebView içinde açılır.
  * Oyun dosyası "npm run android" komutuyla bu klasöre kopyalanır.
  */
 public class MainActivity extends Activity {

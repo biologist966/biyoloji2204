@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vücut Yarışı</title>
+<title>Cebimdeki Biyoloji</title>
 <meta name="claude:search" content="Lise biyoloji bilgi yarışması oyununun onuncu demosu. Gruplar aynı Wi-Fi'daki farklı cihazlardan bir oda koduyla birlikte oynayabilir. Organları görünen anatomik bir insan vücudu haritasında Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları birer uçtan başlar; doğru cevap verdikçe renk dalgası ve uçan mikrop efektleriyle komşu organlara yerleşir, sonra yayılmaya çalışır. Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını ve soru süresini seçer. Krem tonlarında sıcak bir tema, el yazısı tarzı yazı tipi ve arka plan müziği vardır.">
 <!-- Yazı tipi (Patrick Hand, SIL Open Font License) dosyanın içinde: açılışta internetten bir şey beklenmez -->
 <style>@font-face{font-family:'Patrick Hand';src:url(data:font/woff;base64,__YAZITIPI__) format('woff');font-display:swap}</style>
@@ -35,29 +35,63 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="anasayfa">
 <button class="snd" id="snd" aria-pressed="true" aria-label="Müzik ve sesler"></button>
+<button class="snd hesapdug" id="b-hesap" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg>Hesabım</button>
 <button class="snd anamenu" id="b-anamenu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="#4a2c1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ana menü</button>
 <button class="snd durakbtn hide" id="b-durak" aria-label="Oyunu duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="#4a2c1f" stroke-width="3.2" stroke-linecap="round"/></svg>Duraklat</button>
 <div class="app">
 
 <style>
-.start{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px;gap:16px}
-.start h1{font-size:52px;color:var(--accent)}
-.start p{margin:0;max-width:32ch;color:var(--soft)}
-.crew{display:flex;gap:4px;justify-content:center}
-.crew svg{width:72px;height:72px;animation:bob 2.4s ease-in-out infinite}
-.crew svg:nth-child(2){animation-delay:.3s}.crew svg:nth-child(3){animation-delay:.6s}.crew svg:nth-child(4){animation-delay:.9s}
+/* Ana ekranda "Hesabım" sağ üstte, ses düğmesi sol üstte durur */
+.hesapdug{display:none;color:var(--ink)}
+.anasayfa .hesapdug{display:flex}
+.anasayfa .snd:not(.hesapdug),.anasayfa .sespanel{right:auto;left:max(10px,calc(50% - 230px))}
+.anasayfa{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='%23ffe9d2'%3E%3Cpath d='M30 40c14-18 46-14 52 6s-10 38-32 36-32-26-20-42z'/%3E%3Cpath d='M168 128c20-14 52-2 52 24s-28 40-50 30-22-40-2-54z'/%3E%3Ccircle cx='190' cy='40' r='13'/%3E%3Ccircle cx='70' cy='190' r='19'/%3E%3C/svg%3E")}
+.start{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 0 24px;gap:18px}
+.vitrin{position:relative;width:100%;overflow:hidden;color:#fff;background:#e85f2c;border-radius:0 0 34px 34px;box-shadow:0 5px 0 #c04a1c;padding:66px 16px 0;display:flex;flex-direction:column;align-items:center}
+.vitrin>*{position:relative}
+.vitrin .hucre{position:absolute;inset:0;width:100%;height:100%}
+.start h1{font-size:54px;color:#fff;text-shadow:0 3px 0 #a83c12}
+.vitrin p{margin:6px 0 0;max-width:30ch;font-size:19px;line-height:1.3;color:#fff;text-wrap:balance}
+.sahne{position:relative;width:100%;max-width:360px;height:236px;margin-top:10px}
+.sahne .govde{position:absolute;left:50%;top:0;width:250px;max-width:none;transform:translateX(-50%)}
+.crew svg{position:absolute;width:74px;height:74px;padding:9px;border-radius:50%;background:var(--bg);box-shadow:0 4px 0 #a83c12;animation:bob 2.4s ease-in-out infinite}
+.crew svg:nth-child(1){left:2%;top:14px}
+.crew svg:nth-child(2){right:2%;top:14px;animation-delay:.6s}
+.crew svg:nth-child(3){left:0;top:138px;animation-delay:.9s}
+.crew svg:nth-child(4){right:0;top:138px;animation-delay:.3s}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.secenekler{width:100%;max-width:440px;padding:0 20px;display:grid;gap:12px;justify-items:center}
 .steps{display:grid;gap:8px;text-align:left;font-size:18px;max-width:340px;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 2px 0 var(--line)}
 .tag{font-size:16px;color:var(--soft)}
-.agbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:400px}
+.agbtn{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+#agbtn{display:grid;gap:12px;width:100%}
 #agbtn.hide{display:none!important}
-.big.ana{min-height:76px;font-size:30px;width:100%;display:flex;flex-direction:column;justify-content:center;line-height:1.1}
-.big.ana small{font-size:17px;opacity:.95}
-.kucuk{display:flex;gap:18px;justify-content:center}
 .baglanti{background:none;box-shadow:none;color:var(--soft);font-size:19px;text-decoration:underline;text-underline-offset:3px;padding:4px 6px;min-height:0}
-.ogretmen{width:100%;max-width:400px;background:var(--bg2);border-radius:18px;padding:4px 12px}
+/* Oyun seçenekleri: her birinin kendi rengi ve simgesi var */
+.kip{--r:var(--accent);--z:#fff;width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--z);border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 var(--g);font-size:23px;line-height:1.1}
+.kip:active{transform:translateY(2px)}
+.kip>svg{flex:none;width:46px;height:46px;padding:10px;border-radius:14px;background:var(--r);color:#fff}
+.kip small{display:block;font-size:16px;line-height:1.2;color:var(--ink);opacity:.8;margin-top:3px}
+.kip.dik{flex-direction:column;align-items:flex-start}
+.kip.mavi{--r:#2f7de1;--z:#dfecfd;--g:#a1c5f3}.kip.yesil{--r:#2f8a3d;--z:#dff2df;--g:#a1cea6}.kip.sari{--r:#b07b00;--z:#ffeebb;--g:#e3c57a}
+.kip.bas{background:#c9471a;color:#fff;font-size:30px;min-height:88px;box-shadow:0 5px 0 #8f2f0d}
+.kip.bas>svg{width:58px;height:58px;padding:12px;background:#fff;color:#c9471a}
+.kip.bas small{color:#fff;opacity:1;font-size:17px}
+.kip.ince{background:var(--card);box-shadow:0 3px 0 var(--line);font-size:20px;padding:8px 12px}
+.kip.ince>svg{width:34px;height:34px;padding:6px;border-radius:50%;background:var(--bg2);color:var(--ink)}
+@media (min-width:900px){
+  .anasayfa .app{max-width:1000px}
+  .anasayfa .snd:not(.hesapdug),.anasayfa .sespanel{left:max(16px,calc(50% - 480px))}
+  .anasayfa .hesapdug{right:max(16px,calc(50% - 480px))}
+  .start:not(.hide){display:grid;grid-template-columns:1fr 1fr;align-items:center;align-content:center;gap:36px;padding:72px 20px 24px}
+  .vitrin{border-radius:34px;padding-top:34px}
+  .sahne{height:300px}
+  .sahne .govde{width:310px}
+  .secenekler{max-width:none;padding:0}
+}
+.ogretmen{width:100%;background:var(--bg2);border-radius:18px;padding:4px 12px}
 .ogretmen summary{cursor:pointer;font-size:20px;padding:8px 4px;list-style-position:inside}
 .ogr-ic{display:grid;gap:10px;padding:4px 0 12px}
 .ogr-ic .big{width:100%}
@@ -65,22 +99,22 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .big.ikinci small{display:block;font-size:14px;color:var(--soft)}
 </style>
 <section class="start" id="s-start">
-  <div class="crew" id="crew"></div>
-  <h1>Vücut Yarışı</h1>
-  <p>Gruplar aynı vücutta yarışıyor. Soruya en hızlı doğru cevabı veren kazanır.</p>
-  <div class="hide" id="agbtn" style="width:100%;max-width:400px;display:grid">
-    <button class="big ana" id="b-katil">Odaya katıl <small>Öğretmenin ya da arkadaşının verdiği kodla</small></button>
-    <button class="big ikinci" id="b-arkadas" style="margin-top:10px">Arkadaşla oyna <small>Oda kur, sen de oyna</small></button>
+  <div class="vitrin">
+    <svg class="hucre" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#f27a49"><path d="M-20 90c30-46 104-40 116 10s-26 84-74 78-70-46-42-88z"/><path d="M300 210c44-30 118-4 118 54s-62 90-112 66-50-88-6-120z"/><circle cx="330" cy="70" r="34"/><circle cx="60" cy="350" r="46"/></g><g fill="#d95322"><circle cx="38" cy="118" r="17"/><circle cx="352" cy="262" r="21"/><circle cx="334" cy="66" r="10"/><circle cx="66" cy="356" r="14"/></g></svg>
+    <h1>Cebimdeki Biyoloji</h1>
+    <p>Gruplar aynı vücutta yarışıyor. Soruya en hızlı doğru cevabı veren kazanır.</p>
+    <div class="sahne"><img class="govde" id="govde" alt=""><div class="crew" id="crew"></div></div>
+  </div>
+  <div class="secenekler">
+  <div class="hide" id="agbtn">
+    <button class="kip bas" id="b-katil"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 8h5M9.5 12h5M11 18h2"/></svg><span>Odaya katıl <small>Öğretmenin ya da arkadaşının verdiği kodla</small></span></button>
+    <button class="kip mavi" id="b-arkadas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3.5"/><path d="M2 20c.6-4 3-6 6.5-6s5.9 2 6.5 6M15.5 5.3a3.5 3.5 0 0 1 0 6.4M18 14.6c2.2.8 3.6 2.6 4 5.4"/></svg><span>Arkadaşla oyna <small>Oda kur, sen de oyna</small></span></button>
   </div>
   <div class="agbtn">
-    <button class="big ikinci" id="b-start">Tek cihazda oyna <small>Bilgisayara karşı</small></button>
-    <button class="big ikinci" id="b-seri">Seri modu <small>Tek kişi, bota karşı</small></button>
+    <button class="kip dik yesil" id="b-start"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M8.5 20.5h7M12 16.5v4"/></svg><span>Tek cihazda oyna <small>Bilgisayara karşı</small></span></button>
+    <button class="kip dik sari" id="b-seri"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><span>Seri modu <small>Tek kişi, bota karşı</small></span></button>
   </div>
-  <div class="kucuk">
-    <button type="button" class="baglanti" id="b-kurallar">Nasıl oynanır?</button>
-    <button type="button" class="baglanti" id="b-rekor">Rekorlar</button>
-    <button type="button" class="baglanti" id="b-hesap">Hesabım</button>
-  </div>
+  <button type="button" class="kip ince" id="b-kurallar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 9a3.5 3.5 0 1 1 5.2 3c-1.2.7-1.7 1.3-1.7 2.7M12 18.6v.1"/></svg>Nasıl oynanır?</button>
   <details class="ogretmen" id="ogretmen">
     <summary>Ek Ayarlar</summary>
     <div class="ogr-ic">
@@ -92,6 +126,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     </div>
   </details>
   <span class="tag">9, 10 ve 11. sınıf biyoloji · sürüm __SURUM__</span>
+  </div>
 </section>
 
 <style>
@@ -144,7 +179,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div class="grp"><h3>Mutasyonlar <small>her rolün gerçek biyolojiye dayanan özel gücü</small></h3><div class="seg" id="a-mutasyon"></div></div>
   </details>
   <div class="ozet" id="ozet"></div>
-  <div class="agbtn" style="max-width:none"><button class="geri" id="b-osoru2" type="button" style="justify-content:center">Soru ekle</button><button class="geri" id="b-havuz2" type="button" style="justify-content:center">Havuzdan soru çek</button><button class="geri" id="b-yz2" type="button" style="justify-content:center">Yapay zekâ ile soru</button></div>
+  <div class="agbtn" id="a-soruarac" style="max-width:none"><button class="geri" id="b-osoru2" type="button" style="justify-content:center">Soru ekle</button><button class="geri" id="b-havuz2" type="button" style="justify-content:center">Havuzdan soru çek</button><button class="geri" id="b-yz2" type="button" style="justify-content:center">Yapay zekâ ile soru</button></div>
   <button class="big" id="b-kur">Rolleri seç</button>
 </section>
 
@@ -411,12 +446,29 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
 .hesap input:focus{outline:none;border-color:var(--accent)}
 .hesap .not{font-size:15px;color:var(--soft);margin:0}
 .hesap .durum{font-size:17px;min-height:1.3em;margin:0}.hesap .durum.hata{color:#c2410c}.hesap .durum.ok{color:#2f7d4a}
+.hesap h3{font-size:27px;margin-top:10px}
+.hesap .kart.profil{grid-template-columns:64px minmax(0,1fr);align-items:center;background:#dfecfd;box-shadow:0 3px 0 #b7d2f6}
+.hesap .profil svg{width:64px;height:64px;padding:12px;border-radius:50%;background:#2f7de1;color:#fff}
+.hesap .profil b{display:block;font-weight:400;font-size:28px;line-height:1.1;overflow-wrap:anywhere}
+.hesap .oturum{display:grid;gap:10px;border-top:2px dashed var(--line);margin-top:14px;padding-top:8px}
+.hesap .sil{background:#fbe2df;color:#8f2a26;font-size:20px;padding:8px 14px}
 .hesap .kart{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 3px 0 var(--line);display:grid;gap:10px}
 </style>
 <section class="rekor hesap hide" id="s-hesap">
   <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
   <h2>Hesabım</h2>
   <div id="hs-ic" style="display:grid;gap:12px"></div>
+  <h3>Rekorlar</h3>
+  <p>Bu cihazda oynanan oyunların en iyileri.</p>
+  <div id="rekor-liste" style="display:grid;gap:10px"></div>
+  <button class="geri" id="b-rsifir" type="button" style="align-self:center;margin-top:6px">Rekorları sıfırla</button>
+  <div class="oturum hide" id="hs-alt">
+    <h3>Oturum</h3>
+    <button class="big ikinci" id="hs-cik" type="button">Çıkış yap</button>
+    <button class="sil" id="hs-sil" type="button">Hesabı sil</button>
+    <p class="not">Hesabını silersen kullanıcı adın ve şifren kalıcı olarak silinir. Bu cihazdaki rekorlar kalır.</p>
+    <p class="durum" id="hs-durum2" role="alert"></p>
+  </div>
 </section>
 <section class="rekor gunluk hide" id="s-gunluk">
   <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
@@ -519,9 +571,13 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
   <div class="hv-alt"><p class="durum" id="hv-durum" aria-live="polite"></p><button class="big" id="hv-ekle" type="button" disabled>Seçilenleri ekle</button></div>
 </section>
 <style>
-.seg.konu .tema{grid-column:1/-1;font-size:19px;text-align:left;padding:8px 12px}
+.seg.konu .temasat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:8px}
+.seg.konu .temaok{background:var(--bg2);display:grid;place-items:center}
+.temaok svg{width:26px;height:26px;transition:transform .2s}
+.temaok[aria-expanded=true] svg{transform:rotate(180deg)}
+.seg.konu .tema{font-size:19px;text-align:left;padding:8px 12px}
 .seg.konu .tema[aria-pressed=false]{background:var(--bg2)}
-.seg.konu .tema small{display:inline;margin-left:8px}
+.seg.konu .tema small{display:block}
 .osec-tema{font-size:19px;margin:8px 0 0;color:var(--accent)}
 .hv-tema{background:var(--card);border-radius:16px;box-shadow:0 2px 0 var(--line);padding:4px 10px 10px;margin-bottom:10px}
 .hv-tema>summary{font-size:22px;color:var(--accent);cursor:pointer;padding:6px 0}
@@ -559,14 +615,6 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
     <div id="os-liste" style="display:grid;gap:8px"></div>
   </div>
 </section>
-<section class="rekor hide" id="s-rekor">
-  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
-  <h2>Rekorlar</h2>
-  <p>Bu cihazda oynanan oyunların en iyileri.</p>
-  <div id="rekor-liste" style="display:grid;gap:10px"></div>
-  <button class="geri" id="b-rsifir" type="button" style="align-self:center;margin-top:6px">Rekorları sıfırla</button>
-</section>
-
 <div class="sheet hide" id="s-q"><div class="qbox" id="qbox"></div></div>
 
 <style>
@@ -635,7 +683,7 @@ body.genis .snd{right:12px}
 .cb-bas button{flex:none;min-height:0;background:var(--bg2);border:0;border-radius:10px;padding:2px 10px;font:inherit;font-size:15px;cursor:pointer}
 .cb-cerceve{flex:1;min-height:0;position:relative;overflow:hidden}
 .cb-cerceve iframe{position:absolute;left:50%;top:0;width:420px;height:860px;border:0;transform-origin:top center}
-body.coklu-oda [data-geri],body.coklu-oda #b-baslat,body.coklu-oda #b-menu,body.coklu-oda #snd,body.coklu-oda #b-durak,body.coklu-oda #b-anamenu{display:none!important}
+body.coklu-oda [data-geri],body.coklu-oda #b-baslat,body.coklu-oda #b-menu,body.coklu-oda #snd,body.coklu-oda #b-durak,body.coklu-oda #b-anamenu,body.coklu-oda #b-hesap{display:none!important}
 .coklu-bekle{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;background:#fffbf5;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px #0003;font-size:20px;text-align:center}
 </style>
 
@@ -911,6 +959,8 @@ const kaynakSorular = () => ogretmenOdasi() ? ogrSorulari() : SORULAR;
 const filtreUygun = q => A.sinif.includes(q.sinif) && konuUygun(q) && (A.zorluk === 'karisik' || q.zorluk === A.zorluk);
 const havuzAyar = () => { if (ogretmenOdasi()){ const k = osecimOku(); return ogrSorulari().filter(q => k.has(q.id)); } return SORULAR.filter(filtreUygun); };
 const konuListesi = () => { const say = {}; kaynakSorular().filter(q => A.sinif.includes(q.sinif)).forEach(q => say[q.konu] = (say[q.konu] || 0) + 1); return Object.entries(say).sort((a, b) => a[0].localeCompare(b[0], 'tr')); };
+const acikTema = new Set(); // konuları açık olan temalar (kurulum ekranı); başta hepsi kapalı
+const temaAnahtar = g => g.sinif + '|' + g.tema;
 function kurulumCiz(){
   for (const k of Object.keys(SECENEK)){
     $('a-'+k).innerHTML = SECENEK[k].map(([v, ad]) => {
@@ -926,11 +976,12 @@ function kurulumCiz(){
   A.konu = (A.konu || []).filter(k => tum.includes(k));
   const sayi = g => g.konular.reduce((t, [, l]) => t + l.length, 0);
   $('a-konu').innerHTML = `<button data-k="konu" data-v="" aria-pressed="${!A.konu.length}">Hepsi<small>${gruplar.reduce((t, g) => t + sayi(g), 0)} soru</small></button>`
-    + gruplar.map((g, i) => { const ks = g.konular.map(([k]) => k);
-      return `<button class="tema" data-k="tema" data-v="${i}" aria-pressed="${ks.every(k => A.konu.includes(k))}">${A.sinif.length > 1 ? `${g.sinif}. sınıf · ` : ''}${esc(g.tema)}<small>${sayi(g)} soru · ${ks.length} konu · hepsini seç</small></button>`
-        + g.konular.map(([k, l]) => `<button data-k="konu" data-v="${esc(k)}" aria-pressed="${A.konu.includes(k)}">${esc(k)}<small>${l.length} soru</small></button>`).join(''); }).join('');
+    + gruplar.map((g, i) => { const ks = g.konular.map(([k]) => k), acik = acikTema.has(temaAnahtar(g)), secili = ks.filter(k => A.konu.includes(k)).length;
+      return `<div class="temasat"><button class="tema" data-k="tema" data-v="${i}" aria-pressed="${ks.every(k => A.konu.includes(k))}">${A.sinif.length > 1 ? `${g.sinif}. sınıf · ` : ''}${esc(g.tema)}<small>${sayi(g)} soru · ${secili && secili < ks.length ? `${secili}/${ks.length} konu seçili` : `${ks.length} konu`} · ${secili === ks.length ? 'seçimi bırak' : 'hepsini seç'}</small></button><button class="temaok" data-k="temaac" data-v="${i}" aria-expanded="${acik}" aria-label="${esc(g.tema)}: konuları ${acik ? 'gizle' : 'göster'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#4a2c1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`
+        + (!acik ? '' : g.konular.map(([k, l]) => `<button data-k="konu" data-v="${esc(k)}" aria-pressed="${A.konu.includes(k)}">${esc(k)}<small>${l.length} soru</small></button>`).join('')); }).join('');
   const ogr = ogretmenOdasi();
   $('a-osecim-k').classList.toggle('hide', !ogr);
+  $('a-soruarac').classList.toggle('hide', !!Ag.arkadas); // arkadaşla oynarken soru ekleme araçları gösterilmez
   $('a-oda-k').classList.toggle('hide', !ogr || !!COKLU);
   if (ogr) osecimCiz();
   const n = havuzAyar().length, ihtiyac = 8 + A.grup * 10;
@@ -948,9 +999,14 @@ function osecimCiz(){
 $('a-osecim').addEventListener('change', e => { const c = e.target.closest('input[data-id]'); if (!c) return; const k = osecimOku(); c.checked ? k.add(c.dataset.id) : k.delete(c.dataset.id); osecimYaz(k); kurulumCiz(); });
 $('os-hepsi').onclick = () => { const k = osecimOku(); ogrSorulari().filter(filtreUygun).forEach(q => k.add(q.id)); osecimYaz(k); kurulumCiz(); };
 $('os-hicbiri').onclick = () => { const k = osecimOku(); ogrSorulari().filter(filtreUygun).forEach(q => k.delete(q.id)); osecimYaz(k); kurulumCiz(); };
-function kurulumEkrani(){ kurulumCiz(); goster('setup'); scrollTo(0,0); }
+function kurulumEkrani(){ acikTema.clear(); kurulumCiz(); goster('setup'); scrollTo(0,0); }
 $('s-setup').addEventListener('click', e => {
   const b = e.target.closest('.seg button'); if (!b) return;
+  if (b.dataset.k === 'temaac'){
+    const g = konuGruplari()[+b.dataset.v], a = g && temaAnahtar(g); if (!a) return;
+    acikTema.has(a) ? acikTema.delete(a) : acikTema.add(a);
+    kurulumCiz(); document.querySelector(`#a-konu .temaok[data-v="${b.dataset.v}"]`)?.focus({preventScroll:true}); return;
+  }
   const k = b.dataset.k, v = k === 'konu' || isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v;
   if (k === 'konu') A.konu = !v ? [] : A.konu.includes(v) ? A.konu.filter(x => x !== v) : [...A.konu, v];
   else if (k === 'tema'){ const ks = konuGruplari()[v]?.konular.map(([x]) => x) || []; A.konu = ks.every(x => A.konu.includes(x)) ? A.konu.filter(x => !ks.includes(x)) : [...new Set([...A.konu, ...ks])]; }
@@ -978,7 +1034,9 @@ function enYakinBos(p){
 }
 const kaynak = (p, id) => { const k = KOMSU[id].filter(x => S.sahip[x] === p); return k.length ? M[rnd(k)] : M[id]; };
 
-function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz','s-rapor','s-yanlis','s-osoru','s-gunluk','s-hesap','s-coklu','s-havuz']) $(id).classList.toggle('hide', id !== 's-'+ekran); document.body.classList.toggle('genis', ekran === 'coklu'); document.body.classList.toggle('oyunda', ekran === 'map' || ekran === 'seri'); }
+function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-yz','s-rapor','s-yanlis','s-osoru','s-gunluk','s-hesap','s-coklu','s-havuz']) $(id).classList.toggle('hide', id !== 's-'+ekran); document.body.classList.toggle('anasayfa', ekran === 'start'); document.body.classList.toggle('genis', ekran === 'coklu'); document.body.classList.toggle('oyunda', ekran === 'map' || ekran === 'seri'); }
+// Ana ekrandaki vücut çizimi resim olarak konur: haritadaki çizimle kimlikleri (id) çakışmaz
+$('govde').src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 8 260 330"><defs>${BEDEN.DEFS}</defs>${BEDEN.GOVDE_SVG}${BEDEN.ORGAN}</svg>`);
 $('crew').innerHTML = ROLLER.map(r => ICON[r.id]()).join('');
 $('b-menu').onclick = () => {
   $('banner').innerHTML = `<div><small>Menü</small><h2>Ne yapmak istersin?</h2><p>Ana menüye dönersen bu oyun biter.</p><button class="go" id="b-devam">Oyuna devam et</button><button id="b-cik" style="background:var(--bg2)">Ana menüye dön</button></div>`;
@@ -1880,7 +1938,7 @@ function lobiCiz(){
   ebeveyn({tip:'lobi', kod:Ag.kod, oyuncu:Object.keys(Ag.oyuncular).length, grup:A.grup});
   if (Ag.bulut){
     const web = Ag.api || location.origin;
-    $('l-adres').innerHTML = `${Ag.arkadas ? 'Arkadaşların' : 'Gruplar'} Vücut Yarışı uygulamasında “Odaya katıl”a basıp bu kodu girsin.<small style="color:var(--soft)">Uygulaması olmayan tarayıcıdan açabilir: ${esc(web)}</small>`;
+    $('l-adres').innerHTML = `${Ag.arkadas ? 'Arkadaşların' : 'Gruplar'} Cebimdeki Biyoloji uygulamasında “Odaya katıl”a basıp bu kodu girsin.<small style="color:var(--soft)">Uygulaması olmayan tarayıcıdan açabilir: ${esc(web)}</small>`;
   } else {
     const ana = Ag.adresler.find(a => /\/\/(192\.168|10\.|172\.)/.test(a)) || Ag.adresler[0] || location.origin;
     $('l-adres').innerHTML = `Telefonda açılacak adres:<b>${esc(ana)}</b>${Ag.adresler.length > 1 ? `<small style="color:var(--soft)">Diğer: ${Ag.adresler.filter(a => a !== ana).map(esc).join(', ')}</small>` : ''}`;
@@ -2190,7 +2248,7 @@ $('yz-unut').onclick = () => { try { localStorage.removeItem('vs-gemini'); } cat
 function yzTalimat(sinif, zorluk){
   const ornek = shuffle(HAZIR.filter(q => q.sinif === sinif).concat(HAZIR.filter(q => q.sinif !== sinif))).slice(0, 5)
     .map(q => `- Soru: ${q.soru} | Doğru: ${q.secenekler[0]} | Yanlışlar: ${q.secenekler.slice(1).join(', ')} | Açıklama: ${q.aciklama}`).join('\n');
-  return `Sen Türkiye'de lise biyoloji öğretmenisin. "Vücut Yarışı" adlı hızlı bir sınıf bilgi yarışması oyunu için soru yazıyorsun. Öğrenciler soruyu birkaç saniyede okuyup en hızlı doğru cevabı vermeye çalışır.
+  return `Sen Türkiye'de lise biyoloji öğretmenisin. "Cebimdeki Biyoloji" adlı hızlı bir sınıf bilgi yarışması oyunu için soru yazıyorsun. Öğrenciler soruyu birkaç saniyede okuyup en hızlı doğru cevabı vermeye çalışır.
 
 Kurallar:
 - MEB ortaöğretim biyoloji dersi öğretim programına ve ${sinif}. sınıf ders kitabının kapsamına uy. Programın dışına çıkma.
@@ -2341,7 +2399,7 @@ function hvCiz(){
   const ek = hvEklendi();
   const liste = hvHavuz().filter(q => q.sinif === hvAyar.sinif && (hvAyar.zorluk === 'karisik' || q.zorluk === hvAyar.zorluk));
   const kaynak = q => q.kaynak || 'Ders kitabı';
-  $('hv-liste').innerHTML = !liste.length ? '<p>Bu seçime uyan soru yok.</p>' : temaGrupla(liste).map((g, i) => `<details class="hv-tema" ${i === 0 ? 'open' : ''}><summary>${esc(g.tema)} <small style="color:var(--soft);font-size:15px">${g.konular.reduce((t, [, l]) => t + l.length, 0)} soru</small></summary><button type="button" class="hv-temasec" data-tema="${esc(g.tema)}">${(() => { const l = g.konular.flatMap(([, x]) => x).filter(q => !ek.has(q.soru.toLocaleLowerCase('tr'))); return l.length && l.every(q => hvSecim.has(q.id)) ? 'Bu temanın seçimini bırak' : 'Bu temanın hepsini seç'; })()}</button>`
+  $('hv-liste').innerHTML = !liste.length ? '<p>Bu seçime uyan soru yok.</p>' : temaGrupla(liste).map(g => `<details class="hv-tema"><summary>${esc(g.tema)} <small style="color:var(--soft);font-size:15px">${g.konular.reduce((t, [, l]) => t + l.length, 0)} soru</small></summary><button type="button" class="hv-temasec" data-tema="${esc(g.tema)}">${(() => { const l = g.konular.flatMap(([, x]) => x).filter(q => !ek.has(q.soru.toLocaleLowerCase('tr'))); return l.length && l.every(q => hvSecim.has(q.id)) ? 'Bu temanın seçimini bırak' : 'Bu temanın hepsini seç'; })()}</button>`
     + g.konular.map(([konu, l]) => { const secilebilir = l.filter(q => !ek.has(q.soru.toLocaleLowerCase('tr')));
       return `<label class="hv-konu"><input type="checkbox" data-konu="${esc(konu)}" ${secilebilir.length && secilebilir.every(q => hvSecim.has(q.id)) ? 'checked' : ''} ${secilebilir.length ? '' : 'disabled'}><b>${esc(konu)}</b><small>${l.length} soru</small></label><div class="hv-q">`
         + l.map(q => { const var_ = ek.has(q.soru.toLocaleLowerCase('tr'));
@@ -2467,7 +2525,7 @@ function raporEkrani(){
 }
 $('b-rkopya').onclick = async () => {
   const r = raporVeri(), y = x => '%' + Math.round(x * 100);
-  const metin = [`Vücut Yarışı · Öğretmen raporu · ${bugun()}`, `${r.soruSay} soru soruldu.`, '',
+  const metin = [`Cebimdeki Biyoloji · Öğretmen raporu · ${bugun()}`, `${r.soruSay} soru soruldu.`, '',
     'GRUPLAR', ...r.gruplar.map(g => `- ${grupAdi(g.p)}: ${g.dogru}/${g.top} doğru (${y(g.dogru / g.top)})${g.sure !== null ? `, ortalama ${g.sure.toFixed(1)} sn` : ''}`), '',
     'KONULAR (doğru oranı)', ...r.konuSira.map(x => `- ${x.ad}: ${x.dogru}/${x.top} (${y(x.oran)})`), '',
     'EN ÇOK YANLIŞ YAPILAN SORULAR', ...r.sorular.map(x => `- ${x.soru} → Doğru: ${x.dogru} (${x.yanlis}/${x.top} yanlış)`)].join('\n');
@@ -2480,7 +2538,7 @@ $('b-rkopya').onclick = async () => {
 const rekorOku = () => { try { return JSON.parse(localStorage.getItem('vs-rekor')) || {}; } catch { return {}; } };
 const rekorYaz = r => { try { localStorage.setItem('vs-rekor', JSON.stringify(r)); } catch {} };
 const bugun = () => new Date().toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'});
-function rekorEkrani(){
+function rekorCiz(){
   const r = rekorOku(), o = r.oyun || {}, sr = r.seri || {};
   const kart = (ikon, baslik, alt, n) => `<div class="rkart">${ikon}<div><b>${baslik}</b><small>${alt}</small></div><span class="n">${n}</span></div>`;
   const yok = '<small style="color:var(--soft)">henüz yok</small>';
@@ -2492,12 +2550,10 @@ function rekorEkrani(){
     kart(ICON.mantar(), 'Bir seride en çok doğru', sr.dogru ? `Seri modu · ${sr.dogru.tarih}` : 'Seri modu', sr.dogru ? sr.dogru.n : yok)
   ].join('');
   $('b-rsifir').textContent = 'Rekorları sıfırla'; $('b-rsifir').dataset.onay = '';
-  goster('rekor'); scrollTo(0,0);
 }
-$('b-rekor').onclick = () => { Ses.baslat(); rekorEkrani(); };
 $('b-rsifir').onclick = () => {
   if (!$('b-rsifir').dataset.onay){ $('b-rsifir').dataset.onay = '1'; $('b-rsifir').textContent = 'Emin misin? Silmek için tekrar bas'; return; }
-  rekorYaz({}); rekorEkrani();
+  rekorYaz({}); rekorCiz();
 };
 function oyunRekoru(kazandi){
   const r = rekorOku(); r.oyun = r.oyun || {}; const o = r.oyun, p = puan(S.ben);
@@ -2611,18 +2667,23 @@ let hsSekme = 'giris';
 function hesapEkrani(){
   goster('hesap'); scrollTo(0,0);
   const h = hesapOku();
+  rekorCiz();
+  $('hs-alt').classList.toggle('hide', !h?.kullanici);
   if (h?.kullanici){
-    $('hs-ic').innerHTML = `<div class="kart"><p style="margin:0">Giriş yaptın.</p><p style="margin:0;font-size:24px">Kullanıcı adın: <b style="font-weight:400;color:var(--accent)">${esc(h.kullanici)}</b></p>
-      <p class="not">Kullanıcı adını yalnızca sen görürsün; oyunda ve odalarda başkalarına gösterilmez. Hesabına bağlı özellikler (mutasyon kazanma, sıralama) ileride eklenecek.</p>
-      <button class="big ikinci" id="hs-cik" type="button">Çıkış yap</button></div>
-      <div class="kart"><p class="not">Hesabını silersen kullanıcı adın ve şifren kalıcı olarak silinir.</p><button id="hs-sil" type="button" style="background:var(--bg2)">Hesabımı sil</button><p class="durum" id="hs-durum"></p></div>`;
+    $('hs-ic').innerHTML = `<div class="kart profil"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg><div><small>Kullanıcı adın</small><b>${esc(h.kullanici)}</b></div></div>
+      <p class="not">Kullanıcı adını yalnızca sen görürsün; oyunda ve odalarda başkalarına gösterilmez.</p>`;
+    const b = $('hs-sil'), d = $('hs-durum2');
+    b.disabled = false; b.dataset.onay = ''; b.textContent = 'Hesabı sil'; d.textContent = '';
+    $('hs-cik').disabled = false;
     $('hs-cik').onclick = () => { hesapYaz(null); hsSekme = 'giris'; hesapEkrani(); };
-    $('hs-sil').onclick = async () => {
-      const b = $('hs-sil');
+    b.onclick = async () => {
       if (!b.dataset.onay){ b.dataset.onay = '1'; b.textContent = 'Emin misin? Kalıcı olarak silmek için tekrar bas'; return; }
-      b.disabled = true; $('hs-durum').className = 'durum ok'; $('hs-durum').textContent = 'Siliniyor…';
-      try { const o = await hesapOturum(); await hesapIstek('/api/hesap/sil', {access_token:o.access_token}); hesapYaz(null); hsSekme = 'giris'; hesapEkrani(); }
-      catch (e) { b.disabled = false; $('hs-durum').className = 'durum hata'; $('hs-durum').textContent = e.message; }
+      b.disabled = $('hs-cik').disabled = true; d.className = 'durum ok'; d.textContent = 'Siliniyor…';
+      try {
+        const o = await hesapOturum(); await hesapIstek('/api/hesap/sil', {access_token:o.access_token});
+        hesapYaz(null); hsSekme = 'giris';
+        if (!$('s-hesap').classList.contains('hide')){ hesapEkrani(); $('hs-durum').className = 'durum ok'; $('hs-durum').textContent = 'Hesabın silindi.'; }
+      } catch (e) { b.disabled = $('hs-cik').disabled = false; d.className = 'durum hata'; d.textContent = e.message; }
     };
     return;
   }

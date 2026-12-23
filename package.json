@@ -2,7 +2,7 @@
   "name": "vucut-yarisi",
   "version": "0.23.0",
   "private": true,
-  "description": "Vücut Yarışı: lise biyoloji bilgi yarışması oyunu (bilgisayar, telefon ve tarayıcı)",
+  "description": "Cebimdeki Biyoloji: lise biyoloji bilgi yarışması oyunu (bilgisayar, telefon ve tarayıcı)",
   "oyunSunucusu": "https://biyoloji2204.onrender.com",
   "main": "masaustu/main.js",
   "author": "biologist966",
@@ -20,7 +20,7 @@
   },
   "build": {
     "appId": "com.biologist966.vucutyarisi",
-    "productName": "Vücut Yarışı",
+    "productName": "Cebimdeki Biyoloji",
     "directories": {
       "output": "dist"
     },

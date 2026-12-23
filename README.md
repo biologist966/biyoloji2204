@@ -1,4 +1,4 @@
-# Vücut Yarışı
+# Cebimdeki Biyoloji
 
 Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması oyunu. Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları anatomik bir insan vücudu haritasında yarışır: doğru ve en hızlı cevap veren organlara yerleşir, sonra komşu organlara yayılır.
 
@@ -9,7 +9,7 @@ Lise biyoloji müfredatına dayanan, Bil ve Fethet tarzı bir bilgi yarışması
 Gruplar farklı Wi-Fi'larda, hatta farklı şehirlerde olabilir. Hepsi internetteki oyun sunucusuna bağlanır.
 
 1. Tahta (öğretmen): bilgisayar uygulamasında (`.exe`) **Oda kur**'a basar, ayarları seçer, **Oda aç** der. Ekranda 4 haneli bir oda kodu çıkar.
-2. Gruplar: telefondaki Vücut Yarışı uygulamasında **Odaya katıl**'a basar, kodu ve grup adını yazar, rolünü seçer. Uygulaması olmayan, sunucu adresini tarayıcıda açarak da katılabilir.
+2. Gruplar: telefondaki Cebimdeki Biyoloji uygulamasında **Odaya katıl**'a basar, kodu ve grup adını yazar, rolünü seçer. Uygulaması olmayan, sunucu adresini tarayıcıda açarak da katılabilir.
 3. Tahta **Oyunu başlat** der. Katılmayan rolleri bilgisayar oynar.
 
 Sunucu uzun süre kullanılmadıysa uykudadır; ilk bağlantı 1 dakika kadar sürebilir.
@@ -75,12 +75,12 @@ Her karşılaşmada sana ve bota aynı 3 soru gelir. Kazandıkça serin artar ve
 
 ## Öğrenci hesapları
 
-Ana ekranda **Hesabım**: öğrenci kullanıcı adı ve şifreyle hesap açar ya da giriş yapar. E-posta gerekmez.
+Ana ekranın sağ üst köşesinde **Hesabım**: öğrenci kullanıcı adı ve şifreyle hesap açar ya da giriş yapar. E-posta gerekmez.
 
 - **Kullanıcı adı:** 3-20 karakter; harf, rakam ve alt çizgi. Türkçe harfler İngilizce karşılığına çevrilir (Çağrı → cagri). Uygunsuz kelimeler (harf yerine rakam yazılsa, harfler tekrarlansa ya da araya alt çizgi konsa da) ve "admin", "öğretmen" gibi taklit için kullanılabilecek adlar reddedilir. Denetim sunucuda yapılır; uygulamadan atlanamaz.
 - **Gizlilik:** Kullanıcı adı yalnızca hesabın sahibine, kendi cihazında gösterilir. Sunucu kullanıcı adını hiçbir zaman başkasına göndermez; oyunlarda ve odalarda grup adı ya da rol görünür. Öğrenciye gerçek adını kullanmaması söylenir.
 - **Şifre:** en az 6 karakter; Supabase'de güvenli biçimde (hash) saklanır. E-posta olmadığı için unutulan şifre geri alınamaz.
-- Öğrenci **Hesabımı sil** ile hesabını kalıcı olarak silebilir.
+- **Çıkış yap** ve **Hesabı sil**, Hesabım ekranının en altındadır. Öğrenci **Hesabı sil** ile hesabını kalıcı olarak silebilir.
 - Okulda bütün sınıf aynı internet adresinden bağlandığı için deneme sınırları geniş tutuldu; aynı kullanıcı adına 15 dakikada 10'dan fazla yanlış şifre denenemez.
 - Hesaba bağlı özellikler (mutasyon kazanma, sıralama) sonra eklenecek.
 
@@ -92,7 +92,7 @@ Kurulum (bir kez):
 
 ## Soru havuzu ve Günün soruları
 
-Ortak soru havuzu `sorular/sorular.json` dosyasındaki, ders kitaplarından sayfa kaynağıyla yazılmış 300 sorudur (her sınıf için 100). Gemini havuza soru eklemez; öğretmenin kendi anahtarıyla Gemini'ye soru yazdırması (Ek Ayarlar → Yapay zekâ ile soru üret) yalnızca o öğretmenin sorularına girer. Her soru ders kitabındaki temasıyla işaretlidir (9: Yaşam, Organizasyon · 10: Enerji, Ekoloji · 11: Tepki, Homeostazi).
+Ortak soru havuzu `sorular/sorular.json` dosyasındaki 600 sorudur (her sınıf için 200). Bunların 300'ü ders kitaplarından sayfa kaynağıyla yazıldı; 300'ü (`s9-101`…, `s10-101`…, `s11-101`…) yapay zekâ ile yazıldı ve MEB'in 2026 baskısı ders kitaplarıyla karşılaştırıldı. Kitapta karşılığı bulunan 207 soruda sayfa yazar; öbür 93 sorunun `kaynak` alanında bunun doğrulanmadığı belirtilir. Gemini havuza soru eklemez; öğretmenin kendi anahtarıyla Gemini'ye soru yazdırması (Ek Ayarlar → Yapay zekâ ile soru üret) yalnızca o öğretmenin sorularına girer. Her soru ders kitabındaki temasıyla işaretlidir (9: Yaşam, Organizasyon · 10: Enerji, Ekoloji · 11: Tepki, Homeostazi).
 
 - **Günün soruları** (Ek Ayarlar): her gün her sınıf için havuzdan 20 soru; seçim tarihe göre yapılır, aynı gün herkese aynı sorular gelir. Sınıf seçilir, test gibi çözülür, sonunda puan ve yanlışlar görünür.
 - **Tek cihazda oyna**, **Arkadaşla oyna** ve **Seri modu** ortak havuzu kullanır. **Öğretmen odası** (Oda kur) ortak havuzu kullanmaz: bkz. "Öğretmen için".
@@ -124,7 +124,7 @@ Yapay zekâ hata yapabilir: soruları oyuna eklemeden önce mutlaka okuyun.
 
 ## Rekorlar
 
-Ana ekranda **Rekorlar**: tek cihazdaki en yüksek puan, kazanılan oyunlar, en uzun saldırı ve savunma serisi, bir seride en çok doğru. Rekorlar o cihazda saklanır.
+**Hesabım** ekranında, giriş yapmadan da görünür: tek cihazdaki en yüksek puan, kazanılan oyunlar, en uzun saldırı ve savunma serisi, bir seride en çok doğru. Rekorlar o cihazda saklanır.
 
 ## Tek cihazda oynamak
 
@@ -166,7 +166,7 @@ APK, birlikte oyun için internetteki oyun sunucusuna bağlanır.
 | Klasör / dosya | İçindekiler |
 | --- | --- |
 | `oyun/index.html` | Bilgisayarda oynanan oyun (oluşturulmuş dosya). |
-| `sorular/sorular.json` | Ortak soru havuzu: 9, 10 ve 11. sınıf için 100'er soru, ders kitaplarından yazıldı, her birinde kitap ve sayfa kaynağı var. |
+| `sorular/sorular.json` | Ortak soru havuzu: 9, 10 ve 11. sınıf için 200'er soru. Her sınıfın ilk 100'ünde kitap ve sayfa kaynağı var; sonraki 100'ünde sayfa yalnızca karşılığı bulunan sorularda yazar. |
 | `sorular/gunluk/` | Eski günlük soru görevinin konu sırası (görev kapalı). |
 | `sorular/konular.json` | Günlük görevin dolaştığı konular (ders kitaplarının içindekilerinden). |
 | `araclar/gunluk_sorular.js` | Eskiden günlük soruları Gemini.ye yazdıran komut (artık çalıştırılmıyor). |

@@ -1,4 +1,4 @@
-// Vücut Yarışı oyun sunucusu: farklı yerlerdeki cihazların birlikte oynamasını sağlar.
+// Cebimdeki Biyoloji oyun sunucusu: farklı yerlerdeki cihazların birlikte oynamasını sağlar.
 // İnternette (Render) ya da aynı Wi-Fi'da bir bilgisayarda çalışabilir.
 // Ek paket gerekmez (yalnızca Node.js). Başlatmak için: npm start
 //
@@ -214,7 +214,7 @@ module.exports = { baslat, adresler: () => adresler() };
 if (require.main === module) {
   baslat().then(port => {
     const liste = adresler();
-    console.log('\nVücut Yarışı sunucusu çalışıyor.\n');
+    console.log('\nCebimdeki Biyoloji sunucusu çalışıyor.\n');
     console.log(`Bu bilgisayarda (tahta):   http://localhost:${port}`);
     if (liste.length) {
       console.log('Telefonlardan (aynı Wi-Fi):');

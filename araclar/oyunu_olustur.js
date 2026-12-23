@@ -1,4 +1,4 @@
-// Vücut Yarışı: oyunu kaynaklardan oluşturur.
+// Cebimdeki Biyoloji: oyunu kaynaklardan oluşturur.
 // Şablona soru havuzu ve vücut çizimi (kaynak/vucut.json) yerleştirilir.
 // Soru havuzu: sorular/sorular.json (elle eklenen sorular) + sorular/gunluk/*.json (günün soruları).
 // Böylece uygulama internetsiz de o güne kadar birikmiş bütün soruları içerir; yeni günleri sunucudan alır.

@@ -108,7 +108,7 @@ const TARZ = [
 ];
 
 function talimat(sinif, ornekler){
-  return `Sen Türkiye'de lise biyoloji öğretmenisin. "Vücut Yarışı" adlı hızlı bir sınıf bilgi yarışması oyunu için soru yazıyorsun. Öğrenciler soruyu birkaç saniyede okuyup en hızlı doğru cevabı vermeye çalışır.
+  return `Sen Türkiye'de lise biyoloji öğretmenisin. "Cebimdeki Biyoloji" adlı hızlı bir sınıf bilgi yarışması oyunu için soru yazıyorsun. Öğrenciler soruyu birkaç saniyede okuyup en hızlı doğru cevabı vermeye çalışır.
 
 Kurallar:
 - MEB ortaöğretim biyoloji dersi öğretim programına ve ${sinif}. sınıf ders kitabının kapsamına uy. Programın dışına çıkma.

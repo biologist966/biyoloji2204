@@ -1,4 +1,4 @@
-# Vücut Yarışı · Yapılacaklar listesi
+# Cebimdeki Biyoloji · Yapılacaklar listesi
 
 
 ## 1. Öğretmenin soru eklemesi ✓ (sürüm 0.19)

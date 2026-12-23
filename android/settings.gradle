@@ -1,4 +1,4 @@
-// Vücut Yarışı Android projesi. Android Studio'da bu "android" klasörünü açın.
+// Cebimdeki Biyoloji Android projesi. Android Studio'da bu "android" klasörünü açın.
 pluginManagement {
     repositories {
         google()
