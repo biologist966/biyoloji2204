@@ -92,20 +92,9 @@ Kurulum (bir kez):
 
 ## Soru havuzu ve Günün soruları
 
-Oyunun ortak soru havuzu her gece kendiliğinden büyür:
+Ortak soru havuzu `sorular/sorular.json` dosyasındaki, ders kitaplarından sayfa kaynağıyla yazılmış 300 sorudur (her sınıf için 100). Gemini havuza soru eklemez; öğretmenin kendi anahtarıyla Gemini'ye soru yazdırması (Ek Ayarlar → Yapay zekâ ile soru üret) yalnızca o öğretmenin sorularına girer. Her soru ders kitabındaki temasıyla işaretlidir (9: Yaşam, Organizasyon · 10: Enerji, Ekoloji · 11: Tepki, Homeostazi).
 
-1. GitHub'daki **Günün soruları** görevi (`.github/workflows/gunluk.yml`) her gece 03:17'de (Türkiye saati) çalışır.
-2. Gemini'ye 9, 10 ve 11. sınıf için ayrı ayrı 20'şer soru yazdırır (zorluk dengeli: yaklaşık 7 kolay, 7 orta, 6 zor). Konular `sorular/konular.json` listesinden sırayla dolaşır; her gün her sınıfta 4 konu.
-3. Benzememesi için Gemini'ye havuzdaki benzer sorular gösterilir, gelen sorular da havuzdakilerle kelime kelime karşılaştırılıp çok benzeyenler elenir.
-4. Gemini her soruyu cevabı söylenmeden bir kez daha çözer; cevabı tutmayan ya da sorunlu bulunan soru atılır. Eksik kalan sınıf en fazla 3 kez daha yazdırılarak 20'ye tamamlanır.
-5. Sorular `sorular/gunluk/YYYY-AA-GG.json` dosyasına kaydedilir. Render sunucusu bu değişiklikle kendini günceller.
-
-Gerekli (bir kez): GitHub'da **Settings → Secrets and variables → Actions → New repository secret**, ad `GEMINI_API_KEY`, değer Gemini anahtarı.
-Elle çalıştırmak için: **Actions → Günün soruları → Run workflow** (soru sayısı ve tarih seçilebilir). Günlük soru sayısını değiştirmek için `gunluk.yml` içindeki `'20'` değerini değiştirin.
-Hatalı bir soru varsa o günün dosyasından silin.
-
-- **Günün soruları** (ana ekran): o gün yazılan sorular; sınıf seçilir, test gibi çözülür, sonunda puan ve yanlışlar görünür.
-- Uygulama internete bağlıyken yeni günlerin sorularını sunucudan alıp cihazda saklar. Sürüm derlenirken o güne kadarki bütün günlük sorular uygulamanın içine konur; böylece internetsiz de oynanır.
+- **Günün soruları** (Ek Ayarlar): her gün her sınıf için havuzdan 20 soru; seçim tarihe göre yapılır, aynı gün herkese aynı sorular gelir. Sınıf seçilir, test gibi çözülür, sonunda puan ve yanlışlar görünür.
 - **Tek cihazda oyna**, **Arkadaşla oyna** ve **Seri modu** ortak havuzu kullanır. **Öğretmen odası** (Oda kur) ortak havuzu kullanmaz: bkz. "Öğretmen için".
 
 ## Yapay zekâ ile soru (öğretmen)
@@ -126,7 +115,7 @@ Yapay zekâ hata yapabilir: soruları oyuna eklemeden önce mutlaka okuyun.
 
 - **Sorulacak sorular:** Öğretmen odasında (Oda kur) ortak havuz kullanılmaz. Oda kurma ekranındaki **Sorulacak sorular** bölümünden öğretmen kendi sorularını (elle yazdığı ve Gemini ile ürettiği) işaretler; oyunda yalnızca işaretlenenler sorulur. Sınıf, konu ve zorluk seçimi listeyi süzer. Seçim cihazda hatırlanır.
 - **Duraklatma:** Öğretmen odasında oyun sırasında sağ üstte **Duraklat** düğmesi (ya da boşluk tuşu). Süreler durur, telefonlarda "Öğretmen oyunu durdurdu" yazar; **Devam et** deyince kaldığı yerden sürer. Arkadaşla oynarken yoktur.
-- **Soru ekle:** Ana ekranda **Öğretmen araçları → Soru ekle**. Soru kökü, 1. şık (doğru cevap) ve üç yanlış şık yazılır; oyun şıkları her soruşta karıştırır. Eklenen sorular düzenlenip silinebilir ve o cihazda saklanır.
+- **Soru ekle:** Ana ekranda **Ek Ayarlar → Soru ekle**. Soru kökü, 1. şık (doğru cevap) ve üç yanlış şık yazılır; oyun şıkları her soruşta karıştırır. Eklenen sorular düzenlenip silinebilir ve o cihazda saklanır.
 - **Konu seçimi:** Oyunu kurarken bir ya da birkaç konu seçilirse yalnızca o konulardan soru gelir.
 - **QR kodla katılma:** Bekleme odasında oda kodunun yanında QR kod çıkar; telefon kamerasıyla okutan öğrenci kod yazmadan katılır.
 - **Kopan grubun geri dönmesi:** Bağlantısı kopan ya da uygulamayı kapatan grup, telefonunda **Oyuna geri dön** deyince kendi rolüne döner (4 saat içinde). O arada grubu bilgisayar oynar.
@@ -181,7 +170,6 @@ APK, birlikte oyun için internetteki oyun sunucusuna bağlanır.
 | `sorular/gunluk/` | Her gece yazılan günün soruları (`YYYY-AA-GG.json`). |
 | `sorular/konular.json` | Günlük görevin dolaştığı konular (ders kitaplarının içindekilerinden). |
 | `araclar/gunluk_sorular.js` | Günlük soruları Gemini'ye yazdıran ve kontrol ettiren komut. |
-| `.github/workflows/gunluk.yml` | Günlük soru görevini her gece çalıştıran ayar. |
 | `kaynak/sablon.html` | Oyunun kodu: ekranlar, kurallar, efektler, müzik. |
 | `kaynak/vucut.json`, `kaynak/vucut.py` | Anatomik vücut çizimi ve onu üreten betik. |
 | `araclar/` | Oyunu oluşturan ve yazı tipini indiren komutlar. |

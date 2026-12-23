@@ -75,7 +75,6 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="agbtn">
     <button class="big ikinci" id="b-start">Tek cihazda oyna <small>Bilgisayara karşı</small></button>
     <button class="big ikinci" id="b-seri">Seri modu <small>Tek kişi, bota karşı</small></button>
-    <button class="big ikinci" id="b-gunluk">Günün soruları <small>Her gün yeni sorular</small></button>
   </div>
   <div class="kucuk">
     <button type="button" class="baglanti" id="b-kurallar">Nasıl oynanır?</button>
@@ -83,12 +82,13 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <button type="button" class="baglanti" id="b-hesap">Hesabım</button>
   </div>
   <details class="ogretmen" id="ogretmen">
-    <summary>Öğretmen araçları</summary>
+    <summary>Ek Ayarlar</summary>
     <div class="ogr-ic">
       <button class="big ikinci hide" id="b-oda">Oda kur <small>Tahta / öğretmen ekranı</small></button>
       <button class="big ikinci" id="b-osoru">Soru ekle <small>Kendi sorularını yaz</small></button>
-      <button class="big ikinci" id="b-havuz">Havuzdan soru çek <small>Ders kitabı soruları ve günün soruları</small></button>
+      <button class="big ikinci" id="b-havuz">Havuzdan soru çek <small>Ders kitabı sorularından seç</small></button>
       <button class="big ikinci" id="b-yz">Yapay zekâ ile soru üret <small>Gemini anahtarı gerekir</small></button>
+      <button class="big ikinci" id="b-gunluk">Günün soruları <small>Her gün havuzdan 20 soru</small></button>
     </div>
   </details>
   <span class="tag">9, 10 ve 11. sınıf biyoloji · sürüm __SURUM__</span>
@@ -511,7 +511,7 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
 <section class="rekor yz hide" id="s-havuz">
   <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
   <h2>Havuzdan soru çek</h2>
-  <p>Oyunun soru havuzundan (ders kitabı soruları ve günün soruları) seç. Seçtiklerin senin sorularına eklenir ve oda kurarken sorulacak sorular arasında işaretli gelir.</p>
+  <p>Oyunun soru havuzundaki ders kitabı sorularından seç. Seçtiklerin senin sorularına eklenir ve oda kurarken sorulacak sorular arasında işaretli gelir.</p>
   <div class="grp"><h3>Sınıf</h3><div class="seg" id="hv-sinif"></div></div>
   <div class="grp"><h3>Zorluk</h3><div class="seg" id="hv-zorluk"></div></div>
   <div class="osec-dug"><button type="button" id="hv-hepsi">Hepsini seç</button><button type="button" id="hv-hicbiri">Seçimi temizle</button></div>
@@ -654,9 +654,9 @@ const HAZIR = JSON.parse($('sorular').textContent);
 const yzOku = () => { try { return JSON.parse(localStorage.getItem('vs-ysorular')) || []; } catch { return []; } };
 const yzAcik = () => { try { return localStorage.getItem('vs-ykullan') !== '0'; } catch { return true; } };
 const osOku = () => { try { return JSON.parse(localStorage.getItem('vs-osorular')) || []; } catch { return []; } };
-// Günün soruları: uygulamaya gömülü olanlardan sonraki günler sunucudan alınıp bu cihazda saklanır
-const gOku = () => { try { return JSON.parse(localStorage.getItem('vs-gsorular')) || []; } catch { return []; } };
-const havuzOlustur = () => { const var_ = new Set(HAZIR.map(q => q.id)); return [...HAZIR, ...gOku().filter(q => !var_.has(q.id)), ...osOku(), ...(yzAcik() ? yzOku() : [])]; };
+// Havuz: uygulamaya gömülü ders kitabı soruları; Gemini'nin günlük soruları artık havuza girmez (eskiden indirilenler silinir)
+try { localStorage.removeItem('vs-gsorular'); } catch {}
+const havuzOlustur = () => [...HAZIR, ...osOku(), ...(yzAcik() ? yzOku() : [])];
 let SORULAR = havuzOlustur();
 const havuzYenile = () => { SORULAR = havuzOlustur(); };
 const BEDEN = JSON.parse($('beden').textContent);
@@ -2327,7 +2327,7 @@ $('b-osoru2').onclick = () => osEkrani('setup');
 /* ---------- Havuzdan soru çek: hazır sorular öğretmenin sorularına kopyalanır ---------- */
 let hvGeri = 'start';
 const hvAyar = {sinif:10, zorluk:'karisik'}, hvSecim = new Set();
-const hvHavuz = () => { const v = new Set(HAZIR.map(q => q.id)); return [...HAZIR, ...gOku().filter(q => !v.has(q.id))]; };
+const hvHavuz = () => HAZIR;
 const hvEklendi = () => new Set(osOku().map(q => q.soru.toLocaleLowerCase('tr')));
 function hvEkrani(geri){
   hvGeri = geri; hvSecim.clear(); $('hv-durum').textContent = '';
@@ -2340,7 +2340,7 @@ function hvCiz(){
   seg('hv-zorluk', 'zorluk', [['karisik','Hepsi'],['kolay','Kolay'],['orta','Orta'],['zor','Zor']]);
   const ek = hvEklendi();
   const liste = hvHavuz().filter(q => q.sinif === hvAyar.sinif && (hvAyar.zorluk === 'karisik' || q.zorluk === hvAyar.zorluk));
-  const kaynak = q => /^s\d/.test(q.id) ? (q.kaynak || 'Ders kitabı') : 'Günün soruları';
+  const kaynak = q => q.kaynak || 'Ders kitabı';
   $('hv-liste').innerHTML = !liste.length ? '<p>Bu seçime uyan soru yok.</p>' : temaGrupla(liste).map((g, i) => `<details class="hv-tema" ${i === 0 ? 'open' : ''}><summary>${esc(g.tema)} <small style="color:var(--soft);font-size:15px">${g.konular.reduce((t, [, l]) => t + l.length, 0)} soru</small></summary><button type="button" class="hv-temasec" data-tema="${esc(g.tema)}">${(() => { const l = g.konular.flatMap(([, x]) => x).filter(q => !ek.has(q.soru.toLocaleLowerCase('tr'))); return l.length && l.every(q => hvSecim.has(q.id)) ? 'Bu temanın seçimini bırak' : 'Bu temanın hepsini seç'; })()}</button>`
     + g.konular.map(([konu, l]) => { const secilebilir = l.filter(q => !ek.has(q.soru.toLocaleLowerCase('tr')));
       return `<label class="hv-konu"><input type="checkbox" data-konu="${esc(konu)}" ${secilebilir.length && secilebilir.every(q => hvSecim.has(q.id)) ? 'checked' : ''} ${secilebilir.length ? '' : 'disabled'}><b>${esc(konu)}</b><small>${l.length} soru</small></label><div class="hv-q">`
@@ -2510,42 +2510,17 @@ function oyunRekoru(kazandi){
 // Türkiye saatiyle bugünün tarihi (YYYY-AA-GG)
 const gunBugun = () => new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Istanbul', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
 const gunYaz = t => new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-const gunSon = () => [...HAZIR, ...gOku()].reduce((m, q) => q.gunluk && q.gunluk > m ? q.gunluk : m, '');
-const zamanliGetir = (yol, ms = 60000) => { const c = new AbortController(), z = setTimeout(() => c.abort(), ms);
-  return fetch(Ag.api + yol, {signal:c.signal}).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).finally(() => clearTimeout(z)); };
-// Sunucudan, bu cihazda olmayan günlerin sorularını al
-let esitleme = null;
-function havuzEsitle(){
-  if (esitleme) return esitleme;
-  if (!Ag.api && !location.protocol.startsWith('http')) return Promise.resolve(0);
-  esitleme = (async () => {
-    let sonra = gunSon(); const yeni = [];
-    for (let i = 0; i < 40; i++){
-      const v = await zamanliGetir(`/api/havuz?sonra=${encodeURIComponent(sonra)}`);
-      yeni.push(...(v.sorular || []));
-      if (!v.devam || !v.son || v.son === sonra) break;
-      sonra = v.son;
-    }
-    if (!yeni.length) return 0;
-    const gorulen = new Set(), liste = [...gOku(), ...yeni].filter(q => q && q.id && !gorulen.has(q.id) && gorulen.add(q.id));
-    for (const ust of [8000, 4000, 2000]){ try { localStorage.setItem('vs-gsorular', JSON.stringify(liste.slice(-ust))); break; } catch {} }
-    havuzYenile(); return yeni.length;
-  })().catch(() => 0).finally(() => { esitleme = null; });
-  return esitleme;
-}
-setTimeout(havuzEsitle, 3500);
 // Seçilen sınıflar için hiç soru yoksa oyunu başlatma, açıkla
 function soruVar(){
   if (ogretmenOdasi()){
     if (havuzAyar().length) return true;
-    $('banner').innerHTML = `<div><small>Sorular</small><h2>Soru seçilmedi</h2><p>Oda kurmadan önce “Sorulacak sorular” bölümünden oyunda sorulacak soruları işaretle. Kendi sorun yoksa öğretmen araçlarından “Soru ekle” ile yazabilir ya da “Yapay zekâ ile soru üret” ile Gemini'ye yazdırabilirsin.</p><button class="go" id="b-ok">Tamam</button></div>`;
+    $('banner').innerHTML = `<div><small>Sorular</small><h2>Soru seçilmedi</h2><p>Oda kurmadan önce “Sorulacak sorular” bölümünden oyunda sorulacak soruları işaretle. Kendi sorun yoksa Ek Ayarlar'dan “Havuzdan soru çek” ile ders kitabı sorularından seçebilir, “Soru ekle” ile yazabilir ya da “Yapay zekâ ile soru üret” ile Gemini'ye yazdırabilirsin.</p><button class="go" id="b-ok">Tamam</button></div>`;
     $('banner').classList.remove('hide'); $('b-ok').onclick = () => $('banner').classList.add('hide');
     return false;
   }
   if (SORULAR.some(q => A.sinif.includes(q.sinif))) return true;
-  $('banner').innerHTML = `<div><small>Sorular</small><h2>Henüz soru yok</h2><p id="sy-p">Seçtiğin sınıf için soru havuzunda soru yok. Havuz her gece yeni sorularla büyür; internete bağlıyken uygulama yeni soruları kendisi alır. Öğretmen araçlarından kendi sorularını da ekleyebilirsin.</p><p id="sy-d" style="color:var(--soft)">Yeni sorular aranıyor…</p><button class="go" id="b-ok">Tamam</button></div>`;
+  $('banner').innerHTML = `<div><small>Sorular</small><h2>Henüz soru yok</h2><p id="sy-p">Seçtiğin sınıf için soru havuzunda soru yok. Ek Ayarlar'dan kendi sorularını ekleyebilirsin.</p><button class="go" id="b-ok">Tamam</button></div>`;
   $('banner').classList.remove('hide'); $('b-ok').onclick = () => $('banner').classList.add('hide');
-  havuzEsitle().then(n => { const d = $('sy-d'); if (!d) return; d.textContent = n ? `${n} yeni soru geldi. Oyunu yeniden başlatabilirsin.` : 'Şu an yeni soru bulunamadı.'; });
   return false;
 }
 
@@ -2553,27 +2528,18 @@ function soruVar(){
 const gskorOku = () => { try { return JSON.parse(localStorage.getItem('vs-gskor')) || {}; } catch { return {}; } };
 const GUN_ADET = 20;
 const Gun = {tarih:'', sorular:[], liste:[], i:0, dogru:0, yanlis:[], sinif:0};
-function gunYerel(tarih){ return [...HAZIR, ...gOku()].filter(q => q.gunluk === tarih); }
-async function gunlukEkrani(){
+// Tarihten türetilen sabit karıştırma: aynı gün herkese aynı sorular gelir
+function gunSorulari(tarih){
+  const tohum = t => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  const rastgele = t => { let a = tohum(t); return () => { a = (a + 0x6D2B79F5) >>> 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; };
+  return [9, 10, 11].flatMap(s => { const r = rastgele(tarih + '|' + s), l = HAZIR.filter(q => q.sinif === s).sort((x, y) => x.id < y.id ? -1 : 1);
+    for (let i = l.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l.slice(0, GUN_ADET); });
+}
+function gunlukEkrani(){
   goster('gunluk'); scrollTo(0,0);
-  const bugun = gunBugun();
-  $('gn-tarih').textContent = gunYaz(bugun);
-  let tarih = bugun, sorular = gunYerel(bugun);
-  if (!sorular.length){
-    $('gn-ic').innerHTML = '<p style="margin:0">Sorular yükleniyor… Sunucu uykudaysa bir dakika kadar sürebilir.</p>';
-    try { const v = await zamanliGetir('/api/gunluk'); tarih = v.tarih; sorular = v.sorular || []; havuzEsitle(); }
-    catch { tarih = gunSon(); sorular = tarih ? gunYerel(tarih) : []; }
-    if ($('s-gunluk').classList.contains('hide')) return;
-  }
-  if (!sorular.length){
-    $('gn-ic').innerHTML = `<p style="margin:0">${navigator.onLine === false ? 'İnternet bağlantısı yok. Günün sorularını görmek için internete bağlan.' : 'Henüz günün soruları hazır değil. Sorular her gece yazılır; biraz sonra tekrar dene.'}</p><button class="big" id="gn-tekrar">Tekrar dene</button>`;
-    $('gn-tekrar').onclick = gunlukEkrani; return;
-  }
-  // Bir günde çok soru yazıldıysa Günün soruları her sınıf için ilk 20'sini gösterir (herkese aynı sorular); hepsi havuza girer
-  const sira = q => +(String(q.id).match(/-(\d+)$/) || [0, 0])[1];
-  sorular = [9,10,11].flatMap(s => sorular.filter(q => q.sinif === s).sort((a, b) => sira(a) - sira(b)).slice(0, GUN_ADET));
-  Object.assign(Gun, {tarih, sorular});
-  $('gn-tarih').textContent = tarih === bugun ? gunYaz(tarih) : `Bugünün soruları henüz hazır değil. En son ${gunYaz(tarih)} tarihli sorular:`;
+  const tarih = gunBugun();
+  Object.assign(Gun, {tarih, sorular:gunSorulari(tarih)});
+  $('gn-tarih').textContent = gunYaz(tarih);
   gunSecim();
 }
 function gunSecim(){
