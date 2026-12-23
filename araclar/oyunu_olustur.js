@@ -18,6 +18,24 @@ const sorular = JSON.parse(fs.readFileSync(yol('sorular', 'sorular.json'), 'utf8
 const gunlukKlasor = yol('sorular', 'gunluk');
 const gunler = fs.existsSync(gunlukKlasor) ? fs.readdirSync(gunlukKlasor).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort() : [];
 for (const f of gunler) sorular.push(...(JSON.parse(fs.readFileSync(path.join(gunlukKlasor, f), 'utf8')).sorular || []));
+// Temalar: her sınıfın temaları ve bu temalara ait konu adları (konular.json ve soru havuzundaki adlar).
+// Oyun, teması yazılı olmayan soruların temasını konu adına bakarak bulur.
+const konular = JSON.parse(fs.readFileSync(yol('sorular', 'konular.json'), 'utf8'));
+const temalar = {};
+const temaEkle = (sinif, tema, ad) => { if (!tema || !ad) return; const t = (temalar[sinif] = temalar[sinif] || {}); (t[tema] = t[tema] || []).includes(ad) || t[tema].push(ad); };
+// Havuzdaki kısa konu adları, kitaptaki sırası korunsun diye en çok benzediği konunun hemen arkasına yazılır
+const konuKok = t => new Set(String(t).toLocaleLowerCase('tr').replace(/[^a-zçğıöşüâîû\s]/g, ' ').split(/\s+/).filter(w => w.length >= 4).map(w => w.slice(0, 5)));
+for (const sinif of ['9', '10', '11']){
+  const liste = konular[sinif] || [], ek = liste.map(() => []);
+  for (const q of sorular.filter(q => String(q.sinif) === sinif)){
+    if (liste.some(k => k.ad === q.konu) || ek.some(e => e.includes(q.konu))) continue;
+    const a = konuKok(q.konu); let en = -1, puan = 0;
+    liste.forEach((k, i) => { if (q.tema && k.tema !== q.tema) return; let p = 0; for (const w of konuKok(k.ad)) if (a.has(w)) p++; if (p > puan){ puan = p; en = i; } });
+    if (en >= 0) ek[en].push(q.konu); else temaEkle(sinif, q.tema, q.konu);
+  }
+  liste.forEach((k, i) => { temaEkle(sinif, k.tema, k.ad); ek[i].forEach(ad => temaEkle(sinif, k.tema, ad)); });
+}
+for (const q of sorular) temaEkle(String(q.sinif), q.tema, q.konu);
 const vucut = JSON.parse(fs.readFileSync(yol('kaynak', 'vucut.json'), 'utf8'));
 
 // Basit kontrol: her sorunun 4 seçeneği ve geçerli bir sınıfı olsun
@@ -30,7 +48,7 @@ if (hatalar.length) {
 // İnternetteki oyun sunucusunun adresi: package.json > oyunSunucusu (ya da VY_SUNUCU ortam değişkeni)
 const paket = JSON.parse(fs.readFileSync(yol('package.json'), 'utf8'));
 const sunucuAdresi = (process.env.VY_SUNUCU || paket.oyunSunucusu || '').replace(/\/+$/, '');
-const html = sablon.replace('__SORULAR__', () => gom(sorular)).replace('__BEDEN__', () => gom(vucut)).replace('__SUNUCU__', () => sunucuAdresi).replace('__SURUM__', () => paket.version).replace('/*__UC__*/', () => fs.readFileSync(yol('kaynak', 'uc.js'), 'utf8'))
+const html = sablon.replace('__SORULAR__', () => gom(sorular)).replace('__BEDEN__', () => gom(vucut)).replace('__TEMALAR__', () => gom(temalar)).replace('__SUNUCU__', () => sunucuAdresi).replace('__SURUM__', () => paket.version).replace('/*__UC__*/', () => fs.readFileSync(yol('kaynak', 'uc.js'), 'utf8'))
   // 3D anatomi modeli (BodyParts3D, CC BY 4.0): gzip + base64 olarak gömülür; internetsiz çalışır
   .replace('__YAZITIPI__', () => fs.readFileSync(yol('kaynak', 'fonts', 'PatrickHand.woff')).toString('base64'))
   .replace('__MODEL3D__', () => fs.existsSync(yol('kaynak', 'model3d.bin')) ? require('zlib').gzipSync(fs.readFileSync(yol('kaynak', 'model3d.bin')), {level:9}).toString('base64') : '');

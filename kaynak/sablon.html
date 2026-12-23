@@ -86,6 +86,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div class="ogr-ic">
       <button class="big ikinci hide" id="b-oda">Oda kur <small>Tahta / öğretmen ekranı</small></button>
       <button class="big ikinci" id="b-osoru">Soru ekle <small>Kendi sorularını yaz</small></button>
+      <button class="big ikinci" id="b-havuz">Havuzdan soru çek <small>Ders kitabı soruları ve günün soruları</small></button>
       <button class="big ikinci" id="b-yz">Yapay zekâ ile soru üret <small>Gemini anahtarı gerekir</small></button>
     </div>
   </details>
@@ -142,7 +143,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div class="grp"><h3>Mutasyonlar <small>her rolün gerçek biyolojiye dayanan özel gücü</small></h3><div class="seg" id="a-mutasyon"></div></div>
   </details>
   <div class="ozet" id="ozet"></div>
-  <div class="agbtn" style="max-width:none"><button class="geri" id="b-osoru2" type="button" style="justify-content:center">Soru ekle</button><button class="geri" id="b-yz2" type="button" style="justify-content:center">Yapay zekâ ile soru</button></div>
+  <div class="agbtn" style="max-width:none"><button class="geri" id="b-osoru2" type="button" style="justify-content:center">Soru ekle</button><button class="geri" id="b-havuz2" type="button" style="justify-content:center">Havuzdan soru çek</button><button class="geri" id="b-yz2" type="button" style="justify-content:center">Yapay zekâ ile soru</button></div>
   <button class="big" id="b-kur">Rolleri seç</button>
 </section>
 
@@ -500,6 +501,30 @@ body:has(#s-q:not(.hide)) .mapbox{visibility:hidden}
   <p>Bu oyunda yanlış cevapladığın ya da süresi dolan sorular.</p>
   <div id="yanlis-ic" style="display:grid;gap:10px"></div>
 </section>
+<section class="rekor yz hide" id="s-havuz">
+  <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
+  <h2>Havuzdan soru çek</h2>
+  <p>Oyunun soru havuzundan (ders kitabı soruları ve günün soruları) seç. Seçtiklerin senin sorularına eklenir ve oda kurarken sorulacak sorular arasında işaretli gelir.</p>
+  <div class="grp"><h3>Sınıf</h3><div class="seg" id="hv-sinif"></div></div>
+  <div class="grp"><h3>Zorluk</h3><div class="seg" id="hv-zorluk"></div></div>
+  <div id="hv-liste"></div>
+  <div class="hv-alt"><p class="durum" id="hv-durum" aria-live="polite"></p><button class="big" id="hv-ekle" type="button" disabled>Seçilenleri ekle</button></div>
+</section>
+<style>
+.seg.konu .tema{grid-column:1/-1;font-size:19px;text-align:left;padding:8px 12px}
+.seg.konu .tema[aria-pressed=false]{background:var(--bg2)}
+.seg.konu .tema small{display:inline;margin-left:8px}
+.osec-tema{font-size:19px;margin:8px 0 0;color:var(--accent)}
+.hv-tema{background:var(--card);border-radius:16px;box-shadow:0 2px 0 var(--line);padding:4px 10px 10px;margin-bottom:10px}
+.hv-tema>summary{font-size:22px;color:var(--accent);cursor:pointer;padding:6px 0}
+#hv-liste .hv-konu{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font-size:18px;cursor:pointer}
+.hv-konu input{flex:none;margin:0;width:22px;height:22px;accent-color:var(--accent)}
+.hv-konu small{color:var(--soft);font-family:var(--duz);font-size:14px}
+.hv-q{display:grid;gap:6px}
+.osec.eklendi{opacity:.55;cursor:default}
+.hv-alt{position:sticky;bottom:0;background:var(--bg);padding:10px 0 6px;display:grid;gap:6px}
+.hv-alt .big{margin:0}
+</style>
 <section class="rekor yz hide" id="s-osoru">
   <button class="geri" data-geri type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#4a2c1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>
   <h2>Soru ekle</h2>
@@ -609,6 +634,7 @@ body.coklu-oda [data-geri],body.coklu-oda #b-baslat,body.coklu-oda #b-menu,body.
 
 <script type="application/json" id="sorular">__SORULAR__</script>
 <script type="application/json" id="beden">__BEDEN__</script>
+<script type="application/json" id="temalar">__TEMALAR__</script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -625,6 +651,34 @@ const havuzOlustur = () => { const var_ = new Set(HAZIR.map(q => q.id)); return 
 let SORULAR = havuzOlustur();
 const havuzYenile = () => { SORULAR = havuzOlustur(); };
 const BEDEN = JSON.parse($('beden').textContent);
+// Temalar (ders kitabındaki 1. ve 2. tema): teması yazılı olmayan sorunun teması konu adından bulunur
+const TEMALAR = JSON.parse($('temalar').textContent);
+const kokler = t => new Set(String(t || '').toLocaleLowerCase('tr').replace(/[^a-zçğıöşüâîû\s]/g, ' ').split(/\s+/).filter(w => w.length >= 4).map(w => w.slice(0, 5)));
+const temaBellek = new Map();
+function temaOf(q){
+  if (q.tema) return q.tema;
+  const anahtar = q.sinif + '|' + q.konu; if (temaBellek.has(anahtar)) return temaBellek.get(anahtar);
+  let en = 'Diğer konular', enPuan = 0; const k = kokler(q.konu);
+  for (const [tema, adlar] of Object.entries(TEMALAR[q.sinif] || {})){
+    if (adlar.includes(q.konu)){ en = tema; enPuan = 99; break; }
+    for (const ad of adlar){ let p = 0; for (const w of kokler(ad)) if (k.has(w)) p++; if (p > enPuan){ enPuan = p; en = tema; } }
+  }
+  temaBellek.set(anahtar, en); return en;
+}
+const temaSira = (sinif, tema) => { const i = Object.keys(TEMALAR[sinif] || {}).indexOf(tema); return i < 0 ? 99 : i; };
+const konuSira = (sinif, tema, konu) => { const i = (TEMALAR[sinif]?.[tema] || []).indexOf(konu); return i < 0 ? 999 : i; };
+// Soruları sınıf ve temaya göre gruplar; her grupta konular kitaptaki sıradadır
+function temaGrupla(sorular){
+  const g = new Map();
+  for (const q of sorular){
+    const tema = temaOf(q), key = q.sinif + '|' + tema;
+    if (!g.has(key)) g.set(key, {sinif:q.sinif, tema, konular:new Map()});
+    const k = g.get(key).konular; if (!k.has(q.konu)) k.set(q.konu, []); k.get(q.konu).push(q);
+  }
+  return [...g.values()].sort((a, b) => a.sinif - b.sinif || temaSira(a.sinif, a.tema) - temaSira(b.sinif, b.tema) || a.tema.localeCompare(b.tema, 'tr'))
+    .map(x => ({...x, konular:[...x.konular].sort((a, b) => konuSira(x.sinif, x.tema, a[0]) - konuSira(x.sinif, x.tema, b[0]) || a[0].localeCompare(b[0], 'tr'))}));
+}
+const konuGruplari = () => temaGrupla(kaynakSorular().filter(q => A.sinif.includes(q.sinif)));
 // Duraklatma (öğretmen modu): oyun akışı ve soru süreleri duraklamada bekler
 const Durak = {acik:false, bas:0, bekleyen:[]};
 const durakBekle = () => Durak.acik ? new Promise(r => Durak.bekleyen.push(r)) : Promise.resolve();
@@ -859,10 +913,13 @@ function kurulumCiz(){
   $('a-savunma').innerHTML = [['kapali','Kapalı','tek soru, hızlı olan alır'],['acik','Açık','3 soruluk karşılaşma']].map(([v, ad, alt]) => `<button data-k="savunma" data-v="${v}" aria-pressed="${A.savunma === (v === 'acik')}">${ad}<small>${alt}</small></button>`).join('');
   $('a-mutasyon').innerHTML = [['kapali','Kapalı','sade oyun'],['acik','Açık','roller güç kazanır']].map(([v, ad, alt]) => `<button data-k="mutasyon" data-v="${v}" aria-pressed="${A.mutasyon === (v === 'acik')}">${ad}<small>${alt}</small></button>`).join('');
   $('a-vucut').innerHTML = [[12,'2D vücut','12 bölge'],['3d','3D vücut','12 bölge, çevirerek seç']].map(([v, ad, alt]) => `<button data-k="vucut" data-v="${v}" aria-pressed="${A.vucut === v}">${ad}<small>${alt}</small></button>`).join('');
-  const konular = konuListesi();
-  A.konu = (A.konu || []).filter(k => konular.some(([x]) => x === k));
-  $('a-konu').innerHTML = `<button data-k="konu" data-v="" aria-pressed="${!A.konu.length}">Hepsi<small>${konular.reduce((t, [, n]) => t + n, 0)} soru</small></button>`
-    + konular.map(([k, n]) => `<button data-k="konu" data-v="${esc(k)}" aria-pressed="${A.konu.includes(k)}">${esc(k)}<small>${n} soru</small></button>`).join('');
+  const gruplar = konuGruplari(), tum = gruplar.flatMap(g => g.konular.map(([k]) => k));
+  A.konu = (A.konu || []).filter(k => tum.includes(k));
+  const sayi = g => g.konular.reduce((t, [, l]) => t + l.length, 0);
+  $('a-konu').innerHTML = `<button data-k="konu" data-v="" aria-pressed="${!A.konu.length}">Hepsi<small>${gruplar.reduce((t, g) => t + sayi(g), 0)} soru</small></button>`
+    + gruplar.map((g, i) => { const ks = g.konular.map(([k]) => k);
+      return `<button class="tema" data-k="tema" data-v="${i}" aria-pressed="${ks.every(k => A.konu.includes(k))}">${A.sinif.length > 1 ? `${g.sinif}. sınıf · ` : ''}${esc(g.tema)}<small>${sayi(g)} soru · ${ks.length} konu · hepsini seç</small></button>`
+        + g.konular.map(([k, l]) => `<button data-k="konu" data-v="${esc(k)}" aria-pressed="${A.konu.includes(k)}">${esc(k)}<small>${l.length} soru</small></button>`).join(''); }).join('');
   const ogr = ogretmenOdasi();
   $('a-osecim-k').classList.toggle('hide', !ogr);
   $('a-oda-k').classList.toggle('hide', !ogr || !!COKLU);
@@ -874,9 +931,9 @@ function kurulumCiz(){
 }
 function osecimCiz(){
   const hepsi = ogrSorulari(), k = osecimOku(), gorunen = hepsi.filter(filtreUygun);
-  $('a-osecim-not').textContent = !hepsi.length ? 'Henüz kendi sorun yok. Öğretmen araçlarından “Soru ekle” ile yaz ya da “Yapay zekâ ile soru üret” ile Gemini\'ye yazdır.'
+  $('a-osecim-not').textContent = !hepsi.length ? 'Henüz kendi sorun yok. “Havuzdan soru çek” ile hazır sorulardan seç, “Soru ekle” ile kendin yaz ya da “Yapay zekâ ile soru üret” ile Gemini\'ye yazdır.'
     : `Senin ${hepsi.length} sorun var; yukarıdaki sınıf, konu ve zorluk seçimine uyan ${gorunen.length} tanesi aşağıda. İşaretlediklerin bu cihazda hatırlanır.`;
-  $('a-osecim').innerHTML = gorunen.map(q => `<label class="osec"><input type="checkbox" data-id="${esc(q.id)}" ${k.has(q.id) ? 'checked' : ''}><span><b>${esc(q.soru)}</b><small>${q.sinif}. sınıf · ${esc(q.konu || '')} · ${esc(q.zorluk || '')} · ${q.yz ? 'Gemini' : 'senin yazdığın'}</small></span></label>`).join('');
+  $('a-osecim').innerHTML = temaGrupla(gorunen).map(g => `<h4 class="osec-tema">${g.sinif}. sınıf · ${esc(g.tema)}</h4>` + g.konular.flatMap(([, l]) => l).map(q => `<label class="osec"><input type="checkbox" data-id="${esc(q.id)}" ${k.has(q.id) ? 'checked' : ''}><span><b>${esc(q.soru)}</b><small>${esc(q.konu || '')} · ${esc(q.zorluk || '')} · ${q.havuz ? 'havuzdan' : q.yz ? 'Gemini' : 'senin yazdığın'}</small></span></label>`).join('')).join('');
   $('os-hepsi').disabled = $('os-hicbiri').disabled = !gorunen.length;
 }
 $('a-osecim').addEventListener('change', e => { const c = e.target.closest('input[data-id]'); if (!c) return; const k = osecimOku(); c.checked ? k.add(c.dataset.id) : k.delete(c.dataset.id); osecimYaz(k); kurulumCiz(); });
@@ -887,6 +944,7 @@ $('s-setup').addEventListener('click', e => {
   const b = e.target.closest('.seg button'); if (!b) return;
   const k = b.dataset.k, v = k === 'konu' || isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v;
   if (k === 'konu') A.konu = !v ? [] : A.konu.includes(v) ? A.konu.filter(x => x !== v) : [...A.konu, v];
+  else if (k === 'tema'){ const ks = konuGruplari()[v]?.konular.map(([x]) => x) || []; A.konu = ks.every(x => A.konu.includes(x)) ? A.konu.filter(x => !ks.includes(x)) : [...new Set([...A.konu, ...ks])]; }
   else if (k === 'savunma') A.savunma = v === 'acik';
   else if (k === 'mutasyon') A.mutasyon = v === 'acik';
   else if (k === 'sinif') A.sinif = A.sinif.includes(v) ? (A.sinif.length > 1 ? A.sinif.filter(x => x !== v) : A.sinif) : [...A.sinif, v].sort((x,y) => x-y);
@@ -911,7 +969,7 @@ function enYakinBos(p){
 }
 const kaynak = (p, id) => { const k = KOMSU[id].filter(x => S.sahip[x] === p); return k.length ? M[rnd(k)] : M[id]; };
 
-function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz','s-rapor','s-yanlis','s-osoru','s-gunluk','s-hesap','s-coklu']) $(id).classList.toggle('hide', id !== 's-'+ekran); document.body.classList.toggle('genis', ekran === 'coklu'); }
+function goster(ekran){ for (const id of ['s-start','s-setup','s-lobi','s-katil','s-roles','s-map','s-end','s-seri','s-rekor','s-yz','s-rapor','s-yanlis','s-osoru','s-gunluk','s-hesap','s-coklu','s-havuz']) $(id).classList.toggle('hide', id !== 's-'+ekran); document.body.classList.toggle('genis', ekran === 'coklu'); }
 $('crew').innerHTML = ROLLER.map(r => ICON[r.id]()).join('');
 $('b-menu').onclick = () => {
   $('banner').innerHTML = `<div><small>Menü</small><h2>Ne yapmak istersin?</h2><p>Ana menüye dönersen bu oyun biter.</p><button class="go" id="b-devam">Oyuna devam et</button><button id="b-cik" style="background:var(--bg2)">Ana menüye dön</button></div>`;
@@ -939,6 +997,7 @@ document.addEventListener('click', e => {
   else if (ekran === 's-rapor' || ekran === 's-yanlis') goster('end');
   else if (ekran === 's-yz'){ if (yzGeri === 'setup') kurulumEkrani(); else goster('start'); }
   else if (ekran === 's-osoru'){ if (osGeri === 'setup') kurulumEkrani(); else goster('start'); }
+  else if (ekran === 's-havuz'){ if (hvGeri === 'setup') kurulumEkrani(); else goster('start'); }
   else if (ekran === 's-katil'){ odadanCik(); $('kod').value = ''; $('k-hata').textContent = ''; goster('start'); }
   else goster('start');
   scrollTo(0,0);
@@ -2242,6 +2301,57 @@ $('s-osoru').addEventListener('click', e => { const b = e.target.closest('.seg b
   osAyar[b.dataset.k] = b.dataset.k === 'sinif' ? +b.dataset.v : b.dataset.v; osSeg(); });
 $('b-osoru').onclick = () => { Ses.baslat(); osEkrani('start'); };
 $('b-osoru2').onclick = () => osEkrani('setup');
+/* ---------- Havuzdan soru çek: hazır sorular öğretmenin sorularına kopyalanır ---------- */
+let hvGeri = 'start';
+const hvAyar = {sinif:10, zorluk:'karisik'}, hvSecim = new Set();
+const hvHavuz = () => { const v = new Set(HAZIR.map(q => q.id)); return [...HAZIR, ...gOku().filter(q => !v.has(q.id))]; };
+const hvEklendi = () => new Set(osOku().map(q => q.soru.toLocaleLowerCase('tr')));
+function hvEkrani(geri){
+  hvGeri = geri; hvSecim.clear(); $('hv-durum').textContent = '';
+  if (A.sinif.length === 1) hvAyar.sinif = A.sinif[0];
+  hvCiz(); goster('havuz'); scrollTo(0, 0);
+}
+function hvCiz(){
+  const seg = (kap, k, liste) => { $(kap).innerHTML = liste.map(([v, ad]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${hvAyar[k] === v}">${ad}</button>`).join(''); };
+  seg('hv-sinif', 'sinif', [[9,'9. sınıf'],[10,'10. sınıf'],[11,'11. sınıf']]);
+  seg('hv-zorluk', 'zorluk', [['karisik','Hepsi'],['kolay','Kolay'],['orta','Orta'],['zor','Zor']]);
+  const ek = hvEklendi();
+  const liste = hvHavuz().filter(q => q.sinif === hvAyar.sinif && (hvAyar.zorluk === 'karisik' || q.zorluk === hvAyar.zorluk));
+  const kaynak = q => /^s\d/.test(q.id) ? (q.kaynak || 'Ders kitabı') : 'Günün soruları';
+  $('hv-liste').innerHTML = !liste.length ? '<p>Bu seçime uyan soru yok.</p>' : temaGrupla(liste).map((g, i) => `<details class="hv-tema" ${i === 0 ? 'open' : ''}><summary>${esc(g.tema)} <small style="color:var(--soft);font-size:15px">${g.konular.reduce((t, [, l]) => t + l.length, 0)} soru</small></summary>`
+    + g.konular.map(([konu, l]) => { const secilebilir = l.filter(q => !ek.has(q.soru.toLocaleLowerCase('tr')));
+      return `<label class="hv-konu"><input type="checkbox" data-konu="${esc(konu)}" ${secilebilir.length && secilebilir.every(q => hvSecim.has(q.id)) ? 'checked' : ''} ${secilebilir.length ? '' : 'disabled'}><b>${esc(konu)}</b><small>${l.length} soru</small></label><div class="hv-q">`
+        + l.map(q => { const var_ = ek.has(q.soru.toLocaleLowerCase('tr'));
+          return `<label class="osec ${var_ ? 'eklendi' : ''}"><input type="checkbox" data-id="${esc(q.id)}" ${var_ || hvSecim.has(q.id) ? 'checked' : ''} ${var_ ? 'disabled' : ''}><span><b>${esc(q.soru)}</b><small>${esc(q.zorluk || '')} · ${esc(kaynak(q))}${var_ ? ' · sorularında var' : ''}</small></span></label>`; }).join('') + '</div>'; }).join('') + '</details>').join('');
+  $('hv-ekle').disabled = !hvSecim.size;
+  $('hv-ekle').textContent = hvSecim.size ? `Seçilen ${hvSecim.size} soruyu ekle` : 'Seçilenleri ekle';
+}
+$('s-havuz').addEventListener('click', e => { const b = e.target.closest('.seg button'); if (!b) return;
+  hvAyar[b.dataset.k] = b.dataset.k === 'sinif' ? +b.dataset.v : b.dataset.v; hvCiz(); });
+$('hv-liste').addEventListener('change', e => {
+  const c = e.target; const ek = hvEklendi();
+  if (c.dataset.id){ c.checked ? hvSecim.add(c.dataset.id) : hvSecim.delete(c.dataset.id); }
+  else if (c.dataset.konu){
+    const l = hvHavuz().filter(q => q.sinif === hvAyar.sinif && q.konu === c.dataset.konu && (hvAyar.zorluk === 'karisik' || q.zorluk === hvAyar.zorluk) && !ek.has(q.soru.toLocaleLowerCase('tr')));
+    l.forEach(q => c.checked ? hvSecim.add(q.id) : hvSecim.delete(q.id));
+  }
+  const acik = [...document.querySelectorAll('#hv-liste details')].map(d => d.open);
+  hvCiz(); document.querySelectorAll('#hv-liste details').forEach((d, i) => d.open = acik[i] ?? d.open);
+});
+$('hv-ekle').onclick = () => {
+  const havuz = hvHavuz(), ek = hvEklendi();
+  const yeni = havuz.filter(q => hvSecim.has(q.id) && !ek.has(q.soru.toLocaleLowerCase('tr'))).map(q => ({...q, id:'hv-' + q.id, tema:temaOf(q), ogretmen:true, havuz:true}));
+  if (!yeni.length) return;
+  try { localStorage.setItem('vs-osorular', JSON.stringify([...osOku(), ...yeni])); }
+  catch { $('hv-durum').textContent = 'Kaydedilemedi: cihazın depolama alanı dolmuş olabilir.'; $('hv-durum').className = 'durum hata'; return; }
+  const k = osecimOku(); yeni.forEach(q => k.add(q.id)); osecimYaz(k);
+  havuzYenile(); hvSecim.clear();
+  const acik = [...document.querySelectorAll('#hv-liste details')].map(d => d.open);
+  hvCiz(); document.querySelectorAll('#hv-liste details').forEach((d, i) => d.open = acik[i] ?? d.open);
+  $('hv-durum').textContent = `${yeni.length} soru senin sorularına eklendi ve oda kurarken sorulacaklar arasında işaretlendi.`; $('hv-durum').className = 'durum ok';
+};
+$('b-havuz').onclick = () => { Ses.baslat(); hvEkrani('start'); };
+$('b-havuz2').onclick = () => hvEkrani('setup');
 $('os-iptal').onclick = osFormTemizle;
 $('os-form').onsubmit = e => {
   e.preventDefault();

@@ -4,6 +4,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Biyolojideki dönüm noktaları",
   "soru": "Türkiye'nin ilk uzay yolcusu kimdir?",
   "secenekler": [
@@ -21,6 +22,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Biyolojideki dönüm noktaları",
   "soru": "Hastalıkların mikroorganizmalarla bulaştığını ilk öne süren tabip kimdir?",
   "secenekler": [
@@ -38,6 +40,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "kan",
+  "tema": "1. Tema: Yaşam",
   "konu": "Biyolojideki dönüm noktaları",
   "soru": "İlk antibiyotik olan penisilini kim buldu?",
   "secenekler": [
@@ -55,6 +58,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Biyolojideki dönüm noktaları",
   "soru": "DNA'nın çift sarmal yapısı hangi yıl keşfedildi?",
   "secenekler": [
@@ -72,6 +76,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Biyolojideki dönüm noktaları",
   "soru": "Klonlanan ilk memeli olan koyunun adı nedir?",
   "secenekler": [
@@ -89,6 +94,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Biyolojideki dönüm noktaları",
   "soru": "\"Micrographia\" adlı eserde hücreyi ilk tanımlayan kimdir?",
   "secenekler": [
@@ -106,6 +112,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Bilimsel araştırma süreci",
   "soru": "Kendiliğinden oluşum fikrini deneyleriyle çürüten bilim insanı kimdir?",
   "secenekler": [
@@ -123,6 +130,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Bilimsel araştırma süreci",
   "soru": "Bilimsel araştırmanın ilk aşaması hangisidir?",
   "secenekler": [
@@ -140,6 +148,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Bilimsel araştırma süreci",
   "soru": "Deneyde araştırmacının değiştirdiği değişkene ne denir?",
   "secenekler": [
@@ -157,6 +166,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Bilimsel araştırma süreci",
   "soru": "Hipotezden akıl yürütmeyle çıkarılan sonuçlara ne denir?",
   "secenekler": [
@@ -174,6 +184,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Bilimsel araştırma süreci",
   "soru": "Deneyde elde edilen verilerin yorumlanmasına ne denir?",
   "secenekler": [
@@ -191,6 +202,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Bilim etiği",
   "soru": "Aynı araştırma sonucunu birden fazla yerde yayımlamak neyin ihlalidir?",
   "secenekler": [
@@ -208,6 +220,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Canlıların ortak özellikleri",
   "soru": "Bütün organizmaların ortak yapı birimi nedir?",
   "secenekler": [
@@ -225,6 +238,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Yaşam",
   "konu": "Canlıların ortak özellikleri",
   "soru": "Büyük moleküllerin küçük bileşenlerine ayrışmasına ne denir?",
   "secenekler": [
@@ -242,6 +256,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "bosaltim",
+  "tema": "1. Tema: Yaşam",
   "konu": "Canlıların ortak özellikleri",
   "soru": "İnsanda idrar hangi organda süzülür?",
   "secenekler": [
@@ -259,6 +274,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Canlıların ortak özellikleri",
   "soru": "Tek hücrelilerde büyüme neyin artışıdır?",
   "secenekler": [
@@ -276,6 +292,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Canlıların ortak özellikleri",
   "soru": "Yapıların zamanla görev yapma olgunluğuna erişmesine ne denir?",
   "secenekler": [
@@ -293,6 +310,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Canlıların ortak özellikleri",
   "soru": "Aynı türün bireyleri arasındaki farklılıklara ne denir?",
   "secenekler": [
@@ -310,6 +328,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Canlıların ortak özellikleri",
   "soru": "Döllenme olmadan tek atadan yavru oluşmasına ne denir?",
   "secenekler": [
@@ -327,6 +346,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Canlıların ortak özellikleri",
   "soru": "Eşeyli üremede yavrular neden farklı özellikler taşır?",
   "secenekler": [
@@ -344,6 +364,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Sınıflandırma",
   "soru": "Canlıları sınıflandırma ilke ve ölçütlerini belirleyen bilim dalı hangisidir?",
   "secenekler": [
@@ -361,6 +382,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Sınıflandırma",
   "soru": "Ortak özellikli canlıların oluşturduğu sınıflandırma grubuna ne denir?",
   "secenekler": [
@@ -378,6 +400,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Sınıflandırma",
   "soru": "İkili adlandırmada tür adının ilk kelimesi neyi gösterir?",
   "secenekler": [
@@ -395,6 +418,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Sınıflandırma",
   "soru": "Birbirine yakın türlerin oluşturduğu kategoriye ne denir?",
   "secenekler": [
@@ -412,6 +436,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Sınıflandırma",
   "soru": "Âlemden türe doğru hangisi artar?",
   "secenekler": [
@@ -429,6 +454,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Sınıflandırma",
   "soru": "Kaplan sınıflandırmada hangi aileye aittir?",
   "secenekler": [
@@ -446,6 +472,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Dünyada yaklaşık kaç canlı türü keşfedilmiştir?",
   "secenekler": [
@@ -463,6 +490,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Prokaryot hücre yapısındaki iki domain hangileridir?",
   "secenekler": [
@@ -480,6 +508,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Moleküler düzeyde ökaryotlara daha çok benzeyen prokaryotlar hangileridir?",
   "secenekler": [
@@ -497,6 +526,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Ökaryotlarda DNA'nın sarıldığı proteinlere ne denir?",
   "secenekler": [
@@ -514,6 +544,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Bakterilerin genetik materyali nasıl bir yapıdadır?",
   "secenekler": [
@@ -531,6 +562,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Amip hangi yapıyla hareket eder?",
   "secenekler": [
@@ -548,6 +580,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Mantar hiflerinin oluşturduğu ağsı yapıya ne denir?",
   "secenekler": [
@@ -565,6 +598,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Kapalı tohumlularda embriyoyu besleyen depo dokuya ne denir?",
   "secenekler": [
@@ -582,6 +616,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Sinir sistemi ve ağız yapısının ilk görüldüğü hayvan grubu hangisidir?",
   "secenekler": [
@@ -599,6 +634,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Hayvanlar âleminin en kalabalık grubu hangisidir?",
   "secenekler": [
@@ -616,6 +652,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Süngerler besinlerini nasıl alır?",
   "secenekler": [
@@ -633,6 +670,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "kan",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Omurgalılarda oksijen taşıyan hemoglobin nerede bulunur?",
   "secenekler": [
@@ -650,6 +688,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "kan",
+  "tema": "1. Tema: Yaşam",
   "konu": "Üç üst âlem sistemi",
   "soru": "Memelilerde anne ile yavru arasında madde geçişini hangi yapı sağlar?",
   "secenekler": [
@@ -667,6 +706,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Biyoçeşitlilik",
   "soru": "Antalya semenderini keşfeden bilim insanı kimdir?",
   "secenekler": [
@@ -684,6 +724,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "1. Tema: Yaşam",
   "konu": "Biyoçeşitlilik",
   "soru": "Türk hamsteri olarak da bilinen tür hangisidir?",
   "secenekler": [
@@ -701,6 +742,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "İnorganik moleküller",
   "soru": "Canlıların yapısında en çok bulunan inorganik madde hangisidir?",
   "secenekler": [
@@ -718,6 +760,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "İnorganik moleküller",
   "soru": "Su moleküllerinin birbirine tutunmasına ne denir?",
   "secenekler": [
@@ -735,6 +778,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "İnorganik moleküller",
   "soru": "Bazı böceklerin su üstünde yürümesini sağlayan özellik hangisidir?",
   "secenekler": [
@@ -752,6 +796,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "İnorganik moleküller",
   "soru": "Su molekülünün asimetrik yük dağılımına ne denir?",
   "secenekler": [
@@ -769,6 +814,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "kan",
+  "tema": "2. Tema: Organizasyon",
   "konu": "İnorganik moleküller",
   "soru": "Kanda oksijen taşınmasında görevli mineral hangisidir?",
   "secenekler": [
@@ -786,6 +832,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Karbonhidratlar",
   "soru": "Beş karbonlu monosakkaritlere ne ad verilir?",
   "secenekler": [
@@ -803,6 +850,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Karbonhidratlar",
   "soru": "DNA'nın yapısındaki şeker hangisidir?",
   "secenekler": [
@@ -820,6 +868,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Karbonhidratlar",
   "soru": "Balda ve meyvelerde doğal olarak bulunan heksoz hangisidir?",
   "secenekler": [
@@ -837,6 +886,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Karbonhidratlar",
   "soru": "İki monosakkariti birleştiren bağın adı nedir?",
   "secenekler": [
@@ -854,6 +904,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Karbonhidratlar",
   "soru": "Monomerler birleşirken su çıkmasına ne ad verilir?",
   "secenekler": [
@@ -871,6 +922,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Karbonhidratlar",
   "soru": "Bitki hücre duvarına destek sağlayan polisakkarit hangisidir?",
   "secenekler": [
@@ -888,6 +940,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Karbonhidratlar",
   "soru": "Yapısal polisakkaritlere hangi ikisi örnektir?",
   "secenekler": [
@@ -905,6 +958,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Lipitler",
   "soru": "Karbonları arasında çift bağ bulunan yağ asidine ne denir?",
   "secenekler": [
@@ -922,6 +976,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Lipitler",
   "soru": "Trigliseritin yapısında gliserole kaç yağ asidi bağlıdır?",
   "secenekler": [
@@ -939,6 +994,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Lipitler",
   "soru": "Hücre zarının temel yapısını oluşturan lipit hangisidir?",
   "secenekler": [
@@ -956,6 +1012,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Lipitler",
   "soru": "Hücre zarında kolesterol artarsa ne olur?",
   "secenekler": [
@@ -973,6 +1030,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Proteinler",
   "soru": "Amino asitler arasında kurulan bağa ne ad verilir?",
   "secenekler": [
@@ -990,6 +1048,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Proteinler",
   "soru": "Amino asitleri birleştirerek protein sentezleyen yapı hangisidir?",
   "secenekler": [
@@ -1007,6 +1066,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Proteinler",
   "soru": "Bozulan proteinin yeniden üç boyutlu yapı kazanmasına ne denir?",
   "secenekler": [
@@ -1024,6 +1084,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Enzimler",
   "soru": "Tepkimeyi hızlandırıp kendisi değişmeyen maddeye ne denir?",
   "secenekler": [
@@ -1041,6 +1102,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Enzimler",
   "soru": "Enzimlerin şekil değiştirerek substrata uymasına ne denir?",
   "secenekler": [
@@ -1058,6 +1120,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Enzimler",
   "soru": "Organik yapılı kofaktöre ne ad verilir?",
   "secenekler": [
@@ -1075,6 +1138,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Enzimler",
   "soru": "Enzimler tepkimelerin neyini düşürür?",
   "secenekler": [
@@ -1092,6 +1156,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Enzimler",
   "soru": "Metabolik yolda son ürün fazlası genellikle hangi enzimi baskılar?",
   "secenekler": [
@@ -1109,6 +1174,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Enzimler",
   "soru": "Enzimin en aktif olduğu sıcaklığa ne denir?",
   "secenekler": [
@@ -1126,6 +1192,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Enzimler",
   "soru": "Hücre içi enzimlerin çoğunun optimum pH aralığı nedir?",
   "secenekler": [
@@ -1143,6 +1210,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Nükleik asitler",
   "soru": "DNA'da bulunup RNA'da bulunmayan baz hangisidir?",
   "secenekler": [
@@ -1160,6 +1228,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Nükleik asitler",
   "soru": "DNA'da guanin ile sitozin arasında kaç hidrojen bağı vardır?",
   "secenekler": [
@@ -1177,6 +1246,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Nükleik asitler",
   "soru": "Çift sarmal DNA'da pürin sayısı neye eşittir?",
   "secenekler": [
@@ -1194,6 +1264,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Vitaminler",
   "soru": "İnsanların üretemediği askorbik asit hangi vitamindir?",
   "secenekler": [
@@ -1211,6 +1282,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Vitaminler",
   "soru": "Görme pigmentinin yapısına katılan vitamin hangisidir?",
   "secenekler": [
@@ -1228,6 +1300,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Vitaminler",
   "soru": "Kolajen sentezinde görev alan vitamin hangisidir?",
   "secenekler": [
@@ -1245,6 +1318,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Organik moleküllerin tayini",
   "soru": "Nişasta hangi ayıraçla mavi-mor renk verir?",
   "secenekler": [
@@ -1262,6 +1336,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Organik moleküllerin tayini",
   "soru": "Proteinlerin tayininde kullanılan ayıraç hangisidir?",
   "secenekler": [
@@ -1279,6 +1354,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Organik moleküllerin tayini",
   "soru": "Glikoz Benedict çözeltisiyle hangi rengi verir?",
   "secenekler": [
@@ -1296,6 +1372,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Organik moleküllerin tayini",
   "soru": "Yağların tayininde kullanılan ayıraç hangisidir?",
   "secenekler": [
@@ -1313,6 +1390,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Organik moleküllerin tayini",
   "soru": "Glikojen Lugol ile hangi rengi verir?",
   "secenekler": [
@@ -1330,6 +1408,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre ve alt birimleri",
   "soru": "Prokaryot ve ökaryotların ortak organeli hangisidir?",
   "secenekler": [
@@ -1347,6 +1426,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre ve alt birimleri",
   "soru": "Hayvan hücrelerinde zara bağlı karbohidratların görevi nedir?",
   "secenekler": [
@@ -1364,6 +1444,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre ve alt birimleri",
   "soru": "Ribozomun yapısında hangi iki molekül bulunur?",
   "secenekler": [
@@ -1381,6 +1462,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre ve alt birimleri",
   "soru": "Ribozom yapım merkezi olarak bilinen yapı hangisidir?",
   "secenekler": [
@@ -1398,6 +1480,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre ve alt birimleri",
   "soru": "Hücrenin zar fabrikası olarak görev yapan yapı hangisidir?",
   "secenekler": [
@@ -1415,6 +1498,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre ve alt birimleri",
   "soru": "Salgı yapan hücrelerde bol bulunan, paketleme yapan organel hangisidir?",
   "secenekler": [
@@ -1432,6 +1516,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre ve alt birimleri",
   "soru": "Hidrojen peroksit oluşan oksidasyonlarda görevli organel hangisidir?",
   "secenekler": [
@@ -1449,6 +1534,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre ve alt birimleri",
   "soru": "Mitokondri iç zarının kıvrımlarına ne denir?",
   "secenekler": [
@@ -1466,6 +1552,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre ve alt birimleri",
   "soru": "Mitokondrinin ana görevi nedir?",
   "secenekler": [
@@ -1483,6 +1570,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre ve alt birimleri",
   "soru": "Kloroplastın içini dolduran sıvıya ne denir?",
   "secenekler": [
@@ -1500,6 +1588,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre ve alt birimleri",
   "soru": "Tilakoitlerin üst üste dizilmesiyle oluşan yapıya ne denir?",
   "secenekler": [
@@ -1517,6 +1606,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre zarından madde geçişleri",
   "soru": "Hangi madde geçişinde ATP harcanır?",
   "secenekler": [
@@ -1534,6 +1624,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre zarından madde geçişleri",
   "soru": "Hangi madde geçişi cansız ortamlarda da gerçekleşir?",
   "secenekler": [
@@ -1551,6 +1642,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre zarından madde geçişleri",
   "soru": "Ozmozda su hangi yöne hareket eder?",
   "secenekler": [
@@ -1568,6 +1660,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre zarından madde geçişleri",
   "soru": "Hipertonik ortamda hücrenin su kaybetmesine ne denir?",
   "secenekler": [
@@ -1585,6 +1678,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre zarından madde geçişleri",
   "soru": "Hipotonik ortamda su alarak şişen hücrenin durumu nedir?",
   "secenekler": [
@@ -1602,6 +1696,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre zarından madde geçişleri",
   "soru": "Hücreyle aynı madde yoğunluğundaki çözeltiye ne denir?",
   "secenekler": [
@@ -1619,6 +1714,7 @@
   "sinif": 9,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre zarından madde geçişleri",
   "soru": "Amipin beslenmesi hangi yolla gerçekleşir?",
   "secenekler": [
@@ -1636,6 +1732,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre zarından madde geçişleri",
   "soru": "Ekzositozda hücre zarının yüzeyine ne olur?",
   "secenekler": [
@@ -1653,6 +1750,7 @@
   "sinif": 9,
   "zorluk": "zor",
   "bolge": "bosaltim",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre zarından madde geçişleri",
   "soru": "Böbrekte yararlı maddelerin kana geri emilimi hangi yolla olur?",
   "secenekler": [
@@ -1670,6 +1768,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre, doku, organ ve sistemler",
   "soru": "Aynı görev için bir araya gelmiş hücre topluluğuna ne denir?",
   "secenekler": [
@@ -1687,6 +1786,7 @@
   "sinif": 9,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "2. Tema: Organizasyon",
   "konu": "Hücre, doku, organ ve sistemler",
   "soru": "Organizma düzeyinde organizasyonun ilk basamağı hangisidir?",
   "secenekler": [
@@ -1704,6 +1804,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Canlılık için enerji ve ATP",
   "soru": "ATP'nin yapısında kaç fosfat grubu bulunur?",
   "secenekler": [
@@ -1721,6 +1822,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Canlılık için enerji ve ATP",
   "soru": "ATP'nin yapısındaki şeker hangisidir?",
   "secenekler": [
@@ -1738,6 +1840,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Canlılık için enerji ve ATP",
   "soru": "ATP'de riboz ile fosfat arasındaki bağ hangisidir?",
   "secenekler": [
@@ -1755,6 +1858,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Canlılık için enerji ve ATP",
   "soru": "Enerjinin açığa çıktığı tepkimelere ne ad verilir?",
   "secenekler": [
@@ -1772,6 +1876,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Canlılık için enerji ve ATP",
   "soru": "ADP'ye fosfat eklenerek ATP sentezlenmesine ne denir?",
   "secenekler": [
@@ -1789,6 +1894,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Canlılık için enerji ve ATP",
   "soru": "ATP'nin hidrolizinde hangi ürünler oluşur?",
   "secenekler": [
@@ -1806,6 +1912,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Canlılık için enerji ve ATP",
   "soru": "ATP hücreler arasında aktarılabilir mi?",
   "secenekler": [
@@ -1823,6 +1930,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Işık enerjisiyle inorganik maddelerden organik madde üretimine ne denir?",
   "secenekler": [
@@ -1840,6 +1948,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Enerjiyi ışıktan sağlayarak besin üreten canlılara ne denir?",
   "secenekler": [
@@ -1857,6 +1966,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Fotosentezde görev yapan temel pigment hangisidir?",
   "secenekler": [
@@ -1874,6 +1984,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Suyun ışıkla parçalanmasına ne ad verilir?",
   "secenekler": [
@@ -1891,6 +2002,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Fotosentezde açığa çıkan oksijenin kaynağı nedir?",
   "secenekler": [
@@ -1908,6 +2020,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Işığa bağlı evrede NADP⁺ neye dönüşür?",
   "secenekler": [
@@ -1925,6 +2038,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Calvin döngüsü kloroplastın neresinde gerçekleşir?",
   "secenekler": [
@@ -1942,6 +2056,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Calvin döngüsü ışığa bağlı evrenin hangi ürünlerini kullanır?",
   "secenekler": [
@@ -1959,6 +2074,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Prokaryotlarda ışıktan bağımsız evre nerede gerçekleşir?",
   "secenekler": [
@@ -1976,6 +2092,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Lipitlerin sentezine katılan fotosentez ara ürünü hangisidir?",
   "secenekler": [
@@ -1993,6 +2110,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Fotosentez en düşük hızda hangi ışıkta gerçekleşir?",
   "secenekler": [
@@ -2010,6 +2128,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Engelmann deneyinde bakteriler hangi ışıklarda kümelendi?",
   "secenekler": [
@@ -2027,6 +2146,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "CO₂ arttıkça fotosentez hızı nasıl değişir?",
   "secenekler": [
@@ -2044,6 +2164,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Klorofilin yapısında bulunan mineral hangisidir?",
   "secenekler": [
@@ -2061,6 +2182,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Bitkilerin havaya oksijen verdiğini ilk gözlemleyen kimdir?",
   "secenekler": [
@@ -2078,6 +2200,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fotosentez",
   "soru": "Fotosentez için ışığın gerektiğini gösteren bilim insanı kimdir?",
   "secenekler": [
@@ -2095,6 +2218,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Kemosentez",
   "soru": "İnorganik madde oksidasyonundan enerji alarak besin üretmeye ne denir?",
   "secenekler": [
@@ -2112,6 +2236,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Kemosentez",
   "soru": "Besinini kemosentezle üreten canlılara ne denir?",
   "secenekler": [
@@ -2129,6 +2254,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Kemosentez",
   "soru": "Kemosentez yapan canlılar hangi gruptadır?",
   "secenekler": [
@@ -2146,6 +2272,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "1. Tema: Enerji",
   "konu": "Kemosentez",
   "soru": "Okyanus tabanında kemosentetik canlıların yaşadığı yerlere ne denir?",
   "secenekler": [
@@ -2163,6 +2290,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "agiz",
+  "tema": "1. Tema: Enerji",
   "konu": "Sindirim",
   "soru": "Büyük besinlerin yapı taşlarına parçalanmasına ne denir?",
   "secenekler": [
@@ -2180,6 +2308,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "mide",
+  "tema": "1. Tema: Enerji",
   "konu": "Sindirim",
   "soru": "Geviş getirenlerde selülozu sindiren enzimleri kim üretir?",
   "secenekler": [
@@ -2197,6 +2326,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "agiz",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Yetişkin bir insanda kaç diş bulunur?",
   "secenekler": [
@@ -2214,6 +2344,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "kalinbagirsak",
+  "tema": "1. Tema: Enerji",
   "konu": "Sindirim",
   "soru": "Otçullarda sindirim kanalının uzun olmasının yararı nedir?",
   "secenekler": [
@@ -2231,6 +2362,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "agiz",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Karbohidratların sindirimi nerede başlar?",
   "secenekler": [
@@ -2248,6 +2380,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "mide",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Proteinlerin kimyasal sindirimi nerede başlar?",
   "secenekler": [
@@ -2265,6 +2398,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "incebagirsak",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Yağların sindirimi nerede başlar?",
   "secenekler": [
@@ -2282,6 +2416,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "karaciger",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Safra hangi organda üretilir?",
   "secenekler": [
@@ -2299,6 +2434,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "karaciger",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Safra nerede depolanır?",
   "secenekler": [
@@ -2316,6 +2452,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "karaciger",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Safra tuzlarının görevi nedir?",
   "secenekler": [
@@ -2333,6 +2470,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "pankreas",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Pankreas öz suyu mideden gelen asidi neyle nötralize eder?",
   "secenekler": [
@@ -2350,6 +2488,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "mide",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Mide neden kendi asidiyle sindirilmez?",
   "secenekler": [
@@ -2367,6 +2506,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "mide",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Midede proteinleri denatüre eden madde hangisidir?",
   "secenekler": [
@@ -2384,6 +2524,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "mide",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Karbohidratlar midede neden sindirilmez?",
   "secenekler": [
@@ -2401,6 +2542,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "agiz",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Tükürük enzimi nişastayı hangi disakkarite parçalar?",
   "secenekler": [
@@ -2418,6 +2560,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "incebagirsak",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Kimyasal sindirimin büyük kısmı nerede gerçekleşir?",
   "secenekler": [
@@ -2435,6 +2578,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "kalinbagirsak",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Kalın bağırsak bakterileri hangi vitaminleri sentezler?",
   "secenekler": [
@@ -2452,6 +2596,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "kalinbagirsak",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda sindirim",
   "soru": "Kalın bağırsakta en çok hangi madde emilir?",
   "secenekler": [
@@ -2469,6 +2614,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "incebagirsak",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda emilim",
   "soru": "Sindirilmiş besinlerin kana geçişine ne denir?",
   "secenekler": [
@@ -2486,6 +2632,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "incebagirsak",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda emilim",
   "soru": "İnce bağırsakta yüzeyi artıran parmak şeklindeki çıkıntılara ne denir?",
   "secenekler": [
@@ -2503,6 +2650,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "incebagirsak",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda emilim",
   "soru": "Villus hücrelerindeki fırça şeklindeki uzantılara ne denir?",
   "secenekler": [
@@ -2520,6 +2668,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "incebagirsak",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda emilim",
   "soru": "Trigliseritlerin protein ve kolesterolle kaplanmasıyla oluşan yapı hangisidir?",
   "secenekler": [
@@ -2537,6 +2686,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "incebagirsak",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda emilim",
   "soru": "Yağda çözünen vitaminler hangi yolla taşınır?",
   "secenekler": [
@@ -2554,6 +2704,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "karaciger",
+  "tema": "1. Tema: Enerji",
   "konu": "İnsanda emilim",
   "soru": "Bağırsak kılcallarına emilen besinler önce hangi organa gider?",
   "secenekler": [
@@ -2571,6 +2722,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "akciger",
+  "tema": "1. Tema: Enerji",
   "konu": "Hücresel solunum",
   "soru": "Hücrenin enerji santrali olarak bilinen organel hangisidir?",
   "secenekler": [
@@ -2588,6 +2740,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "akciger",
+  "tema": "1. Tema: Enerji",
   "konu": "Hücresel solunum",
   "soru": "Oksijenli solunumun ilk evresi hangisidir?",
   "secenekler": [
@@ -2605,6 +2758,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "akciger",
+  "tema": "1. Tema: Enerji",
   "konu": "Hücresel solunum",
   "soru": "Ökaryotlarda oksijenli solunum nerede tamamlanır?",
   "secenekler": [
@@ -2622,6 +2776,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "akciger",
+  "tema": "1. Tema: Enerji",
   "konu": "Hücresel solunum",
   "soru": "Piruvat mitokondride hangi moleküle dönüşür?",
   "secenekler": [
@@ -2639,6 +2794,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "akciger",
+  "tema": "1. Tema: Enerji",
   "konu": "Hücresel solunum",
   "soru": "Bir glikoz için Krebs döngüsü kaç kez gerçekleşir?",
   "secenekler": [
@@ -2656,6 +2812,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "akciger",
+  "tema": "1. Tema: Enerji",
   "konu": "Hücresel solunum",
   "soru": "Ökaryotlarda ETS nerede bulunur?",
   "secenekler": [
@@ -2673,6 +2830,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "akciger",
+  "tema": "1. Tema: Enerji",
   "konu": "Hücresel solunum",
   "soru": "Oksijenli solunumda son elektron alıcısı hangisidir?",
   "secenekler": [
@@ -2690,6 +2848,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "akciger",
+  "tema": "1. Tema: Enerji",
   "konu": "Hücresel solunum",
   "soru": "Oksijenli solunumun son ürünleri hangileridir?",
   "secenekler": [
@@ -2707,6 +2866,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Besinlerin solunuma katılması",
   "soru": "Amino asit yıkımında fazladan oluşan atık hangisidir?",
   "secenekler": [
@@ -2724,6 +2884,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Besinlerin solunuma katılması",
   "soru": "Gliserol solunuma hangi evreden katılır?",
   "secenekler": [
@@ -2741,6 +2902,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "1. Tema: Enerji",
   "konu": "Fermantasyon",
   "soru": "Piruvatın oksijensiz ortamda laktik asit ya da alkole dönüşmesine ne denir?",
   "secenekler": [
@@ -2758,6 +2920,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "1. Tema: Enerji",
   "konu": "Fermantasyon",
   "soru": "Fermantasyon hücrenin neresinde gerçekleşir?",
   "secenekler": [
@@ -2775,6 +2938,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fermantasyon",
   "soru": "Hamurun kabarmasını sağlayan gaz hangisidir?",
   "secenekler": [
@@ -2792,6 +2956,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fermantasyon",
   "soru": "Etil alkol fermantasyonunda piruvattan CO₂ çıkınca ne oluşur?",
   "secenekler": [
@@ -2809,6 +2974,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fermantasyon",
   "soru": "Fermantasyonda NAD⁺ yenilenmesinin önemi nedir?",
   "secenekler": [
@@ -2826,6 +2992,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Fermantasyon",
   "soru": "Glikoliz sonunda net olarak ne oluşur?",
   "secenekler": [
@@ -2843,6 +3010,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Enerji ve metabolizma",
   "soru": "Basit moleküllerden karmaşık moleküllerin sentezine ne denir?",
   "secenekler": [
@@ -2860,6 +3028,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "besin",
+  "tema": "1. Tema: Enerji",
   "konu": "Enerji ve metabolizma",
   "soru": "1 gram yağ yaklaşık kaç kcal enerji verir?",
   "secenekler": [
@@ -2877,6 +3046,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Ekosistemin bileşenleri",
   "soru": "Canlıların birbirleri ve çevreleriyle ilişkisini inceleyen bilim dalı hangisidir?",
   "secenekler": [
@@ -2894,6 +3064,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Ekosistemin bileşenleri",
   "soru": "Bir bölgede uzun yıllar hüküm süren hava koşullarının ortalamasına ne denir?",
   "secenekler": [
@@ -2911,6 +3082,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Ekosistemin bileşenleri",
   "soru": "Toprağın organik kısmını oluşturan çürümüş maddeye ne denir?",
   "secenekler": [
@@ -2928,6 +3100,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon ve komünite",
   "soru": "Bir canlının doğal yaşama ortamına ne denir?",
   "secenekler": [
@@ -2945,6 +3118,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon ve komünite",
   "soru": "Bir alandaki etkileşim hâlindeki tüm türlerin topluluğuna ne denir?",
   "secenekler": [
@@ -2962,6 +3136,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon ve komünite",
   "soru": "Aynı türün bireyleri arasındaki rekabete ne denir?",
   "secenekler": [
@@ -2979,6 +3154,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon ve komünite",
   "soru": "Gause deneyi hangi etkileşimi gösterir?",
   "secenekler": [
@@ -2996,6 +3172,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon ve komünite",
   "soru": "Vaşak sayısı artınca kar tavşanı sayısı nasıl değişir?",
   "secenekler": [
@@ -3013,6 +3190,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "kalinbagirsak",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon ve komünite",
   "soru": "İnsan ile kalın bağırsak bakterileri arasındaki ilişki hangisidir?",
   "secenekler": [
@@ -3030,6 +3208,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon ve komünite",
   "soru": "Baklagil köklerinde azot bakterilerinin oluşturduğu yapıya ne denir?",
   "secenekler": [
@@ -3047,6 +3226,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon ve komünite",
   "soru": "Remora balığı ile köpek balığı arasındaki ilişki hangisidir?",
   "secenekler": [
@@ -3064,6 +3244,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon ve komünite",
   "soru": "Ökse otu ile üzerinde yaşadığı ağaç arasındaki ilişki hangisidir?",
   "secenekler": [
@@ -3081,6 +3262,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon ve komünite",
   "soru": "Parazitizmde zarar gören türe ne ad verilir?",
   "secenekler": [
@@ -3098,6 +3280,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Süksesyon",
   "soru": "Çıplak kayalara ilk yerleşen canlılar hangileridir?",
   "secenekler": [
@@ -3115,6 +3298,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Süksesyon",
   "soru": "Türlerin zamanla sıralı olarak birbirinin yerini almasına ne denir?",
   "secenekler": [
@@ -3132,6 +3316,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon dinamiği",
   "soru": "Birim alandaki birey sayısına ne denir?",
   "secenekler": [
@@ -3149,6 +3334,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon dinamiği",
   "soru": "Bir alanda bulunabilecek en fazla birey sayısına ne denir?",
   "secenekler": [
@@ -3166,6 +3352,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Popülasyon dinamiği",
   "soru": "Popülasyonun büyümesini engelleyen etkenlerin tümüne ne denir?",
   "secenekler": [
@@ -3183,6 +3370,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Madde ve enerji akışı",
   "soru": "Besin zincirinde biyokütlesi en fazla olan basamak hangisidir?",
   "secenekler": [
@@ -3200,6 +3388,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Madde ve enerji akışı",
   "soru": "Birbirine bağlı besin zincirlerinin oluşturduğu yapıya ne denir?",
   "secenekler": [
@@ -3217,6 +3406,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Madde ve enerji akışı",
   "soru": "Zehirli maddelerin üst basamaklarda daha çok birikmesine ne denir?",
   "secenekler": [
@@ -3234,6 +3424,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Madde ve enerji akışı",
   "soru": "İtai itai hastalığı hangi ağır metalle ilişkilidir?",
   "secenekler": [
@@ -3251,6 +3442,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Madde döngüleri",
   "soru": "Atmosferdeki azotun kullanılabilir forma dönüşmesine ne denir?",
   "secenekler": [
@@ -3268,6 +3460,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Madde döngüleri",
   "soru": "Azotun topraktan atmosfere dönmesine ne denir?",
   "secenekler": [
@@ -3285,6 +3478,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Madde döngüleri",
   "soru": "Fosil yakıtlar nasıl oluşur?",
   "secenekler": [
@@ -3302,6 +3496,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Sürdürülebilirlik",
   "soru": "Göllerde besin tuzu artışıyla algların aşırı çoğalmasına ne denir?",
   "secenekler": [
@@ -3319,6 +3514,7 @@
   "sinif": 10,
   "zorluk": "zor",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Sürdürülebilirlik",
   "soru": "Kirleticilerin canlılar kullanılarak temizlenmesine ne denir?",
   "secenekler": [
@@ -3336,6 +3532,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Sürdürülebilirlik",
   "soru": "Ozon tabakası incelirse yeryüzüne ne artar?",
   "secenekler": [
@@ -3353,6 +3550,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Ekolojik ayak izi",
   "soru": "Kaynakları yenilemek için gereken alanın ölçüsüne ne denir?",
   "secenekler": [
@@ -3370,6 +3568,7 @@
   "sinif": 10,
   "zorluk": "orta",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Biyoçeşitliliğin korunması",
   "soru": "Amik Gölü kurutulunca Türkiye'de nesli tükenen kuş hangisidir?",
   "secenekler": [
@@ -3387,6 +3586,7 @@
   "sinif": 10,
   "zorluk": "kolay",
   "bolge": "cevre",
+  "tema": "2. Tema: Ekoloji",
   "konu": "Atık yönetimi",
   "soru": "Organik atıkların ayrışmasıyla oluşan gübreye ne denir?",
   "secenekler": [
@@ -3404,6 +3604,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Bitkisel hormonlar",
   "soru": "Bitkilerde büyüme hormonu olarak adlandırılan hormon hangisidir?",
   "secenekler": [
@@ -3421,6 +3622,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Bitkisel hormonlar",
   "soru": "Çilekteki akenler hangi hormonu üreterek meyve büyümesini sağlar?",
   "secenekler": [
@@ -3438,6 +3640,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Bitkisel hormonlar",
   "soru": "Çiçekçilerin kesme çiçeklerin raf ömrünü uzatmak için kullandığı hormon hangisidir?",
   "secenekler": [
@@ -3455,6 +3658,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Bitkisel hormonlar",
   "soru": "Üst tomurcuk kesilince yan tomurcukların büyümesini hangi hormon sağlar?",
   "secenekler": [
@@ -3472,6 +3676,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Bitkisel hormonlar",
   "soru": "Eksikliğinde bitkilerin cüce kaldığı hormon hangisidir?",
   "secenekler": [
@@ -3489,6 +3694,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Bitkisel hormonlar",
   "soru": "Tohumun uyku hâlini (dormansi) ortadan kaldıran hormon hangisidir?",
   "secenekler": [
@@ -3506,6 +3712,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Bitkisel hormonlar",
   "soru": "Kuraklıkta stomaları kapatarak su kaybını önleyen hormon hangisidir?",
   "secenekler": [
@@ -3523,6 +3730,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Bitkisel hormonlar",
   "soru": "Meyvelerin olgunlaşmasını sağlayan gaz hâlindeki hormon hangisidir?",
   "secenekler": [
@@ -3540,6 +3748,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Bitkisel hormonlar",
   "soru": "Olgunlaşan bir meyve yanındaki meyveleri nasıl etkiler?",
   "secenekler": [
@@ -3557,6 +3766,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Tropizma ve nasti",
   "soru": "Bitki köklerinin gübreye doğru yönelmesine ne denir?",
   "secenekler": [
@@ -3574,6 +3784,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Tropizma ve nasti",
   "soru": "Uyaranın yönüne doğru olan yönelim hareketine ne denir?",
   "secenekler": [
@@ -3591,6 +3802,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Tropizma ve nasti",
   "soru": "Küstümotunun dokununca yapraklarını kapatması hangi harekettir?",
   "secenekler": [
@@ -3608,6 +3820,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Tropizma ve nasti",
   "soru": "Nasti hareketleri hangi mekanizmayla gerçekleşir?",
   "secenekler": [
@@ -3625,6 +3838,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Bitkilerde yönelme hareketleri",
   "soru": "Kökün aşağı, gövdenin yukarı yönelmesini sağlayan uyaran hangisidir?",
   "secenekler": [
@@ -3642,6 +3856,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Bitkilerde yönelme hareketleri",
   "soru": "Gövdenin ışığa yönelmesi hangi hormonun dağılımıyla açıklanır?",
   "secenekler": [
@@ -3659,6 +3874,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu reseptörleri",
   "soru": "Doku hasarına duyarlı reseptörlere ne ad verilir?",
   "secenekler": [
@@ -3676,6 +3892,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu reseptörleri",
   "soru": "Reseptörleri epitel yapısında olan duyu organları hangileridir?",
   "secenekler": [
@@ -3693,6 +3910,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Nöronların yapısı",
   "soru": "Aksonun dallanarak sonlandığı bölgeye ne denir?",
   "secenekler": [
@@ -3710,6 +3928,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Nöronların yapısı",
   "soru": "Miyelin kılıfın kesintiye uğradığı yere ne denir?",
   "secenekler": [
@@ -3727,6 +3946,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Nöronların yapısı",
   "soru": "Miyelinli sinirlerde aksiyon potansiyeli nerede oluşur?",
   "secenekler": [
@@ -3744,6 +3964,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Nöronların yapısı",
   "soru": "Tek sinir hücresine uyaran şiddeti artınca ne artar?",
   "secenekler": [
@@ -3761,6 +3982,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Nöronların yapısı",
   "soru": "Nöronların birbiriyle iletişim kurduğu bağlantı noktasına ne denir?",
   "secenekler": [
@@ -3778,6 +4000,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "Göze rengini veren yapı hangisidir?",
   "secenekler": [
@@ -3795,6 +4018,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "Göz bebeği fazla ışıkta nasıl değişir?",
   "secenekler": [
@@ -3812,6 +4036,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "Göz merceği ile retina arasındaki en büyük boşlukta ne bulunur?",
   "secenekler": [
@@ -3829,6 +4054,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "Görme sinirlerinin retinadan çıktığı noktaya ne denir?",
   "secenekler": [
@@ -3846,6 +4072,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "Retinadaki fotoreseptörler şekillerine göre hangi adları alır?",
   "secenekler": [
@@ -3863,6 +4090,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "Damar tabakadaki koyu pigmentlerin görevi nedir?",
   "secenekler": [
@@ -3880,6 +4108,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "Ses dalgalarını titreşimlere dönüştüren yapı hangisidir?",
   "secenekler": [
@@ -3897,6 +4126,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "İşitme reseptörlerinin bulunduğu Corti organı nerededir?",
   "secenekler": [
@@ -3914,6 +4144,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "Dengeyle ilgili tüylü duyu hücreleri iç kulağın neresinde bulunur?",
   "secenekler": [
@@ -3931,6 +4162,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "Nezle olunca tat alma duyusu neden azalır?",
   "secenekler": [
@@ -3948,6 +4180,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "Derinin dış tabakasına ne ad verilir?",
   "secenekler": [
@@ -3965,6 +4198,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Duyu organları",
   "soru": "Dokunma reseptörleri en fazla nerede bulunur?",
   "secenekler": [
@@ -3982,6 +4216,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Hayvanlarda sinir sistemi",
   "soru": "Eklem bacaklılardaki sinir sistemi tipine ne denir?",
   "secenekler": [
@@ -3999,6 +4234,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Hayvanlarda sinir sistemi",
   "soru": "Omurgalılarda omurilik vücudun hangi tarafındadır?",
   "secenekler": [
@@ -4016,6 +4252,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "İnsan sinir sistemi",
   "soru": "Merkezi sinir sistemi hangi yapılardan oluşur?",
   "secenekler": [
@@ -4033,6 +4270,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "İnsan sinir sistemi",
   "soru": "Düşünme ve karar verme hangi nöronlarda gerçekleşir?",
   "secenekler": [
@@ -4050,6 +4288,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "İnsan sinir sistemi",
   "soru": "Tepkinin gözlendiği kas ya da bez gibi organlara ne denir?",
   "secenekler": [
@@ -4067,6 +4306,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "İnsan sinir sistemi",
   "soru": "Beyni saran üç katlı zara ne ad verilir?",
   "secenekler": [
@@ -4084,6 +4324,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "İnsan sinir sistemi",
   "soru": "Denge kontrolünü sağlayan beyin bölümü hangisidir?",
   "secenekler": [
@@ -4101,6 +4342,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "İnsan sinir sistemi",
   "soru": "Omurga kaç omurdan oluşur?",
   "secenekler": [
@@ -4118,6 +4360,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "İnsan sinir sistemi",
   "soru": "İstemli hareketleri kontrol eden sinir sistemi bölümü hangisidir?",
   "secenekler": [
@@ -4135,6 +4378,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Refleks mekanizması",
   "soru": "Refleks sırasında uyartının izlediği yola ne denir?",
   "secenekler": [
@@ -4152,6 +4396,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Refleks mekanizması",
   "soru": "Diz kapağı refleksinde hangi iki nöron görev alır?",
   "secenekler": [
@@ -4169,6 +4414,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "1. Tema: Tepki",
   "konu": "Refleks mekanizması",
   "soru": "Elini sıcak bir yüzeyden çekme refleksinin merkezi neresidir?",
   "secenekler": [
@@ -4186,6 +4432,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kemik, eklem ve kaslar",
   "soru": "Kemik hücrelerine ne ad verilir?",
   "secenekler": [
@@ -4203,6 +4450,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kemik, eklem ve kaslar",
   "soru": "Kemiğin kalınlaşması ve onarılmasında görevli dış zar hangisidir?",
   "secenekler": [
@@ -4220,6 +4468,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kemik, eklem ve kaslar",
   "soru": "Uzun kemiklerin ilik boşluğunda hangi ilik bulunur?",
   "secenekler": [
@@ -4237,6 +4486,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kemik, eklem ve kaslar",
   "soru": "Yetişkin insanda yaklaşık kaç kemik bulunur?",
   "secenekler": [
@@ -4254,6 +4504,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kemik, eklem ve kaslar",
   "soru": "Burun ucu ve soluk borusunda hangi kıkırdak bulunur?",
   "secenekler": [
@@ -4271,6 +4522,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kemik, eklem ve kaslar",
   "soru": "Kemiklerin birbirine bağlandığı noktalara ne denir?",
   "secenekler": [
@@ -4288,6 +4540,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kemik, eklem ve kaslar",
   "soru": "Oynar eklemlerde kemikleri birbirine bağlayan yapılara ne denir?",
   "secenekler": [
@@ -4305,6 +4558,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kemik, eklem ve kaslar",
   "soru": "Kas hücresinin zarına ne ad verilir?",
   "secenekler": [
@@ -4322,6 +4576,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kemik, eklem ve kaslar",
   "soru": "Birbirine zıt çalışan kaslara ne ad verilir?",
   "secenekler": [
@@ -4339,6 +4594,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kemik, eklem ve kaslar",
   "soru": "Aynı anda kasılıp gevşeyen kaslara ne denir?",
   "secenekler": [
@@ -4356,6 +4612,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kemik, eklem ve kaslar",
   "soru": "Bantlaşma görülmeyen ve iç organlarda bulunan kas hangisidir?",
   "secenekler": [
@@ -4373,6 +4630,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kas kasılması",
   "soru": "Kasların en küçük kasılma birimi hangisidir?",
   "secenekler": [
@@ -4390,6 +4648,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kas kasılması",
   "soru": "Miyofibriller hangi iki proteinden oluşur?",
   "secenekler": [
@@ -4407,6 +4666,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kas kasılması",
   "soru": "Kasılmada aktin ile miyozinin bağlanmasını sağlayan iyon hangisidir?",
   "secenekler": [
@@ -4424,6 +4684,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kas kasılması",
   "soru": "Kas telinin kasılması için gereken en küçük uyartı şiddetine ne denir?",
   "secenekler": [
@@ -4441,6 +4702,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Kas kasılması",
   "soru": "Kasın sürekli kasılı kalma durumuna ne denir?",
   "secenekler": [
@@ -4458,6 +4720,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Bağışıklık sistemi",
   "soru": "Patojenlerin vücuda girip çoğalmasına ne denir?",
   "secenekler": [
@@ -4475,6 +4738,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Bağışıklık sistemi",
   "soru": "Bağışıklık sistemini inceleyen bilim dalı hangisidir?",
   "secenekler": [
@@ -4492,6 +4756,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Bağışıklık sistemi",
   "soru": "Çok hücreli parazitlerle savaşan akyuvar hangisidir?",
   "secenekler": [
@@ -4509,6 +4774,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Bağışıklık sistemi",
   "soru": "Virüs bulaşmamış hücreleri koruyan glikoprotein hangisidir?",
   "secenekler": [
@@ -4526,6 +4792,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Bağışıklık sistemi",
   "soru": "Aynı antijenle ikinci karşılaşmadaki hızlı yanıta ne denir?",
   "secenekler": [
@@ -4543,6 +4810,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Bağışıklık sistemi",
   "soru": "Dünyada kullanılan ilk aşı hangisidir?",
   "secenekler": [
@@ -4560,6 +4828,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Bağışıklık sistemi",
   "soru": "Çiçek aşısını ilk üreten bilim insanı kimdir?",
   "secenekler": [
@@ -4577,6 +4846,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Alerjik tepkiler",
   "soru": "Bağışıklık sisteminin aşırı tepki göstermesine ne denir?",
   "secenekler": [
@@ -4594,6 +4864,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Alerjik tepkiler",
   "soru": "Alerjik tepkiye yol açan maddeye ne ad verilir?",
   "secenekler": [
@@ -4611,6 +4882,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "kas",
+  "tema": "1. Tema: Tepki",
   "konu": "Alerjik tepkiler",
   "soru": "Alerjide mast hücrelerinin salgıladığı molekül hangisidir?",
   "secenekler": [
@@ -4628,6 +4900,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "akciger",
+  "tema": "1. Tema: Tepki",
   "konu": "Alerjik tepkiler",
   "soru": "Astım alerjik tepkisi hangi yapıda görülür?",
   "secenekler": [
@@ -4645,6 +4918,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "hucre",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Homeostazi",
   "soru": "Protistlerde fazla suyu hücre dışına atan yapı hangisidir?",
   "secenekler": [
@@ -4662,6 +4936,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "hucre",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Homeostazi",
   "soru": "Yaprak kenarında fazla suyu dışarı atan açıklıklara ne denir?",
   "secenekler": [
@@ -4679,6 +4954,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Homeostazi",
   "soru": "Vücut sıcaklığını düzenleyen merkez beynin neresindedir?",
   "secenekler": [
@@ -4696,6 +4972,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kan",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Pozitif ve negatif geri bildirim",
   "soru": "Kan pıhtılaşması hangi geri bildirim türüne örnektir?",
   "secenekler": [
@@ -4713,6 +4990,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "akciger",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Pozitif ve negatif geri bildirim",
   "soru": "Kanda CO₂ artınca solunum merkezi ne yapar?",
   "secenekler": [
@@ -4730,6 +5008,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "hucre",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Sinir sistemi ve homeostazi",
   "soru": "Hayat düğümü olarak bilinen beyin bölümü hangisidir?",
   "secenekler": [
@@ -4747,6 +5026,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "pankreas",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Endokrin sistem",
   "soru": "Sinir sistemi ile endokrin sistem arasında koordinasyonu sağlayan bez hangisidir?",
   "secenekler": [
@@ -4764,6 +5044,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "pankreas",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Endokrin sistem",
   "soru": "Doğumda rahim kasılmalarını başlatan hormon hangisidir?",
   "secenekler": [
@@ -4781,6 +5062,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "pankreas",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Endokrin sistem",
   "soru": "Kalsiyum dengesinde görevli parathormon hangi bezde üretilir?",
   "secenekler": [
@@ -4798,6 +5080,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "pankreas",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Endokrin sistem",
   "soru": "Karaciğerde glikojeni glikoza parçalatan pankreas hormonu hangisidir?",
   "secenekler": [
@@ -4815,6 +5098,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "bosaltim",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Endokrin sistem",
   "soru": "Böbreklerden sodyum emilimini artırıp potasyum atılımını sağlayan hormon hangisidir?",
   "secenekler": [
@@ -4832,6 +5116,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kan",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Dolaşım sistemi",
   "soru": "Kalp kasını içeren tabaka hangisidir?",
   "secenekler": [
@@ -4849,6 +5134,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kan",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Dolaşım sistemi",
   "soru": "Kan plazmasının yaklaşık yüzde kaçı sudur?",
   "secenekler": [
@@ -4866,6 +5152,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kan",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Dolaşım sistemi",
   "soru": "Kanın pıhtılaşmasında görevli hücre parçaları hangileridir?",
   "secenekler": [
@@ -4883,6 +5170,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "kan",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Dolaşım sistemi",
   "soru": "Doku sıvısını toplayıp kana geri kazandıran sistem hangisidir?",
   "secenekler": [
@@ -4900,6 +5188,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "akciger",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Solunum sistemi",
   "soru": "Alveollerle kan arasındaki gaz değişimine ne denir?",
   "secenekler": [
@@ -4917,6 +5206,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "akciger",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Solunum sistemi",
   "soru": "Soluk borusunun kapanmasını önleyen yapı hangisidir?",
   "secenekler": [
@@ -4934,6 +5224,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "akciger",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Solunum sistemi",
   "soru": "Soluk alıp verme hızını en çok etkileyen etken hangisidir?",
   "secenekler": [
@@ -4951,6 +5242,7 @@
   "sinif": 11,
   "zorluk": "kolay",
   "bolge": "bosaltim",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Boşaltım sistemi",
   "soru": "Böbreğin yapı ve görev birimi hangisidir?",
   "secenekler": [
@@ -4968,6 +5260,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "bosaltim",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Boşaltım sistemi",
   "soru": "Bowman kapsülü ve glomerulusun oluşturduğu yapıya ne denir?",
   "secenekler": [
@@ -4985,6 +5278,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "bosaltim",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Boşaltım sistemi",
   "soru": "Geri emilimin büyük kısmı nefronun neresinde gerçekleşir?",
   "secenekler": [
@@ -5002,6 +5296,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "bosaltim",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Boşaltım sistemi",
   "soru": "Kurak bölge memelilerinde Henle kulpu nasıldır?",
   "secenekler": [
@@ -5019,6 +5314,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "bosaltim",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Boşaltım sistemi",
   "soru": "Kan basıncı artınca süzülme hızı nasıl değişir?",
   "secenekler": [
@@ -5036,6 +5332,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "bosaltim",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Diabetes insipidus",
   "soru": "ADH eksikliğinde idrar miktarı nasıl değişir?",
   "secenekler": [
@@ -5053,6 +5350,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "pankreas",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Diyabet",
   "soru": "Hücrelerin insüline yanıtının azalmasına ne denir?",
   "secenekler": [
@@ -5070,6 +5368,7 @@
   "sinif": 11,
   "zorluk": "orta",
   "bolge": "kan",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Kan basıncı anormallikleri",
   "soru": "Büyük tansiyonun 140 mmHg ve üzerinde olmasına ne denir?",
   "secenekler": [
@@ -5087,6 +5386,7 @@
   "sinif": 11,
   "zorluk": "zor",
   "bolge": "kan",
+  "tema": "2. Tema: Homeostazi",
   "konu": "Sistemlerin eş güdümü",
   "soru": "Vücut sıcaklığının düşmesine ne ad verilir?",
   "secenekler": [

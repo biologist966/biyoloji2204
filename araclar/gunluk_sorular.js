@@ -185,8 +185,8 @@ Konular (soruları bunlara dengeli dağıt): ${konular.map(k => k.ad).join('; ')
 Zorluk: karışık; en az ${hedef.kolay} kolay ve en az ${hedef.zor} zor olsun, kalanı orta.
 Oyunda zaten olan şu soruları ve bunlara benzeyenleri yazma: ${gosterilen || '(yok)'}`;
     console.log(`  ${sinif}. sınıf: ${iste} soru isteniyor (deneme ${deneme + 1})…`);
-    let veri;
-    try { veri = await istek(model, {systemInstruction:{parts:[{text:talimat(sinif, ornek)}]}, contents:[{role:'user', parts:[{text:metin}]}], generationConfig:{responseMimeType:'application/json', responseSchema:SEMA, temperature:.9}}); }
+    let veri; // konu adı listeden aynen seçilir (enum); tema buna göre bulunur
+    try { veri = await istek(model, {systemInstruction:{parts:[{text:talimat(sinif, ornek)}]}, contents:[{role:'user', parts:[{text:metin}]}], generationConfig:{responseMimeType:'application/json', responseSchema:{...SEMA, properties:{sorular:{...SEMA.properties.sorular, items:{...SEMA.properties.sorular.items, properties:{...SEMA.properties.sorular.items.properties, konu:{type:'STRING', enum:konular.map(k => k.ad)}}}}}}, temperature:.9}}); }
     catch (h) { console.log(`  Yazdırılamadı: ${h.message}`); if (/sınırı|429/.test(h.message)) break; continue; }
     const taslak = [];
     for (const s of veri.sorular || []){
@@ -197,7 +197,7 @@ Oyunda zaten olan şu soruları ve bunlara benzeyenleri yazma: ${gosterilen || '
       if (kume.some(m => benzer(k, m))){ console.log(`  Elendi (benzer): ${soru}`); continue; }
       kume.push(k);
       taslak.push({sinif, zorluk:['kolay','orta','zor'].includes(s.zorluk) ? s.zorluk : 'orta', bolge:BOLGE[s.bolge] ? s.bolge : (konular[0]?.bolge || 'hucre'),
-        konu:temiz(s.konu) || konular[0]?.ad || 'Biyoloji', soru, secenekler:[dogru, ...yanlis], dogru:0, aciklama:temiz(s.aciklama)});
+        ...(() => { const k = konular.find(x => x.ad === temiz(s.konu)) || konular[0]; return {tema:k?.tema || '', konu:k?.ad || temiz(s.konu) || 'Biyoloji'}; })(), soru, secenekler:[dogru, ...yanlis], dogru:0, aciklama:temiz(s.aciklama)});
     }
     if (!taslak.length) continue;
     let gecen;
