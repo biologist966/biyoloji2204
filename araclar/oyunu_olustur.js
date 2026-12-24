@@ -48,7 +48,10 @@ if (hatalar.length) {
 // İnternetteki oyun sunucusunun adresi: package.json > oyunSunucusu (ya da VY_SUNUCU ortam değişkeni)
 const paket = JSON.parse(fs.readFileSync(yol('package.json'), 'utf8'));
 const sunucuAdresi = (process.env.VY_SUNUCU || paket.oyunSunucusu || '').replace(/\/+$/, '');
-const html = sablon.replace('__SORULAR__', () => gom(sorular)).replace('__BEDEN__', () => gom(vucut)).replace('__TEMALAR__', () => gom(temalar)).replace('__SUNUCU__', () => sunucuAdresi).replace('__SURUM__', () => paket.version).replace('/*__UC__*/', () => fs.readFileSync(yol('kaynak', 'uc.js'), 'utf8'))
+// Eski tarayıcı ve cihaz uyumu: önce 3D çizici yerleştirilir, sonra CSS ve JavaScript çevrilir (araclar/uyumluluk.js), en son veriler gömülür
+const { uyumluYap } = require('./uyumluluk');
+const kod = uyumluYap(sablon.replace(/\r\n/g, '\n').replace('/*__UC__*/', () => fs.readFileSync(yol('kaynak', 'uc.js'), 'utf8').replace(/\r\n/g, '\n')));
+const html = kod.replace('__SORULAR__', () => gom(sorular)).replace('__BEDEN__', () => gom(vucut)).replace('__TEMALAR__', () => gom(temalar)).replace('__SUNUCU__', () => sunucuAdresi).replace('__SURUM__', () => paket.version)
   // 3D anatomi modeli (BodyParts3D, CC BY 4.0): gzip + base64 olarak gömülür; internetsiz çalışır
   .replace('__YAZITIPI__', () => fs.readFileSync(yol('kaynak', 'fonts', 'PatrickHand.woff')).toString('base64'))
   .replace('__MODEL3D__', () => fs.existsSync(yol('kaynak', 'model3d.bin')) ? require('zlib').gzipSync(fs.readFileSync(yol('kaynak', 'model3d.bin')), {level:9}).toString('base64') : '');

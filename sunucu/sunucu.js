@@ -13,6 +13,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const zlib = require('zlib');
 const crypto = require('crypto');
 const hesap = require('./hesap');
 
@@ -89,6 +90,26 @@ function gunOku(tarih) {
 }
 
 const TURLER = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+
+// Oyun sayfası internetten küçük iner: 3D model sayfadan ayrılır (yalnızca 3D seçilince istenir), ikisi de sıkıştırılmış gönderilir.
+// Tarayıcı aynı sürümü yeniden istemez (ETag -> 304). Dosya değişince kendiliğinden yenilenir.
+let paket = null;
+function oyunPaketi() {
+  const tam = path.join(KOK, 'index.html'), zaman = fs.statSync(tam).mtimeMs;
+  if (paket && paket.zaman === zaman) return paket;
+  let html = fs.readFileSync(tam, 'utf8'), model = null;
+  html = html.replace(/(<script type="text\/plain" id="model3d">)([A-Za-z0-9+/=]+)(<\/script>)/, (_, a, b64, c) => { model = Buffer.from(b64, 'base64'); return a + 'ayri' + c; });
+  const parca = (gz, tur) => ({ gz, tur, etag: `"${crypto.createHash('sha1').update(gz).digest('hex').slice(0, 16)}"` });
+  paket = { zaman, dosyalar: { '/index.html': parca(zlib.gzipSync(html, { level: 9 }), TURLER['.html']) } };
+  if (model) paket.dosyalar['/model3d.bin'] = parca(model, 'application/octet-stream'); // sayfada zaten gzip olarak duruyordu
+  return paket;
+}
+function paketGonder(req, res, d) {
+  const baslik = { 'Content-Type': d.tur, 'Cache-Control': 'no-cache', ETag: d.etag, Vary: 'Accept-Encoding' };
+  if (String(req.headers['if-none-match'] || '').includes(d.etag)) { res.writeHead(304, baslik); return res.end(); }
+  if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')) { res.writeHead(200, { ...baslik, 'Content-Encoding': 'gzip', 'Content-Length': d.gz.length }); return res.end(d.gz); }
+  res.writeHead(200, baslik); res.end(zlib.gunzipSync(d.gz));
+}
 
 const sunucu = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -185,6 +206,10 @@ const sunucu = http.createServer(async (req, res) => {
     // --- Oyun dosyaları ---
     let dosya = decodeURIComponent(url.pathname);
     if (dosya === '/' || dosya === '') dosya = '/index.html';
+    if ((dosya === '/index.html' || dosya === '/model3d.bin') && fs.existsSync(path.join(KOK, 'index.html'))) {
+      const d = oyunPaketi().dosyalar[dosya];
+      if (d) return paketGonder(req, res, d);
+    }
     const tam = path.normalize(path.join(KOK, dosya));
     if (!tam.startsWith(KOK) || !fs.existsSync(tam) || fs.statSync(tam).isDirectory()) { res.writeHead(404); return res.end('Bulunamadı'); }
     res.writeHead(200, { 'Content-Type': TURLER[path.extname(tam)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });

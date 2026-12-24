@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId "com.biologist966.vucutyarisi"
-        minSdk 24
+        minSdk 21
         targetSdk 36
         versionCode 23
         versionName "0.23"

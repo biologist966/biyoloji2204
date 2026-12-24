@@ -92,7 +92,7 @@ Kurulum (bir kez):
 
 ## Soru havuzu ve Günün soruları
 
-Ortak soru havuzu `sorular/sorular.json` dosyasındaki 600 sorudur (her sınıf için 200). Her sınıfın ilk 100 sorusu ders kitaplarından yazıldı; öbür 300'ü (`s9-101`…, `s10-101`…, `s11-101`…) yapay zekâ ile yazıldı ve MEB'in 2026 baskısı ders kitaplarıyla karşılaştırıldı. 9. sınıfın ilk 100 sorusunun sayfaları ve bütün 9. sınıf sorularının temaları da 2026 baskısına göre düzeltildi. Kitapta karşılığı bulunan sorularda sayfa yazar; bulunamayan 96 sorunun (3'ü 9. sınıfın ilk 100'ünden) `kaynak` alanında bunun doğrulanmadığı belirtilir. Gemini havuza soru eklemez; öğretmenin kendi anahtarıyla Gemini'ye soru yazdırması (Ek Ayarlar → Yapay zekâ ile soru üret) yalnızca o öğretmenin sorularına girer. Her soru ders kitabındaki temasıyla işaretlidir (9: Yaşam, Organizasyon · 10: Enerji, Ekoloji · 11: Tepki, Homeostazi).
+Ortak soru havuzu `sorular/sorular.json` dosyasındaki 900 sorudur (her sınıf için 300). Her sınıfın ilk 100 sorusu ders kitaplarından yazıldı; kalanı (`s9-101`…, `s10-101`…, `s11-101`…) yapay zekâ ile yazıldı ve MEB'in 2026 baskısı ders kitaplarıyla karşılaştırıldı. Kitapta karşılığı bulunamayan 92 soru havuzdan çıkarıldı. Çıkarılan soruların kimlikleri yeniden kullanılmaz, bu yüzden numaralarda boşluk vardır. Her sorunun `kaynak` alanında kitap sayfası yazar. Gemini havuza soru eklemez; öğretmenin kendi anahtarıyla Gemini'ye soru yazdırması (Ek Ayarlar → Yapay zekâ ile soru üret) yalnızca o öğretmenin sorularına girer. Her soru ders kitabındaki temasıyla işaretlidir (9: Yaşam, Organizasyon · 10: Enerji, Ekoloji · 11: Tepki, Homeostazi).
 
 - **Günün soruları** (Ek Ayarlar): her gün her sınıf için havuzdan 20 soru; seçim tarihe göre yapılır, aynı gün herkese aynı sorular gelir. Sınıf seçilir, test gibi çözülür, sonunda puan ve yanlışlar görünür.
 - **Tek cihazda oyna**, **Arkadaşla oyna** ve **Seri modu** ortak havuzu kullanır. **Öğretmen odası** (Oda kur) ortak havuzu kullanmaz: bkz. "Öğretmen için".
@@ -158,21 +158,32 @@ Not: `.exe` imzasız olduğu için Windows ilk açılışta "Windows bilgisayar�
 3. **Build → Build App Bundle(s) / APK(s) → Build APK(s)**. APK: `android/app/build/outputs/apk/debug/app-debug.apk`.
 4. Play Store için: **Build → Generate Signed App Bundle / APK → Android App Bundle**. İmza anahtarını (keystore) güvenli bir yerde yedekleyin ve depoya koymayın.
 
-Uygulama Google Play'in istediği gibi Android 16'yı (API 36) hedefler; Android 7 ve sonrasında çalışır.
+Uygulama Google Play'in istediği gibi Android 16'yı (API 36) hedefler; Android 5 ve sonrasına kurulabilir (Android 5 ve 6'da Android System WebView güncel olmalıdır; bu sürümlerde henüz denenmedi).
 APK, birlikte oyun için internetteki oyun sunucusuna bağlanır.
+
+## Eski cihazlar
+
+Oyun güncel tarayıcıların yanında eski tarayıcılarda da açılır. Chrome 60, 63 ve 70, Firefox 68 ve Safari'nin motoru WebKit (Linux sürümü) ile denendi; hedeflenen alt sınır Chrome / Android WebView 57, Firefox 52 ve iOS 10.3. Internet Explorer'da oyun yerine tarayıcıyı değiştirme yazısı çıkar.
+
+- **Çeviri:** `npm run hazirla`, kodu ve görünümü eski tarayıcıların anlayacağı biçime çevirir (`araclar/uyumluluk.js`). Kaynak dosyalar güncel yazımla kalır; `npm install` gerekmez.
+- **Hafif görünüm:** Eski tarayıcıda, 2 GB ve altı bellekte ya da 1-2 çekirdekte kendiliğinden açılır; **Ses** panelinden elle değiştirilir. 3D vücut basit şekillerle çizilir, efektler azalır. Oyun kuralları aynıdır.
+- **3D:** Cihaz yavaş kalırsa çözünürlük, sonra da model ayrıntısı kendiliğinden düşer.
+- **Sunucu:** Oyun sayfası sıkıştırılmış gider (yaklaşık 0,3 MB); 3D model yalnızca 3D seçilince iner (yaklaşık 1,6 MB).
+- **Windows 7:** `.exe` açılmaz (Windows 10 gerekir). Oyun, Windows 7'de Chrome 109 ya da Firefox 115 ile tarayıcıdan oynanır.
 
 ## Klasörler
 
 | Klasör / dosya | İçindekiler |
 | --- | --- |
 | `oyun/index.html` | Bilgisayarda oynanan oyun (oluşturulmuş dosya). |
-| `sorular/sorular.json` | Ortak soru havuzu: 9, 10 ve 11. sınıf için 200'er soru. Kitapta karşılığı bulunan sorularda sayfa kaynağı yazar; bulunamayan 96 soruda bunun doğrulanmadığı belirtilir. |
+| `sorular/sorular.json` | Ortak soru havuzu: 9, 10 ve 11. sınıf için 300'er soru. Her soruda ders kitabı sayfası yazar. |
 | `sorular/gunluk/` | Eski günlük soru görevinin konu sırası (görev kapalı). |
 | `sorular/konular.json` | Günlük görevin dolaştığı konular (ders kitaplarının içindekilerinden). |
 | `araclar/gunluk_sorular.js` | Eskiden günlük soruları Gemini.ye yazdıran komut (artık çalıştırılmıyor). |
 | `kaynak/sablon.html` | Oyunun kodu: ekranlar, kurallar, efektler, müzik. |
 | `kaynak/vucut.json`, `kaynak/vucut.py` | Anatomik vücut çizimi ve onu üreten betik. |
 | `araclar/` | Oyunu oluşturan ve yazı tipini indiren komutlar. |
+| `araclar/uyumluluk.js`, `araclar/uyumluluk/` | Eski tarayıcı çevirisi; içinde Babel ve core-js (MIT lisanslı) hazır durur. |
 | `sunucu/hesap.js` | Öğrenci hesapları: kullanıcı adı denetimi, hesap açma, giriş, silme (Supabase). |
 | `sunucu/sunucu.js` | Birlikte oyun sunucusu (Render'da ya da `npm run sunucu`). Ek paket gerektirmez. |
 | `render.yaml` | Sunucunun Render'a kurulum ayarı. |
