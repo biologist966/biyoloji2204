@@ -37,7 +37,8 @@ Depoya her gönderimde Render sunucuyu kendiliğinden günceller. Odalar sunucun
 ## Arkadaşla oyna
 
 Ana ekranda **Arkadaşla oyna**: oda kurulur, odayı kuran da bekleme odasında rolünü seçip oynar. Arkadaşlar **Odaya katıl** ile kodu girer (2, 3 ya da 4 kişi; boş yerleri bilgisayar oynar).
-Duyurularda ve soru sonuçlarında herkes **Tamam/Devam** deyince oyun ilerler; cevap vermeyen telefon 30 saniye sonra beklenmez.
+Soru sonucu 8 saniye görünür, sonra oyun kendiliğinden haritaya geçer; herkes **Devam** derse daha erken geçer. Evre duyurularında herkes **Tamam** deyince oyun ilerler; cevap vermeyen telefon 30 saniye sonra beklenmez.
+Bir grup elenince bütün cihazlarda 3 saniye "elendi" yazısı çıkar.
 
 ## Ayarlar (oda kurarken)
 
@@ -65,7 +66,7 @@ Roller: Virüs (kırmızı), Bakteri (sarı), Mantar (yeşil), Savunma Hücreler
 
 ## Ses ve bağlantı
 
-- Sağ üstteki **Ses** düğmesi: müzik, müzik sesi, ses efektleri ve titreşim ayrı ayrı ayarlanır; seçim cihazda hatırlanır.
+- Sağ üstteki **Ses** düğmesi: müzik, müzik sesi, ses efektleri ve titreşim ayrı ayrı ayarlanır; seçim cihazda hatırlanır. Ekran kapanınca ya da oyun arka plana geçince ses durur, oyuna dönünce müzik sürer.
 - Odada oynarken bağlantı zayıflar ya da koparsa ekranın altında uyarı çıkar; bağlantı geri gelince kalkar. Telefonun cevabı gidemezse birkaç kez tekrar gönderilir.
 
 ## Seri modu (tek kişi, bota karşı)

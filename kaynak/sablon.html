@@ -286,6 +286,11 @@ body.durakvar .top{padding-right:236px}
 .chip.bump{animation:bump .6s}
 @keyframes bump{30%{transform:scale(1.18);background:#fff1c9}}
 .toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:6;background:var(--card);border-radius:24px;padding:14px 22px;display:flex;align-items:center;gap:10px;font-size:28px;box-shadow:0 8px 0 var(--line),0 10px 30px #4a2c1f33;pointer-events:none;animation:tin 1.6s ease-in-out forwards;white-space:nowrap}
+.elendi{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:13;width:min(360px,calc(100% - 32px));box-sizing:border-box;background:var(--card);border:4px solid var(--ek);border-radius:24px;padding:16px 20px;display:grid;justify-items:center;gap:4px;text-align:center;box-shadow:0 10px 30px #4a2c1f44;pointer-events:none;animation:elGel .35s ease-out}
+.elendi svg{width:72px;height:72px;filter:grayscale(.7)}
+.elendi b{font-weight:400;font-size:30px;line-height:1.1}
+.elendi span{font-size:18px;line-height:1.25;color:var(--soft)}
+@keyframes elGel{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
 .toast svg{width:60px;height:60px;animation:bob 0.8s ease-in-out infinite}
 @keyframes tin{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
 .phase small{display:block;font-size:15px;color:var(--soft)}
@@ -819,7 +824,7 @@ const easeOut = p => 1 - (1 - p) ** 3;
    Müzik ve efektler oyun açılırken tarayıcıda ses dosyasına (WAV) dönüştürülür
    ve <audio> ile çalınır: telefonların sessiz modunda da duyulur. */
 const Ses = (() => {
-  let muzik = null, efekt = {}, hazir = null, istek = false;
+  let muzik = null, efekt = {}, hazir = null, istek = false, arka = document.hidden;
   // Müzik, ses efektleri ve titreşim ayrı ayrı açılıp kapanır; seçim cihazda hatırlanır
   const ayar = {muzik:true, efekt:true, titresim:true, seviye:.45};
   try { const k = JSON.parse(localStorage.getItem('vs-ses')); if (k) Object.assign(ayar, k); else if (localStorage.getItem('vs-muzik') === '0') ayar.muzik = ayar.efekt = false; } catch {}
@@ -870,8 +875,10 @@ const Ses = (() => {
     efekt.tik = await kisa(.12, (a,g) => nota(a,88,0,.07,'sine',.35,g));
     efekt.sira = await kisa(.5, (a,g) => { nota(a,79,0,.15,'triangle',.35,g); nota(a,84,.09,.3,'triangle',.35,g); });
     efekt.kazan = await kisa(1.8, (a,g) => { [60,64,67,72].forEach((m,i) => nota(a,m,i*.12,.3,'triangle',.4,g)); [72,76,79,84].forEach(m => nota(a,m,.55,1.1,'triangle',.22,g)); nota(a,48,.55,1.1,'sine',.4,g); });
-    if (istek && ayar.muzik) muzik.play().catch(() => {});
+    cal();
   }
+  // Oyun arka plandaysa (ekran kapalı, başka uygulama ya da sekme açık) hiçbir ses çalmaz
+  const cal = () => { if (istek && ayar.muzik && !arka && muzik && muzik.paused) muzik.play().catch(() => {}); };
   // Müzik açılışta değil, sayfa oturduktan sonra ya da ilk dokunuşta üretilir: açılış eski cihazlarda takılmasın
   const hazirla = () => { if (!hazir && !COKLU) hazir = uret().catch(() => {}); };
   addEventListener('load', () => setTimeout(hazirla, ZAYIF ? 4000 : 1200));
@@ -880,12 +887,15 @@ const Ses = (() => {
     ayar(k){ return ayar[k]; },
     ayarla(k, v){ ayar[k] = v; kaydet();
       if (k === 'seviye'){ if (muzik) muzik.volume = v; return; }
-      if (k === 'muzik' && muzik){ if (v){ istek = true; muzik.play().catch(() => {}); } else muzik.pause(); } },
-    baslat(){ istek = true; hazirla(); if (ayar.muzik && muzik && muzik.paused) muzik.play().catch(() => {}); },
-    efekt(tur){ if (!ayar.efekt || !efekt[tur]) return; const a = new Audio(efekt[tur]); a.volume = .8; a.play().catch(() => {}); },
-    titret(desen){ if (!ayar.titresim) return; try { navigator.vibrate?.(desen); } catch {} }
+      if (k === 'muzik' && muzik){ if (v){ istek = true; cal(); } else muzik.pause(); } },
+    arkaPlan(v){ arka = v; if (!v) cal(); else if (muzik) muzik.pause(); },
+    baslat(){ istek = true; hazirla(); cal(); },
+    efekt(tur){ if (arka || !ayar.efekt || !efekt[tur]) return; const a = new Audio(efekt[tur]); a.volume = .8; a.play().catch(() => {}); },
+    titret(desen){ if (arka || !ayar.titresim) return; try { navigator.vibrate?.(desen); } catch {} }
   };
 })();
+document.addEventListener('visibilitychange', () => Ses.arkaPlan(document.hidden));
+window.sesArkaPlan = v => Ses.arkaPlan(v); // Android uygulaması arka plana geçince ve geri dönünce çağırır (MainActivity.java)
 const sndCiz = () => { $('snd').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4a2c1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#4a2c1f"/>${Ses.acik ? '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>Ses`; $('snd').setAttribute('aria-expanded', !$('sespanel').classList.contains('hide')); };
 // Ses düğmesi küçük bir ayar paneli açar: müzik, ses efektleri, titreşim
 document.body.insertAdjacentHTML('beforeend', `<div class="sespanel hide" id="sespanel" role="dialog" aria-label="Ses ayarları">
@@ -1459,6 +1469,13 @@ async function bildir(p, yazi){
   $('toastyer').append(d); Ses.efekt('sira');
   await wait(1250); setTimeout(() => d.remove(), 600);
 }
+// Bir grup oyundan çıkınca bütün cihazlarda 3 saniye görünür; telefonlar elenmeyi harita bilgisinden anlar
+function elendiYaz(p){
+  const ben = p === S.ben; $('elendi')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div class="elendi" id="elendi" role="alert" style="--ek:${R[p].hex}">${ICON[p]()}<b>${ben ? 'Elendin!' : `${R[p].ad} elendi!`}</b><span>${ben ? 'Başlangıç bölgen düştü. Oyunu izlemeye devam edebilirsin.' : 'Başlangıç bölgesi düştü, oyundan çıktı.'}</span></div>`);
+  const k = $('elendi'); Ses.efekt('yanlis'); setTimeout(() => k.remove(), 3000);
+}
+async function ele(p){ S.elendi[p] = true; guncelle(); elendiYaz(p); await wait(3000); }
 async function parla(id){
   if (UC.acik) return UC.parla(id);
   if (Tuval.acik) return Tuval.parla(id);
@@ -1507,6 +1524,18 @@ function herkesBekle(k){
   g.z = setTimeout(g.bit, 30000); gecBekle = g; return g;
 }
 function gecGeldi(kim, k){ const g = gecBekle; if (!g || g.k !== k) return; g.kalan.delete(kim); const y = $('bekleyen'); if (y) y.textContent = `Diğerleri bekleniyor… (${g.kalan.size})`; if (!g.kalan.size) g.bit(); }
+// Arkadaşla oynarken soru sonucu bu kadar saniye görünür; sonra kimse basmasa da oyun kendiliğinden ilerler
+const SONUC_SN = 8;
+// Düğmede geri sayar: önce "Devam (8)", basılınca "Diğerleri bekleniyor… (5 sn)"; süre dolunca bitince() bir kez çalışır
+function geriSay(b, bitince){
+  const ad = b.textContent, son = Date.now() + SONUC_SN * 1000;
+  const yaz = () => { const k = Math.max(0, Math.ceil((son - Date.now()) / 1000)); b.textContent = b.disabled ? `Diğerleri bekleniyor… (${k} sn)` : `${ad} (${k})`; };
+  const z = setInterval(() => {
+    if (!b.isConnected) return clearInterval(z);
+    yaz(); if (Date.now() >= son){ clearInterval(z); bitince(); }
+  }, 200);
+  yaz(); return yaz;
+}
 function duyuru(ust, baslik, metin, ek = ''){
   const k = 'd' + (++duyuruNo);
   yayin({tip:'duyuru', ust, baslik, metin, ek, k});
@@ -1657,7 +1686,7 @@ async function yayilmaTuru(){
           const devir = bolgeleri(sahibi).filter(x => x !== id);
           await yerles(p, id, S.deger[id], src);
           for (const x of devir){ S.sahip[x] = null; await yerles(p, x, S.deger[x], M[id]); }
-          S.elendi[sahibi] = true; guncelle();
+          await ele(sahibi);
         } else { durum(p, `${R[p].ad}, ${R[sahibi].ad} başlangıç bölgesini zayıflattı`, `Karşılaşma ${sk}. Bölgenin ${S.odak[sahibi].can} direnci kaldı.`); await hasar(id, p); }
       } else {
         const deger = Math.max(S.deger[id] || 0, PUAN.yayilma);
@@ -1677,7 +1706,7 @@ async function sonucUygula(s){
   else if (tur === 'dus'){
     await yerles(saldiran, bolge, S.deger[bolge], kaynak(saldiran, bolge));
     for (const id of s.devir){ S.sahip[id] = null; await yerles(saldiran, id, S.deger[id], M[bolge]); }
-    S.elendi[savunan] = true; guncelle();
+    await ele(savunan);
   }
   else if (tur === 'koru') await koru(bolge, savunan);
 }
@@ -1854,13 +1883,17 @@ function soruTuruQ(opt, q){
     }, okuma * 1000);
   });
 }
+// Sonuç ekranını bütün cihazlarda kapatır ve oyunu sürdürür (düğme ve geri sayım aynı anda gelirse bir kez)
+function sonucKapat(q){
+  if (Q !== q || !sonucCoz) return;
+  yayin({tip:'kapat', sNo:q.sNo}); $('s-q').classList.add('hide'); const r = sonucCoz; sonucCoz = null; r(q.sonuc);
+}
 $('qbox').addEventListener('click', e => {
   const o = e.target.closest('.opt'); if (o && !bitti && Q.benVar) return benCevapla(+o.dataset.k);
   if (e.target.closest('#devam')) {
     const q = Q, b = $('devam');
-    if (q.gec && !q.gec.bitti){ if (b.disabled) return; b.disabled = true; b.textContent = `Diğerleri bekleniyor… (${q.gec.kalan.size})`; b.id = 'bekleyen';
-      q.gec.bekle().then(() => { if (Q !== q) return; yayin({tip:'kapat', sNo:q.sNo}); $('s-q').classList.add('hide'); const r = sonucCoz; sonucCoz = null; r && r(q.sonuc); }); return; }
-    yayin({tip:'kapat', sNo:Q.sNo}); $('s-q').classList.add('hide'); const r = sonucCoz; sonucCoz = null; r && r(Q.sonuc);
+    if (q.gec && !q.gec.bitti){ if (b.disabled) return; b.disabled = true; q.sayYaz?.(); q.gec.bekle().then(() => sonucKapat(q)); return; }
+    sonucKapat(q);
   }
 });
 addEventListener('keydown', e => {
@@ -1961,6 +1994,7 @@ function cevapla(k){
   skorlar();
   $('sonuc').scrollIntoView({behavior:'smooth', block:'start'});
   $('devam').focus({preventScroll:true}); otoTikla('devam', 6);
+  if (A.arkadas && Ag.mod === 'tahta'){ const q = Q; q.sayYaz = geriSay($('devam'), () => { q.gec.bit?.(); sonucKapat(q); }); }
   yayin({tip:'sonuc', html:$('sonuc').querySelector('.res').innerHTML.replace(/<button[\s\S]*?<\/button>/, ''), dogru:Q.q.dogru, aciklama:Q.q.aciklama});
 }
 
@@ -2311,7 +2345,7 @@ function oyuncuIsle(m){
       $('b-menu').classList.add('hide');
       break;
     case 'sure': if (secimCoz){ secimCoz = null; siraSende(false); guncelle(); } break;
-    case 'harita': if (S){ Object.assign(S, m.S); if (!haritaBekliyor){ haritaBekliyor = true; requestAnimationFrame(() => { haritaBekliyor = false; S && guncelle(); }); } } break;
+    case 'harita': if (S){ const once = S.elendi || {}; Object.assign(S, m.S); for (const p in S.elendi) if (S.elendi[p] && !once[p]) elendiYaz(p); if (!haritaBekliyor){ haritaBekliyor = true; requestAnimationFrame(() => { haritaBekliyor = false; S && guncelle(); }); } } break;
     case 'yerles': if (S) yerles(m.p, m.id, m.deger, UC.acik ? null : m.src); break;
     case 'hasar': if (S) hasar(m.id, m.p); break;
     case 'koru': if (S) koru(m.id, m.p); break;
@@ -2383,7 +2417,12 @@ function oyuncuSonuc(m){
   $('ready').textContent = '';
   const arkadas = A.arkadas;
   $('sonuc').innerHTML = `<div class="res">${m.html}${arkadas ? '<button class="go" id="o-gec">Devam</button>' : '<p class="bekleyazi">Öğretmen ekranında “Haritada gör” denince harita açılacak.</p>'}</div>`; kimlikYaz($('sonuc'));
-  if (arkadas){ const k = 's' + oSoru.sNo; $('o-gec').onclick = () => { tahtaya({tip:'gec', k}); $('o-gec').outerHTML = '<p class="bekleyazi">Diğerleri bekleniyor…</p>'; }; }
+  if (arkadas){
+    const k = 's' + oSoru.sNo, b = $('o-gec'); let gitti = false;
+    const gec = () => { if (!gitti){ gitti = true; tahtaya({tip:'gec', k}); } b.disabled = true; };
+    const yaz = geriSay(b, () => { gec(); b.textContent = 'Devam ediliyor…'; });
+    b.onclick = () => { gec(); yaz(); };
+  }
   $('sonuc').scrollIntoView({behavior:'smooth', block:'start'});
 }
 

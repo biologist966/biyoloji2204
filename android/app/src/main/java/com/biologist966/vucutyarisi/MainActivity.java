@@ -54,15 +54,16 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        // Uygulama arka plana geçince ya da ekran kapanınca müziği durdur
+        web.evaluateJavascript("window.sesArkaPlan && sesArkaPlan(true)", null);
         web.onPause();
-        // Uygulama arka plana geçince müziği durdur
-        web.evaluateJavascript("document.querySelectorAll('audio').forEach(a=>a.pause())", null);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         web.onResume();
+        web.evaluateJavascript("window.sesArkaPlan && sesArkaPlan(false)", null);
     }
 
     @Override
