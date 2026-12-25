@@ -161,6 +161,17 @@ Not: `.exe` imzasız olduğu için Windows ilk açılışta "Windows bilgisayar�
 Uygulama Google Play'in istediği gibi Android 16'yı (API 36) hedefler; Android 5 ve sonrasına kurulabilir (Android 5 ve 6'da Android System WebView güncel olmalıdır; bu sürümlerde henüz denenmedi).
 APK, birlikte oyun için internetteki oyun sunucusuna bağlanır.
 
+## Güncelleme düğmesi
+
+Oyun açılınca yeni sürüm olup olmadığına kendiliğinden bakar. Ana ekrandaki **Güncelle** düğmesi yalnızca yeni sürüm varsa görünür; güncelleme yoksa ya da internet olmadığı için bakılamıyorsa çıkmaz.
+
+- **İnternet sitesi:** Sayfa açıkken sitedeki oyun değiştiyse düğme çıkar; basınca sayfa yenilenir. Sayfayı yeni açan zaten en yeni hâlini görür.
+- **`.exe` ve `.apk`:** GitHub'daki son sürüm (Releases) daha yeniyse düğme çıkar; basınca indirme bağlantısı gelir, dosya tarayıcıda iner. Sonuç 1 saat saklanır, yani yeni sürüm en geç bir saat sonraki açılışta görünür.
+
+Yeni sürüm çıkarırken etiketi büyütün (ör. `v0.24.0`); düğme etiketteki sayıyı karşılaştırır. Elle derliyorsanız `package.json` içindeki `version` satırını da aynı sayı yapın.
+
+`-deneme.apk` dosyaları her derlemede farklı bir geçici anahtarla imzalanır; Android bunları eskisinin üzerine kurmaz, önce eski uygulamayı kaldırmak gerekir (cihazdaki rekorlar ve eklenen sorular silinir). Kalıcı imza anahtarı (GitHub Secrets) eklenince güncelleme doğrudan üzerine kurulur.
+
 ## Eski cihazlar
 
 Oyun güncel tarayıcıların yanında eski tarayıcılarda da açılır. Chrome 60, 63 ve 70, Firefox 68 ve Safari'nin motoru WebKit (Linux sürümü) ile denendi; hedeflenen alt sınır Chrome / Android WebView 57, Firefox 52 ve iOS 10.3. Internet Explorer'da oyun yerine tarayıcıyı değiştirme yazısı çıkar.
@@ -168,6 +179,7 @@ Oyun güncel tarayıcıların yanında eski tarayıcılarda da açılır. Chrome
 - **Çeviri:** `npm run hazirla`, kodu ve görünümü eski tarayıcıların anlayacağı biçime çevirir (`araclar/uyumluluk.js`). Kaynak dosyalar güncel yazımla kalır; `npm install` gerekmez.
 - **Hafif görünüm:** Eski tarayıcıda, 2 GB ve altı bellekte ya da 1-2 çekirdekte kendiliğinden açılır; **Ses** panelinden elle değiştirilir. 3D vücut basit şekillerle çizilir, efektler azalır. Oyun kuralları aynıdır.
 - **3D:** Cihaz yavaş kalırsa çözünürlük, sonra da model ayrıntısı kendiliğinden düşer.
+- **2D:** Oyun FPS'i ölçer. FPS 45'in altında kalırsa vücut haritasının çözünürlüğü %75, %50 ve %35 basamaklarına iner, FPS yükselince geri çıkar. Yazılar, düğmeler ve soru ekranı hep net kalır. O anki değer **Ses** panelinde yazar.
 - **Sunucu:** Oyun sayfası sıkıştırılmış gider (yaklaşık 0,3 MB); 3D model yalnızca 3D seçilince iner (yaklaşık 1,6 MB).
 - **Windows 7:** `.exe` açılmaz (Windows 10 gerekir). Oyun, Windows 7'de Chrome 109 ya da Firefox 115 ile tarayıcıdan oynanır.
 

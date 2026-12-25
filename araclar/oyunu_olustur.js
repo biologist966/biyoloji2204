@@ -51,10 +51,14 @@ const sunucuAdresi = (process.env.VY_SUNUCU || paket.oyunSunucusu || '').replace
 // Eski tarayıcı ve cihaz uyumu: önce 3D çizici yerleştirilir, sonra CSS ve JavaScript çevrilir (araclar/uyumluluk.js), en son veriler gömülür
 const { uyumluYap } = require('./uyumluluk');
 const kod = uyumluYap(sablon.replace(/\r\n/g, '\n').replace('/*__UC__*/', () => fs.readFileSync(yol('kaynak', 'uc.js'), 'utf8').replace(/\r\n/g, '\n')));
-const html = kod.replace('__SORULAR__', () => gom(sorular)).replace('__BEDEN__', () => gom(vucut)).replace('__TEMALAR__', () => gom(temalar)).replace('__SUNUCU__', () => sunucuAdresi).replace('__SURUM__', () => paket.version)
+// Sürüm: GitHub'da etiketle derlenirken etiketin adı (SURUM, ör. v0.24.0), değilse package.json > version. "Güncelle" düğmesi bununla karşılaştırır.
+const surum = (/^v?(\d+(?:\.\d+){1,2})$/.exec(process.env.SURUM || '') || [])[1] || paket.version;
+const hazir = kod.replace('__SORULAR__', () => gom(sorular)).replace('__BEDEN__', () => gom(vucut)).replace('__TEMALAR__', () => gom(temalar)).replace('__SUNUCU__', () => sunucuAdresi).replace(/__SURUM__/g, () => surum)
   // 3D anatomi modeli (BodyParts3D, CC BY 4.0): gzip + base64 olarak gömülür; internetsiz çalışır
   .replace('__YAZITIPI__', () => fs.readFileSync(yol('kaynak', 'fonts', 'PatrickHand.woff')).toString('base64'))
   .replace('__MODEL3D__', () => fs.existsSync(yol('kaynak', 'model3d.bin')) ? require('zlib').gzipSync(fs.readFileSync(yol('kaynak', 'model3d.bin')), {level:9}).toString('base64') : '');
+// Yapım kodu: oyunun içeriği değişince değişir; sitedeki "Güncelle" düğmesi yeni hâli bununla anlar
+const html = hazir.replace('__YAPIM__', () => require('crypto').createHash('sha1').update(hazir).digest('hex').slice(0, 12));
 
 for (const klasor of ['oyun', path.join('android', 'app', 'src', 'main', 'assets', 'www')]) {
   fs.mkdirSync(yol(klasor), { recursive: true });

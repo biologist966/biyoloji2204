@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cebimdeki Biyoloji</title>
+<meta name="yapim" content="__YAPIM__">
 <meta name="claude:search" content="Lise biyoloji bilgi yarışması oyununun onuncu demosu. Gruplar aynı Wi-Fi'daki farklı cihazlardan bir oda koduyla birlikte oynayabilir. Organları görünen anatomik bir insan vücudu haritasında Virüs, Bakteri, Mantar ve Savunma Hücreleri grupları birer uçtan başlar; doğru cevap verdikçe renk dalgası ve uçan mikrop efektleriyle komşu organlara yerleşir, sonra yayılmaya çalışır. Oyunu kuran kişi sınıf seviyesini, zorluğu, grup sayısını ve soru süresini seçer. Krem tonlarında sıcak bir tema, el yazısı tarzı yazı tipi ve arka plan müziği vardır.">
 <!-- Yazı tipi (Patrick Hand, SIL Open Font License) dosyanın içinde: açılışta internetten bir şey beklenmez -->
 <style>@font-face{font-family:'Patrick Hand';src:url(data:font/woff;base64,__YAZITIPI__) format('woff');font-display:swap}</style>
@@ -76,6 +77,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .kip small{display:block;font-size:16px;line-height:1.2;color:var(--ink);opacity:.8;margin-top:3px}
 .kip.dik{flex-direction:column;align-items:flex-start}
 .kip.mavi{--r:#2f7de1;--z:#dfecfd;--g:#a1c5f3}.kip.yesil{--r:#2f8a3d;--z:#dff2df;--g:#a1cea6}.kip.sari{--r:#b07b00;--z:#ffeebb;--g:#e3c57a}
+.kip.mor{--r:#7a4bc2;--z:#ece2fb;--g:#c3a9ea}
 .kip.bas{background:#c9471a;color:#fff;font-size:30px;min-height:88px;box-shadow:0 5px 0 #8f2f0d}
 .kip.bas>svg{width:58px;height:58px;padding:12px;background:#fff;color:#c9471a}
 .kip.bas small{color:#fff;opacity:1;font-size:17px}
@@ -106,6 +108,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div class="sahne"><img class="govde" id="govde" alt=""><div class="crew" id="crew"></div></div>
   </div>
   <div class="secenekler">
+  <button type="button" class="kip mor hide" id="b-guncelle"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 0-2.3 6.1M20.5 5.5v6h-6"/></svg><span>Güncelle <small id="guncel-not"></small></span></button>
   <div class="hide" id="agbtn">
     <button class="kip bas" id="b-katil"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 8h5M9.5 12h5M11 18h2"/></svg><span>Odaya katıl <small>Öğretmenin ya da arkadaşının verdiği kodla</small></span></button>
     <button class="kip mavi" id="b-arkadas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3.5"/><path d="M2 20c.6-4 3-6 6.5-6s5.9 2 6.5 6M15.5 5.3a3.5 3.5 0 0 1 0 6.4M18 14.6c2.2.8 3.6 2.6 4 5.4"/></svg><span>Arkadaşla oyna <small>Oda kur, sen de oyna</small></span></button>
@@ -321,6 +324,11 @@ body.soruda .mapbox{visibility:hidden}
 /* Hafif görünüm (eski cihazlar): sürekli dönen animasyon ve gölge yok */
 .zayif .secili,.zayif .sirasende,.zayif .bekle svg,.zayif .bagl i,.zayif .zone.can .hl,.zayif .timer.acil,.zayif .ready.acil{animation:none}
 .zayif .secili{fill-opacity:.3}
+/* FPS düşünce 2D harita ve efektler düşük çözünürlüklü tuvale çizilir (Tuval); canlı çizim görünmez olur ama dokunmayı alır */
+.mapbox>.kat{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.mapbox.resimde>#map{opacity:0}
+.dusukcoz .secili,.dusukcoz .pulse,.dusukcoz .crew svg,.dusukcoz .toast svg,.dusukcoz .sirasende{animation:none}
+.dusukcoz .secili{fill-opacity:.3}
 /* SVG parçaları kendi ortasına göre büyütülemiyorsa (Chrome 64, Safari 11 öncesi) hareket yok */
 @supports not (transform-box:fill-box){.pulse,.pop,.shake{animation:none}}
 /* Chrome 65 öncesi iç içe ızgarada satır yüksekliğini yanlış hesaplar */
@@ -634,6 +642,7 @@ body.soruda .mapbox{visibility:hidden}
 .banner p{margin:0;color:var(--soft)}
 .bekleyazi{color:var(--soft);font-size:17px;text-align:center;margin:4px 0 0;animation:bob 1.8s ease-in-out infinite}
 .banner .go{background:var(--accent);color:#fff;box-shadow:0 3px 0 #d95a28;font-size:21px}
+.banner a.go{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:16px;text-decoration:none}
 .banner ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left}
 .banner li{display:flex;gap:8px;align-items:center}
 .banner li svg{width:34px;height:34px}
@@ -770,7 +779,40 @@ if (HAFIF) document.documentElement.classList.add('hafif');
 let ZAYIF = (() => { try { const k = localStorage.getItem('vs-hafif'); if (k) return k === '1'; } catch {} return !!window.VY_ESKI || (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2; })();
 const zayifUygula = () => document.documentElement.classList.toggle('zayif', ZAYIF);
 zayifUygula();
-const anim = (ms, f) => new Promise(res => { if (azHareket) { f(1); return res(); } const t0 = performance.now(); let son = 0; const k = t => { const p = Math.max(0, Math.min(1, (t - t0) / ms)); if (p === 1 || !ZAYIF || t - son >= 45){ son = t; f(p); } p < 1 ? requestAnimationFrame(k) : res(); }; requestAnimationFrame(k); });
+// 2D çözünürlüğü: harita efektleri oynarken FPS ölçülür, düşükse çözünürlük basamak basamak iner, uzun süre iyiyse geri çıkar.
+// 3D'nin ayarı ayrıdır (kaynak/uc.js); yazılı ekranlar okunaklı kalsın diye düşürülmez.
+const Kalite = (() => {
+  const BASAMAK = [1, .75, .5, .35], AZ = 45, IYI = 55;
+  let i = 0, n = 0, ilk = 0, son = 0, aktif = 0, kotu = 0, iyi = 0, fps = 0, basFps = 0, kilit = false, dondu = false;
+  const sabit30 = f => f >= 28 && f <= 31;
+  try { i = Math.max(0, Math.min(BASAMAK.length - 1, +localStorage.getItem('vs-coz') || 0)); } catch {}
+  const ayarla = y => {
+    i = y; kotu = iyi = 0; try { localStorage.setItem('vs-coz', i); } catch {}
+    document.documentElement.classList.toggle('dusukcoz', i > 0); Tuval.yenile();
+  };
+  const degerlendir = () => {
+    if (fps < AZ){
+      iyi = 0; if (fps >= 25 && ++kotu < 2) return; // tek seferlik takılma sayılmaz
+      if (dondu) kilit = true;
+      if (i < BASAMAK.length - 1){ if (!i) basFps = fps; ayarla(i + 1); }
+      else if (sabit30(basFps) && sabit30(fps)){ kilit = true; basFps = 0; ayarla(0); } // pil tasarrufu ekranı 30 FPS'e kilitlemiş, cihaz yavaş değil: boşuna bulanık kalmasın
+    } else { kotu = 0; if (fps >= IYI && i > 0 && !kilit && ++iyi >= 12){ dondu = true; ayarla(i - 1); } }
+  };
+  document.documentElement.classList.toggle('dusukcoz', i > 0);
+  return {
+    get dusuk(){ return i > 0; }, get fps(){ return fps; }, get yuzde(){ return Math.round(BASAMAK[i] * 100); },
+    get oran(){ return Math.max(.5, Math.min(2, window.devicePixelRatio || 1) * BASAMAK[i]); }, // 1 CSS pikseline düşen tuval pikseli
+    basla(){ if (!aktif++) n = 0; }, bitir(){ aktif--; },
+    kare(t){
+      if (t === son || UC.acik || document.hidden){ if (t !== son) n = 0; return; }
+      if (!n || t - son > 1500){ n = 1; ilk = son = t; return; }
+      son = t; n++; if (t - ilk < 800) return;
+      fps = Math.round((n - 1) * 1000 / (t - ilk)); n = 0;
+      if (!(basFps === 0 && kilit)) degerlendir();
+    }
+  };
+})();
+const anim = (ms, f) => new Promise(res => { if (azHareket) { f(1); return res(); } Kalite.basla(); const t0 = performance.now(); let son = 0; const k = t => { const p = Math.max(0, Math.min(1, (t - t0) / ms)); Kalite.kare(t); if (p === 1 || !ZAYIF || t - son >= 45){ son = t; f(p); } if (p < 1) requestAnimationFrame(k); else { Kalite.bitir(); res(); } }; requestAnimationFrame(k); });
 const easeOut = p => 1 - (1 - p) ** 3;
 
 /* ---------- Müzik ve sesler ----------
@@ -850,13 +892,13 @@ document.body.insertAdjacentHTML('beforeend', `<div class="sespanel hide" id="se
   <button type="button" class="anahtar" data-ses="muzik"><span>Müzik</span><i aria-hidden="true"></i></button>
   <label class="seviye"><span>Müzik sesi</span><input type="range" id="ses-seviye" min="0" max="100" step="5" aria-label="Müzik ses seviyesi"></label>
   ${[['efekt','Ses efektleri'],['titresim','Titreşim']].map(([k, ad]) => `<button type="button" class="anahtar" data-ses="${k}"><span>${ad}</span><i aria-hidden="true"></i></button>`).join('')}
-  <button type="button" class="anahtar" id="b-hafif"><span>Hafif görünüm<small style="display:block;font-size:14px;color:var(--soft)">eski cihazlar için</small></span><i aria-hidden="true"></i></button></div>`);
+  <button type="button" class="anahtar" id="b-hafif"><span>Hafif görünüm<small style="display:block;font-size:14px;color:var(--soft)">eski cihazlar için</small></span><i aria-hidden="true"></i></button><small id="coz-bilgi" style="padding:0 10px 4px;font-size:14px;color:var(--soft)"></small></div>`);
 $('b-hafif').onclick = () => { ZAYIF = !ZAYIF; try { localStorage.setItem('vs-hafif', ZAYIF ? '1' : '0'); } catch {} zayifUygula(); sesPanelCiz(); UC.kalite(); };
 $('ses-seviye').value = Math.round(Ses.ayar('seviye') * 100);
 $('ses-seviye').oninput = e => { Ses.ayarla('seviye', +e.target.value / 100); if (!Ses.ayar('muzik') && +e.target.value > 0){ Ses.ayarla('muzik', true); sesPanelCiz(); sndCiz(); } };
-const sesPanelCiz = () => { $('b-hafif').setAttribute('aria-pressed', ZAYIF); document.querySelectorAll('[data-ses]').forEach(b => b.setAttribute('aria-pressed', Ses.ayar(b.dataset.ses))); if ($('ses-seviye')) $('ses-seviye').disabled = !Ses.ayar('muzik'); };
+const sesPanelCiz = () => { $('coz-bilgi').textContent = `2D çözünürlük: otomatik, %${Kalite.yuzde}${Kalite.fps ? ` · ${Kalite.fps} FPS` : ''}`; $('b-hafif').setAttribute('aria-pressed', ZAYIF); document.querySelectorAll('[data-ses]').forEach(b => b.setAttribute('aria-pressed', Ses.ayar(b.dataset.ses))); if ($('ses-seviye')) $('ses-seviye').disabled = !Ses.ayar('muzik'); };
 sesPanelCiz(); sndCiz();
-$('snd').onclick = e => { e.stopPropagation(); $('sespanel').classList.toggle('hide'); sndCiz(); };
+$('snd').onclick = e => { e.stopPropagation(); $('sespanel').classList.toggle('hide'); sesPanelCiz(); sndCiz(); };
 $('sespanel').onclick = e => { e.stopPropagation(); const b = e.target.closest('[data-ses]'); if (!b) return; const k = b.dataset.ses, v = !Ses.ayar(k); Ses.ayarla(k, v); if (k === 'titresim' && v) Ses.titret(60); sesPanelCiz(); sndCiz(); };
 document.addEventListener('click', () => { if (!$('sespanel').classList.contains('hide')){ $('sespanel').classList.add('hide'); sndCiz(); } });
 // İlk dokunuşta müzik başlasın
@@ -1078,6 +1120,55 @@ $('b-anamenu').onclick = () => {
   };
 };
 $('b-start').onclick = () => { Ses.baslat(); kurulumEkrani(); };
+// Güncelleme: açılışta sessizce bakılır; "Güncelle" düğmesi yalnızca yeni sürüm varsa görünür (bakılamazsa da görünmez).
+// Site: sayfanın yapım kodu karşılaştırılır, düğme sayfayı yeniler. Uygulamalar (.exe, .apk) kendini değiştiremez:
+// GitHub'daki son sürüme bakılır, düğme indirme bağlantısını gösterir.
+const SURUM = '__SURUM__', DEPO = 'biologist966/biyoloji2204', SURUM_SAYFASI = `https://github.com/${DEPO}/releases/latest`;
+const ORTAM = location.protocol.startsWith('http') ? 'site' : /Electron/i.test(navigator.userAgent) ? 'exe' : location.href.startsWith('file:///android_asset/') ? 'apk' : 'dosya';
+const surumYeni = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+async function guncelIste(adres, ms, ayar){
+  const c = new AbortController(), z = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(adres, {...ayar, signal:c.signal}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.text(); } finally { clearTimeout(z); }
+}
+// GitHub aynı internet adresinden saatte 60 soruya izin verir (okulda herkes aynı adresten çıkar): sonuç 1 saat saklanır
+async function sonSurum(){
+  let k = null; try { k = JSON.parse(localStorage.getItem('vs-guncel')); } catch {}
+  if (k && Math.abs(Date.now() - k.zaman) < 3600000) return k;
+  try {
+    const v = JSON.parse(await guncelIste(`https://api.github.com/repos/${DEPO}/releases/latest`, 20000));
+    const no = (/^v?(\d+(?:\.\d+){1,2})$/.exec(v.tag_name) || [])[1]; if (!no) return null;
+    const dosya = (v.assets || []).find(d => d.name.endsWith('.' + ORTAM) && d.browser_download_url.startsWith(`https://github.com/${DEPO}/`));
+    k = {zaman:Date.now(), no, dosya:dosya ? dosya.browser_download_url : ''};
+    try { localStorage.setItem('vs-guncel', JSON.stringify(k)); } catch {}
+  } catch (e) { if (!k) throw e; } // ulaşılamadı: son bilinen sonuç geçerli
+  return k;
+}
+let guncelBakiliyor = false, guncelZaman = 0;
+async function guncellemeBak(){
+  if (COKLU || guncelBakiliyor || Date.now() - guncelZaman < 600000) return;
+  guncelBakiliyor = true;
+  try {
+    if (ORTAM === 'site'){
+      const yeni = (/<meta name="yapim" content="([0-9a-f]+)"/.exec(await guncelIste(location.pathname, 90000, {cache:'no-cache'})) || [])[1];
+      if (yeni && yeni !== document.querySelector('meta[name="yapim"]').content) guncelGoster('Oyunun yeni hâli var', () => location.reload());
+    } else {
+      const v = await sonSurum();
+      if (v && surumYeni(v.no, SURUM)) guncelGoster(`Yeni sürüm var: ${v.no}`, () => guncelKutu(v));
+    }
+    guncelZaman = Date.now();
+  } catch (e) { console.warn('Güncellemeye bakılamadı:', e.message); }
+  guncelBakiliyor = false;
+}
+function guncelGoster(yazi, isle){ $('guncel-not').textContent = yazi; $('b-guncelle').onclick = isle; $('b-guncelle').classList.remove('hide'); }
+function guncelKutu(v){
+  const web = ORTAM === 'dosya', adres = web ? BULUT || SURUM_SAYFASI : v.dosya || SURUM_SAYFASI;
+  const nasil = {exe:'Dosya tarayıcında iner. İnince bu pencereyi kapatıp yeni dosyayı aç.', apk:'Dosya tarayıcında iner. İnince dosyaya dokunup kur.', dosya:'En yeni hâlini internetten oynayabilirsin.'}[ORTAM];
+  $('banner').innerHTML = `<div><small>Güncelleme</small><h2>Yeni sürüm var</h2><p>Sendeki sürüm ${SURUM}, yenisi ${esc(v.no)}.</p><p>${nasil}</p><a class="go" href="${esc(adres)}" target="_blank" rel="noopener">${web ? 'İnternette aç' : 'Yeni sürümü indir'}</a><button id="b-ok" type="button" style="background:var(--bg2)">Vazgeç</button></div>`;
+  $('banner').classList.remove('hide'); $('b-ok').onclick = () => $('banner').classList.add('hide');
+}
+setTimeout(guncellemeBak, 1500);
+addEventListener('online', guncellemeBak);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) guncellemeBak(); });
 $('b-kurallar').onclick = () => {
   $('banner').innerHTML = `<div><small>Kurallar</small><h2>Nasıl oynanır?</h2><div class="steps" style="text-align:left">
     <span><b>1. Başlangıç:</b> Her grup vücudun bir ucundan başlar.</span>
@@ -1150,7 +1241,7 @@ function haritaKur(){
       <rect width="360" height="640" rx="22" fill="url(#ucArka)"/>
       <ellipse cx="180" cy="606" rx="118" ry="17" fill="none" stroke="#6cc3e8" stroke-width="2" opacity=".45"/><ellipse cx="180" cy="606" rx="84" ry="11" fill="none" stroke="#6cc3e8" stroke-width="1.4" opacity=".35"/>`;
     $('ust').innerHTML = '<g id="secim"></g><g id="isaret"></g><g id="efekt"></g>'; $('ust').classList.add('uc3');
-    sonIsaret = ''; return;
+    sonIsaret = ''; Tuval.kapat(); return;
   }
   UC.kapat();
   const zonlar = IDS.map(id => `<clipPath id="z-${id}" clip-rule="evenodd"><path d="${BEDEN.ALAN[id]}" clip-rule="evenodd"/></clipPath>`).join('');
@@ -1169,7 +1260,7 @@ function haritaKur(){
   if (!$('ust')) $('map').insertAdjacentHTML('afterend', '<svg id="ust" viewBox="0 0 360 640" aria-hidden="true"></svg>');
   $('ust').innerHTML = `<defs><clipPath id="cBody2"><path d="${BEDEN.GOVDE}"/><path d="${BEDEN.BAS}"/></clipPath></defs>
     <g clip-path="url(#cBody2)"><g id="dalga"></g><g id="secim"></g></g><g id="isaret"></g><g id="efekt"></g>`; $('ust').classList.remove('uc3');
-  sonIsaret = '';
+  sonIsaret = ''; Tuval.yenile();
 }
 let sonSec = [];
 function guncelle(sec = secimCoz ? sonSec : []){
@@ -1189,7 +1280,7 @@ function guncelle(sec = secimCoz ? sonSec : []){
     $('e-'+id).style.cssText = can ? 'stroke:#ff7a45;stroke-width:2.6;stroke-dasharray:none;opacity:1' : '';
   }
   $('secim').innerHTML = sec.map(id => `<path class="secili" d="${BEDEN.ALAN[id]}" fill-rule="evenodd" fill="#fff"/>`).join('');
-  isaretler(); skorlar();
+  isaretler(); skorlar(); Tuval.harita();
   if (Ag.mod === 'tahta' && S.faz !== 'basla') yayin({tip:'harita', S:haritaVeri()});
 }
 function isaretler(){
@@ -1218,10 +1309,86 @@ function skorlar(){
 }
 
 /*__UC__*/
+/* ---------- Düşük çözünürlüklü 2D çizim ----------
+   Yalnızca Kalite çözünürlüğü düşürünce çalışır. Harita tek bir resme dönüşür (bölge değişince yenilenir),
+   hareketli efektler de aynı çözünürlükte iki tuvale çizilir: işaretlerin altı (dalga) ve üstü (uçuş, halka, yazı). */
+const Tuval = (() => {
+  let resim = null, alt = null, ust = null, istek = 0, sira = 0, sonHarita = null;
+  const resimler = {}, SINIF = `<style>.edge{fill:none;stroke:#b07a60;stroke-width:1.2;stroke-dasharray:3 3;opacity:.55}.hit{fill:none}</style>`;
+  const svgResim = svg => new Promise((ok, hata) => { const r = new Image(), a = URL.createObjectURL(new Blob([svg], {type:'image/svg+xml'})); r.onload = () => { URL.revokeObjectURL(a); ok(r); }; r.onerror = () => { URL.revokeObjectURL(a); hata(new Error('resim')); }; r.src = a; });
+  const acik = () => Kalite.dusuk && !UC.acik && !!resim;
+  const tuvalYap = () => { const c = document.createElement('canvas'); c.className = 'kat'; c.setAttribute('aria-hidden', 'true'); return {c, x:c.getContext('2d'), liste:[], kirli:false}; };
+  // Tuvali kutuya ve seçili çözünürlüğe göre ayarlar; çizim 360x640 harita birimiyle yapılır
+  function hazirla(k){
+    const kutu = k.c.parentNode, o = Kalite.oran, W = Math.max(1, Math.round(kutu.clientWidth * o)), H = Math.max(1, Math.round(kutu.clientHeight * o));
+    if (k.c.width !== W || k.c.height !== H){ k.c.width = W; k.c.height = H; }
+    const s = Math.min(W / 360, H / 640);
+    k.x.setTransform(1, 0, 0, 1, 0, 0); k.x.clearRect(0, 0, W, H); k.x.setTransform(s, 0, 0, s, (W - 360 * s) / 2, (H - 640 * s) / 2);
+    return s;
+  }
+  // Rol simgesi ve bölge deseni bir kez küçük tuvale çizilir, sonra kopyalanır
+  function parcaYukle(){
+    for (const r of ROLLER){
+      if (resimler[r.id]) continue;
+      const p = resimler[r.id] = {};
+      const kucuk = (svg, boy) => svgResim(svg).then(im => { const c = document.createElement('canvas'); c.width = c.height = boy; c.getContext('2d').drawImage(im, 0, 0, boy, boy); return c; });
+      kucuk(`<svg xmlns="${NS}" width="64" height="64" viewBox="0 0 64 64">${ICIN[r.id]()}</svg>`, 64).then(c => p.simge = c).catch(() => {});
+      kucuk(`<svg xmlns="${NS}" width="48" height="48" viewBox="0 0 24 24">${desen(r).replace(/^<pattern[^>]*>|<\/pattern>$/g, '')}</svg>`, 48).then(c => p.desen = c).catch(() => {});
+    }
+  }
+  function ciz(){
+    istek = 0; if (!acik()) return;
+    for (const k of [alt, ust]){ if (!k.liste.length && !k.kirli) continue; hazirla(k); k.kirli = k.liste.length > 0; for (const f of k.liste){ k.x.save(); f(k.x); k.x.restore(); } }
+  }
+  const iste = () => { if (!istek) istek = requestAnimationFrame(ciz); };
+  const ekle = (k, f) => { k.liste.push(f); iste(); return () => { const i = k.liste.indexOf(f); if (i >= 0) k.liste.splice(i, 1); iste(); }; };
+  async function harita(){
+    if (!Kalite.dusuk || UC.acik || !$('map').firstElementChild) return;
+    const no = ++sira, o = Kalite.oran, kutu = $('map').parentNode;
+    if (!kutu.clientWidth) return;
+    const s = Math.min(kutu.clientWidth / 360, kutu.clientHeight / 640) * o;
+    const svg = `<svg xmlns="${NS}" width="${Math.round(360 * s)}" height="${Math.round(640 * s)}" viewBox="0 0 360 640">${SINIF}${new XMLSerializer().serializeToString($('map')).replace(/^<svg[^>]*>/, '')}`;
+    try {
+      const im = await svgResim(svg); if (no !== sira || !Kalite.dusuk || UC.acik) return;
+      hazirla(resim); resim.x.drawImage(im, 0, 0, 360, 640); kutu.classList.add('resimde');
+    } catch { kutu.classList.remove('resimde'); } // resme çevrilemezse canlı çizim görünür kalır
+  }
+  function kapat(){ sira++; for (const k of [resim, alt, ust]) if (k) k.c.remove(); resim = alt = ust = null; const b = document.querySelector('.mapbox'); if (b) b.classList.remove('resimde'); }
+  // Alttaki yazı uzayınca harita küçülür: resim yeni ölçüye göre yeniden çizilir
+  let olcu = ''; const olcuBak = () => { if (!acik()) return; const k = $('map').parentNode, y = k.clientWidth + 'x' + k.clientHeight; if (k.clientWidth && y !== olcu){ olcu = y; sonHarita = harita(); } };
+  if (window.ResizeObserver) new ResizeObserver(olcuBak).observe($('map').parentNode); else { addEventListener('resize', olcuBak); setInterval(olcuBak, 500); }
+  return {
+    get acik(){ return acik(); }, kapat,
+    // Çözünürlük ya da harita değişti: tuvalleri kurar, tam çözünürlükteyse kaldırır
+    yenile(){
+      if (!Kalite.dusuk || UC.acik || !$('ust')){ kapat(); return; }
+      if (!resim || !resim.c.parentNode){ resim = tuvalYap(); alt = tuvalYap(); ust = tuvalYap(); $('map').after(resim.c, alt.c); $('ust').after(ust.c); }
+      parcaYukle(); sonHarita = harita();
+    },
+    harita(){ if (acik()) sonHarita = harita(); },
+    bekle: () => Promise.resolve(sonHarita),
+    async dalga(id, rol, [sx, sy]){
+      let r = 0, e = 1; const bolge = new Path2D(BEDEN.ALAN[id]), govde = new Path2D(BEDEN.GOVDE + ' ' + BEDEN.BAS);
+      const sil = ekle(alt, x => {
+        x.clip(govde); x.clip(bolge, 'evenodd'); x.beginPath(); x.arc(sx, sy, r, 0, 7);
+        const d = resimler[rol].desen; x.save(); if (d){ x.rotate(Math.PI / 10); x.scale(.5, .5); x.fillStyle = x.createPattern(d, 'repeat'); } else { x.globalAlpha = .6; x.fillStyle = R[rol].hex; } x.fill(); x.restore();
+        x.globalAlpha = e; x.lineWidth = 6; x.strokeStyle = R[rol].hex; x.stroke();
+      });
+      await anim(1000, p => { r = 6 + easeOut(p) * 170; e = .8 * (1 - p); iste(); });
+      return () => Promise.resolve(sonHarita).then(sil);
+    },
+    parla(id){ let o = 0; const b = new Path2D(BEDEN.ALAN[id]), govde = new Path2D(BEDEN.GOVDE + ' ' + BEDEN.BAS), sil = ekle(alt, x => { x.clip(govde); x.globalAlpha = o; x.fillStyle = '#fff'; x.fill(b, 'evenodd'); }); return anim(500, p => { o = .55 * Math.sin(p * Math.PI); iste(); }).then(sil); },
+    // Uçan simge: konum(p) -> [x, y, büyüklük, saydamlık]
+    ucan(rol, ms, konum){ let k = null; const sil = ekle(ust, x => { if (!k) return; const s = resimler[rol].simge, b = 16 * k[2]; x.globalAlpha = k[3]; if (s) x.drawImage(s, k[0] - b / 2, k[1] - b / 2, b, b); else { x.fillStyle = R[rol].hex; x.beginPath(); x.arc(k[0], k[1], b / 2, 0, 7); x.fill(); } }); return anim(ms, p => { k = konum(p); iste(); }).then(sil); },
+    halka([a, b], renk, buyuk){ let p = 0; const sil = ekle(ust, x => { x.globalAlpha = 1 - p; x.lineWidth = 4 * (1 - p) + 1; x.strokeStyle = renk; x.beginPath(); x.arc(a, b, 4 + easeOut(p) * buyuk, 0, 7); x.stroke(); }); return anim(700, q => { p = q; iste(); }).then(sil); },
+    yuzen([a, b], yazi, renk){ let p = 0; const aile = getComputedStyle(document.body).fontFamily, sil = ekle(ust, x => { x.globalAlpha = p < .7 ? 1 : (1 - p) / .3; x.font = `700 20px ${aile}`; x.textAlign = 'center'; x.lineJoin = 'round'; x.lineWidth = 4; x.strokeStyle = '#fff'; const y = b - 20 - 34 * easeOut(p); x.strokeText(yazi, a, y); x.fillStyle = renk; x.fillText(yazi, a, y); }); return anim(1300, q => { p = q; iste(); }).then(sil); }
+  };
+})();
 /* ---------- Efektler ---------- */
 // Renk dalgası: hedef organın üzerinde, geldiği yerden başlayarak yayılır
 async function dalga(id, rol, [sx, sy]){
   if (UC.acik) return UC.dalga(id, rol);
+  if (Tuval.acik) return Tuval.dalga(id, rol, [sx, sy]);
   // Efekt üst katmanda çizilir: alttaki ayrıntılı vücut her karede yeniden boyanmaz (eski telefonlarda en ağır iş buydu)
   const g = document.createElementNS(NS, 'g'), c = document.createElementNS(NS, 'circle'); g.setAttribute('clip-path', `url(#z-${id})`); $('dalga').appendChild(g);
   c.setAttribute('cx', sx); c.setAttribute('cy', sy); c.setAttribute('r', 0); c.setAttribute('fill', `url(#p-${rol})`);
@@ -1235,6 +1402,11 @@ async function dalga(id, rol, [sx, sy]){
 function ucus(rol, [sx, sy], [tx, ty], n = ZAYIF ? 2 : HAFIF ? 4 : 9){
   const ef = $('efekt'), isler = [];
   for (let i = 0; i < n; i++){
+    if (Tuval.acik){
+      const ox = (Math.random() - .5) * 70, oy = (Math.random() - .5) * 50 - 20, cx = (sx+tx)/2 + ox, cy = (sy+ty)/2 + oy;
+      isler.push(wait(i * 70).then(() => Tuval.acik && Tuval.ucan(rol, 650 + Math.random()*250, p => { const e = easeOut(p); return [(1-e)**2*sx + 2*(1-e)*e*cx + e*e*tx, (1-e)**2*sy + 2*(1-e)*e*cy + e*e*ty, .7 + .5*Math.sin(p*Math.PI), p > .85 ? (1-p)/.15 : 1]; })));
+      continue;
+    }
     const el = document.createElementNS(NS, 'g'); el.innerHTML = mini(rol, 0, 0, 16); el.setAttribute('transform', `translate(${sx} ${sy})`); el.setAttribute('opacity', 0); ef.append(el);
     const ox = (Math.random() - .5) * 70, oy = (Math.random() - .5) * 50 - 20, gec = i * 70;
     isler.push(wait(gec).then(() => anim(650 + Math.random()*250, p => {
@@ -1246,6 +1418,7 @@ function ucus(rol, [sx, sy], [tx, ty], n = ZAYIF ? 2 : HAFIF ? 4 : 9){
   return Promise.all(isler);
 }
 async function halka([x, y], renk, buyuk = 46){
+  if (Tuval.acik) return Tuval.halka([x, y], renk, buyuk);
   const ef = $('efekt'), c = document.createElementNS(NS, 'circle');
   c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('fill', 'none'); c.setAttribute('stroke', renk); c.setAttribute('stroke-width', 4);
   ef.append(c);
@@ -1253,6 +1426,7 @@ async function halka([x, y], renk, buyuk = 46){
   c.remove();
 }
 function yuzen([x, y], yazi, renk){
+  if (Tuval.acik) return Tuval.yuzen([x, y], yazi, renk);
   const ef = $('efekt'), el = document.createElementNS(NS, 'text');
   el.setAttribute('x', x); el.setAttribute('y', y - 20); el.setAttribute('text-anchor', 'middle');
   el.setAttribute('style', `font:700 20px var(--font);fill:${renk};paint-order:stroke;stroke:#fff;stroke-width:4px`);
@@ -1287,6 +1461,7 @@ async function bildir(p, yazi){
 }
 async function parla(id){
   if (UC.acik) return UC.parla(id);
+  if (Tuval.acik) return Tuval.parla(id);
   const h = document.createElementNS(NS, 'path'); h.setAttribute('d', BEDEN.ALAN[id]); h.setAttribute('fill-rule', 'evenodd'); h.setAttribute('fill', '#fff'); h.setAttribute('opacity', 0); $('dalga').appendChild(h);
   await anim(500, p => h.setAttribute('opacity', .55*Math.sin(p*Math.PI))); h.remove();
 }
